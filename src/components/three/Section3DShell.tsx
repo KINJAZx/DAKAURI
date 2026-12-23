@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { whenReadyFor3D } from "./whenReadyFor3D";
 import { ThreeErrorBoundary } from "./ThreeErrorBoundary";
 import type { Section3DArt } from "./Section3DCanvas";
 
@@ -85,7 +86,7 @@ export function Section3DShell({
       return;
     }
     if (loaded || !visible) return;
-    const timer = window.setTimeout(() => {
+    return whenReadyFor3D(host.current, 300, () => {
       try {
         const test = document.createElement("canvas").getContext("webgl2");
         if (!test) return;
@@ -94,8 +95,7 @@ export function Section3DShell({
       } catch {
         setFailed(true);
       }
-    }, 300);
-    return () => clearTimeout(timer);
+    });
   }, [reduced, failed, loaded, visible]);
 
   const live = loaded && !reduced && !failed;
@@ -122,9 +122,6 @@ export function Section3DShell({
 
   return (
     <div className="stage-orbit" data-live={live && ready} data-detail={detail}>
-      <div className="stage-track" aria-hidden="true" />
-      <span className="stage-orb" aria-hidden="true" />
-
       <div
         ref={host}
         className="stage-model"
@@ -200,8 +197,6 @@ export function Section3DShell({
           </ThreeErrorBoundary>
         )}
       </div>
-
-      <span className="stage-orb near" aria-hidden="true" />
     </div>
   );
 }

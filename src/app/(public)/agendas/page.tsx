@@ -2,6 +2,7 @@ import { PublicPage } from "@/components/public/PublicPage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, MapPin, ExternalLink } from "lucide-react";
+import { CalendarSheet } from "@/components/public/Motif";
 import { formatDateTimeWib } from "@/lib/labels";
 import { getPublicAgendasData, recordAnonymousVisit } from "@/lib/services/publicData";
 
@@ -77,9 +78,10 @@ export default async function AgendasPage({
           {data.items.map((item) => (
             <article
               key={item.contentId}
-              className="depth-card flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-canopy/12 bg-ground p-6"
+              className="depth-card agenda-row rounded-2xl bg-ground p-6"
             >
-              <div className="min-w-0 flex-1">
+              <CalendarSheet date={item.eventDateTime} />
+              <div className="min-w-0 flex-1 basis-64">
                 <span className="inline-block rounded-md bg-surface px-2.5 py-1 text-xs font-semibold text-emerald">
                   {item.divisionName}
                 </span>

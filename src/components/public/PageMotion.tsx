@@ -28,29 +28,8 @@ export function PageMotion({ children }: { children: ReactNode }) {
               },
             })
             .to(".stage-model", { yPercent: 22, scale: 1.09 }, 0)
-            .to(".stage-track", { rotation: -38, scale: 1.16 }, 0)
-            .to(".stage-orb", { yPercent: -125, stagger: 0.14 }, 0)
-            .to(".page-stage .mountains", { yPercent: 14 }, 0)
+            .to(".page-stage .terraces", { yPercent: 14 }, 0)
             .to(".stage-copy", { yPercent: -8 }, 0);
-        }
-
-        const cards = el.querySelectorAll<HTMLElement>(".depth-card");
-        for (const card of cards) {
-          gsap.fromTo(
-            card,
-            { "--lift": "34px", "--lean": "-5.5deg" },
-            {
-              "--lift": "0px",
-              "--lean": "0deg",
-              ease: "none",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 98%",
-                end: "top 68%",
-                scrub: 0.48,
-              },
-            },
-          );
         }
 
         const reset = () => {

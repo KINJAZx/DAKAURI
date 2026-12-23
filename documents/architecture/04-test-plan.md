@@ -20,7 +20,25 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-08 | FR-08, browser and handover | Check each CMS type against architecture/05. Preview a draft with and without a session. Publish, wait five minutes without traffic and verify the first response. Check withdrawal, old slug, stale edits, cancel and confirm delete, actor and timestamp. A new officer publishes news in under ten minutes using the guide. |
 | TC-09 | FR-09, integration | Verify New, details, filters and counts. Move to In Progress, resolve and reopen. Reject skipped transitions and stale writes. Add and redact a note. Force a failed history insert and verify rollback. Test anonymization in every state, including a 13-month record. Reopening returns 409. |
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
-| TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
+| TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
+
+### Village print poster redesign, 2026-12-23
+
+Claude Code ran these checks on macOS against a local production build on port 3200, using the development database and headless Chrome. No REA evidence IDs were recorded.
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck`, `npm run lint`, `npm run build` | Passed, 0 lint errors |
+| Vitest | 15 of 15 passed |
+| axe-core, WCAG 2.0 to 2.2 A and AA | 0 violations on 10 URLs at 360 and 1440 px with reduced motion |
+| Horizontal overflow | None on 9 routes at 360, 768, 1024 and 1920 px |
+| Home headline contrast | 14.98:1 at seven sizes from 360 x 640 to 1920 x 1080 |
+| Lighthouse mobile, Home, one run | Performance 99, Accessibility 100, Best Practices 100, SEO 100. LCP 1.7 s, CLS 0, transfer 974,169 bytes |
+| Lighthouse accessibility and SEO, `/about`, `/programs`, `/partnership` | 100 and 100 |
+| Touch 3D | No `.glb` before the first touch, one after it, model ready |
+| Navbar and no script | Hides on scroll down and returns on scroll up. Heading and tile figures present without JavaScript |
+
+The first Lighthouse run scored 78 for performance because the 3D engine loaded automatically on phones. Loading on first touch fixed it. Safari, Firefox, Edge, real devices, screen readers, SUS and BKAL review remain pending.
 
 ### Adaptive transparent navbar and architectural button system, 2026-12-23
 

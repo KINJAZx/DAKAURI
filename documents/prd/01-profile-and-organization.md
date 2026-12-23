@@ -33,7 +33,9 @@ Information is spread across Instagram, WhatsApp and private conversations. Six 
 
 Today: Visitors search Instagram or ask for a PDF proposal on WhatsApp to learn about DAKAURI. No public archive of past management periods exists.
 
-Expected: Visitors open `Home` to see the slogan, interactive 3D village-empowerment diorama, impact summary numbers, up to 3 newest published news items and the next agenda, when available. Live 3D runs automatically in view and respects `prefers-reduced-motion`.
+Expected: Visitors open `Home` to see the slogan, interactive 3D village-empowerment diorama, impact summary numbers, up to 3 newest published news items and the next agenda, when available.
+
+Live 3D starts in view for mouse visitors and on first touch on phones. It respects `prefers-reduced-motion`.
 
 Visitors open `About Us` to read the profile, history, vision, mission, 5 core values, divisions, and management structure filtered by period with smooth state transitions.
 
@@ -41,7 +43,7 @@ Visitors open `About Us` to read the profile, history, vision, mission, 5 core v
 
 Tentang kami opens with the village and a link to the history. Show the five values, division list and period picker on the reading surface. Keep the initials fallback for missing portraits.
 
-Use the requested [green and white palette](../architecture/dakauri-colors.html). Gradients connect the hills, water and impact figures. Keep articles and forms on white. Confirm the final colors with BKAL UPJ under Q2.
+Use the requested [green and white palette](../architecture/dakauri-colors.html). Flat colour fields connect the terraces, programs and impact figures. Keep articles and forms on white. Confirm the final colors with BKAL UPJ under Q2.
 
 Open Beranda on a floating village reflected in water. Show the slogan, organization, “Lihat program” and “Jadi mitra” before any motion. “Lihat dampak” jumps to the results. Keep Tentang Kami and all destinations accessible across desktop and compact menus.
 
@@ -56,7 +58,7 @@ SRS section 1.1 gives the slogan “Langkah Kecil untuk Membangun Negeri”. Cor
 - As a Visitor, I want to read the official DAKAURI profile and division list so that I understand the organization mission.
 - As a Visitor, I want to select a management period so that I can view current and past officers.
 - As an Officer, I want my photo hidden when I do not give consent so that my privacy stays protected.
-- As a Visitor, I want smooth animations and an interactive 3D visual that starts automatically and honors reduced-motion preferences so the site feels distinct while remaining readable.
+- As a Visitor, I want smooth animations and an interactive 3D visual that starts in view, or on first touch on phones, and honors reduced-motion preferences so the site feels distinct while remaining readable.
 
 ## 7. Requirements
 
@@ -67,7 +69,7 @@ Priorities follow SRS tables 3.9 to 3.12. FR-11 is a separate proposal. Acceptan
 | ID    | Requirement                                                                                                                                                                                          | Priority | Acceptance criteria                                                                                                                                                                                                                                                                  |
 | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | FR-01 | Show the slogan, sourced impact figures, up to three newest published stories and next agenda. About includes history, vision, mission, five values, divisions and management by period. | Must | With 0, 1, 2 or 5 published stories show 0, 1, 2 or 3 in newest-first order. Show an empty state without an agenda. Selecting a past period returns only its officers. A photo without consent is absent from every public response. |
-| FR-11 | Present smooth scroll-driven transitions and interactive 3D scenes reflecting DAKAURI's community-building work, starting automatically in view with instant static fallback for reduced motion. | Should (proposed)   | TC-11 checks a stable hero before 3D, reversible motion, keyboard rotation links, automatic offscreen suspension and static reduced-motion fallback. |
+| FR-11 | Present smooth scroll-driven transitions and interactive 3D scenes reflecting DAKAURI's community-building work, starting in view for mouse visitors and on first touch on phones, with instant static fallback for reduced motion. | Should (proposed)   | TC-11 checks a stable hero before 3D, reversible motion, keyboard rotation links, automatic offscreen suspension and static reduced-motion fallback. |
 
 ### Non-functional
 

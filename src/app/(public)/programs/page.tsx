@@ -1,7 +1,7 @@
 import { PublicPage } from "@/components/public/PublicPage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin, Award } from "lucide-react";
+import { MapPin, Award } from "lucide-react";
 import { ProgramFilters } from "@/components/public/ProgramFilters";
 import { parsePositiveInt } from "@/lib/http/responses";
 import { formatNumberId, PROGRAM_STATUS_LABELS } from "@/lib/labels";
@@ -157,7 +157,6 @@ export default async function ProgramsPage({
                     className={item.isFeatured ? "btn btn-light" : "btn btn-primary"}
                   >
                     <span>Lihat detail program</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

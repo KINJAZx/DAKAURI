@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ChevronDown, CalendarDays, MapPin } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { getPublicHomeData, getPublicAlbumsData, recordAnonymousVisit } from "@/lib/services/publicData";
 import { formatDateId, formatDateTimeWib, formatNumberId } from "@/lib/labels";
 import { HomeMotion, ProgramCard } from "@/components/home/HomeMotion";
+import { CalendarSheet, TileCount } from "@/components/public/Motif";
 import { Landscape } from "@/components/home/Landscape";
 import "./home.css";
 
@@ -18,34 +19,25 @@ export default async function HomePage() {
   const slogan = profile?.slogan?.trim();
   const headline = slogan && slogan.length <= 40 ? slogan : "Langkah Kecil untuk Membangun Negeri";
   const gallery = albums.slice(0, 9);
+  const [leadStory, ...otherStories] = latestNews;
   const intro = (
-    <>
-      {featuredPrograms.slice(0, 3).map((program, index) => (
-        <Link
-          key={program.contentId}
-          className={`orb ${["a", "b", "c"][index]}`}
-          href={`/programs/${program.slug}`}
-          aria-label={program.title}
-        >
-          <span>{program.title}</span>
-        </Link>
-      ))}
-      <div className="hero-copy">
-        <h1>{headline}</h1>
+    <div className="hero-copy">
+      <h1>{headline}</h1>
+      <div className="hero-foot">
         <p>{profile?.organizationName ?? "UKM DAKAURI UPJ"}</p>
         <div className="home-buttons">
           <a className="btn btn-light" href="#program">
-            Lihat program <ArrowDown />
+            Lihat program
           </a>
           <Link className="btn btn-dark" href="/partnership">
-            Jadi mitra <ArrowUpRight />
+            Jadi mitra
           </Link>
+          <a className="text-link" href="#dampak">
+            Lihat dampak
+          </a>
         </div>
       </div>
-      <a className="btn jump-cue" href="#dampak">
-        Lihat dampak <ArrowDown />
-      </a>
-    </>
+    </div>
   );
 
   return (
@@ -54,7 +46,7 @@ export default async function HomePage() {
         <div className="section-line">
           <h2>Program unggulan</h2>
           <Link className="btn btn-dark" href="/programs">
-            Semua program <ArrowUpRight />
+            Semua program
           </Link>
         </div>
         {featuredPrograms.length ? (
@@ -69,7 +61,7 @@ export default async function HomePage() {
         {featuredPrograms.slice(3).map((p) => (
           <Link className="home-row" key={p.contentId} href={`/programs/${p.slug}`}>
             {p.title}
-            <ArrowUpRight />
+           
           </Link>
         ))}
       </section>
@@ -82,13 +74,12 @@ export default async function HomePage() {
               const motifs = ["air", "buku", "desa", "usaha"];
               return (
                 <div key={i} className={`film-frame film-${i}`}>
-                  <span>DAKAURI</span>
                   {cover ? (
-                    <img className="film-photo" src={cover.url} alt="" loading="lazy" />
+                    <img className="film-photo" src={cover.url} alt="" loading="lazy" width="840" height="700" />
                   ) : i % 2 === 0 ? (
-                    <img src={`/3d/${motifs[(i / 2) % 4]}.webp`} alt="" loading="lazy" />
+                    <img src={`/3d/${motifs[(i / 2) % 4]}.webp`} alt="" loading="lazy" width="840" height="700" />
                   ) : (
-                    <i />
+                    <i className={["genteng", "anyaman", "sawah", "kawung"][((i - 1) / 2) % 4]} />
                   )}
                 </div>
               );
@@ -101,7 +92,7 @@ export default async function HomePage() {
               desa binaan
             </h2>
             <Link className="btn btn-dark" href="/documentation">
-              Buka dokumentasi <ArrowUpRight />
+              Buka dokumentasi
             </Link>
           </div>
         </div>
@@ -109,30 +100,35 @@ export default async function HomePage() {
 
       <section className="home-section impact-section" id="dampak" data-nav-tone="light">
         <div className="section-line">
-          <h2>Dampak program</h2>
+          <div>
+            <h2>Dampak program</h2>
+            {impactSummary.length > 0 && <p>Setiap genteng mewakili satu capaian yang tercatat.</p>}
+          </div>
           <Link className="btn btn-outline" href="/programs?isFeatured=true">
-            Portofolio dampak <ArrowUpRight />
+            Portofolio dampak
           </Link>
         </div>
         {impactSummary.length ? (
-          <div className="impact-grid">
+          <ul className="impact-list">
             {impactSummary.slice(0, 6).map((m) => (
-              <article key={m.metricId}>
-                <small>{m.year}</small>
-                <p>
-                  <strong>{formatNumberId(m.value)}</strong> {m.unit}
-                </p>
-                <h3>{m.metricName}</h3>
-                <details>
-                  <summary>
-                    Sumber data <ChevronDown size={16} />
-                  </summary>
-                  <Link href={`/programs/${m.programSlug}`}>{m.programTitle}</Link>
-                  <p>{m.dataSource}</p>
-                </details>
-              </article>
+              <li key={m.metricId}>
+                <div className="impact-figure">
+                  <p>
+                    <strong>{formatNumberId(m.value)}</strong> {m.unit}
+                  </p>
+                  <h3>{m.metricName}</h3>
+                  <details>
+                    <summary>
+                      Sumber data {m.year} <ChevronDown size={16} aria-hidden="true" />
+                    </summary>
+                    <Link href={`/programs/${m.programSlug}`}>{m.programTitle}</Link>
+                    <p>{m.dataSource}</p>
+                  </details>
+                </div>
+                <TileCount id={m.metricId} value={m.value} unit={m.unit} />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <p>Data dampak belum tersedia.</p>
         )}
@@ -142,56 +138,57 @@ export default async function HomePage() {
         <div className="section-line">
           <h2>Kabar dari lapangan</h2>
           <Link className="btn btn-outline" href="/news">
-            Semua berita <ArrowUpRight />
+            Semua berita
           </Link>
         </div>
-        {latestNews.length ? (
-          latestNews.map((n) => (
-            <Link className="home-row" key={n.contentId} href={`/news/${n.slug}`}>
-              {n.featuredImage && (
+        {leadStory ? (
+          <div className="story-grid" data-single={otherStories.length === 0}>
+            <Link className="story-lead" href={`/news/${leadStory.slug}`}>
+              {leadStory.featuredImage && (
                 <img
-                  src={n.featuredImage.url}
-                  alt={n.featuredImage.alt}
+                  src={leadStory.featuredImage.url}
+                  alt={leadStory.featuredImage.alt}
                   loading="lazy"
-                  width={n.featuredImage.width}
-                  height={n.featuredImage.height}
+                  width={leadStory.featuredImage.width}
+                  height={leadStory.featuredImage.height}
                 />
               )}
-              <div>
-                <p>
-                  {n.category} · <time dateTime={n.publishDate}>{formatDateId(n.publishDate)}</time>
-                </p>
-                <h3>{n.title}</h3>
-              </div>
-              <ArrowUpRight />
+              <h3>{leadStory.title}</h3>
+              <time dateTime={leadStory.publishDate}>{formatDateId(leadStory.publishDate)}</time>
             </Link>
-          ))
+            {otherStories.length > 0 && (
+              <div className="story-rest">
+                {otherStories.map((n) => (
+                  <Link key={n.contentId} href={`/news/${n.slug}`}>
+                    <h3>{n.title}</h3>
+                    <time dateTime={n.publishDate}>{formatDateId(n.publishDate)}</time>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         ) : (
           <p>Belum ada berita yang diterbitkan.</p>
         )}
       </section>
       <section className="home-section next-event" data-nav-tone="light">
+        {upcomingAgenda && <CalendarSheet date={upcomingAgenda.eventDateTime} />}
         <div>
-          <p>Agenda terdekat</p>
-          <h2>{upcomingAgenda?.title ?? "Belum ada agenda mendatang"}</h2>
+          <h2>{upcomingAgenda ? "Agenda terdekat" : "Belum ada agenda mendatang"}</h2>
           {upcomingAgenda && (
             <>
-              <p>
-                <CalendarDays />
-                {formatDateTimeWib(upcomingAgenda.eventDateTime)}
-              </p>
-              <p>
-                <MapPin />
-                {upcomingAgenda.location} · {upcomingAgenda.divisionName}
-              </p>
+              <h3>{upcomingAgenda.title}</h3>
+              <p>{formatDateTimeWib(upcomingAgenda.eventDateTime)}</p>
+              <p>{upcomingAgenda.location}</p>
+              <p>{upcomingAgenda.divisionName}</p>
             </>
           )}
+          <Link className="btn btn-primary" href="/agendas">
+            Lihat agenda
+          </Link>
         </div>
-        <Link className="btn btn-primary" href="/agendas">
-          Lihat agenda <ArrowUpRight />
-        </Link>
       </section>
-      <section className="home-section connect" data-nav-tone="dark">
+      <section className="home-section connect" data-nav-tone="light">
         <h2>Ikut ambil bagian</h2>
         <p>
           {slogan && slogan !== headline
@@ -199,11 +196,11 @@ export default async function HomePage() {
             : profile?.vision || "Kenali kegiatan UKM DAKAURI dan peluang kemitraan."}
         </p>
         <div className="home-buttons">
-          <Link className="btn btn-light" href="/join">
-            Info rekrutmen <ArrowUpRight />
+          <Link className="btn btn-primary" href="/join">
+            Info rekrutmen
           </Link>
-          <Link className="btn btn-dark" href="/partnership">
-            Jadi mitra <ArrowUpRight />
+          <Link className="btn btn-outline" href="/partnership">
+            Jadi mitra
           </Link>
         </div>
       </section>

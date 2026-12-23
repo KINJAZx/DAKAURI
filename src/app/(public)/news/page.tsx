@@ -78,7 +78,6 @@ export default async function NewsListPage({
                   <span>Oleh {story.author}</span>
                   <Link href={`/news/${story.slug}`} className="btn btn-primary">
                     <span>Baca</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

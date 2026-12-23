@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const primary = [
   ["/", "Beranda"],
@@ -20,6 +20,7 @@ export function SiteHeader() {
   const path = usePathname();
   const header = useRef<HTMLElement>(null);
   const [tone, setTone] = useState<"light" | "dark">("light");
+  const [away, setAway] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeMenus = useCallback(() => {
@@ -33,6 +34,7 @@ export function SiteHeader() {
     closeMenus();
 
     let rafId = 0;
+    let lastY = window.scrollY;
 
     const measureTone = () => {
       rafId = 0;
@@ -40,8 +42,12 @@ export function SiteHeader() {
       const root = document.querySelector("[data-dakauri-public]");
       if (!headEl || !root) return;
 
-      const headRect = headEl.getBoundingClientRect();
-      const probeY = headRect.top + headRect.height * 0.52;
+      const y = window.scrollY;
+      if (y < 80) setAway(false);
+      else if (Math.abs(y - lastY) > 6) setAway(y > lastY && !headEl.querySelector("details[open]"));
+      if (Math.abs(y - lastY) > 6) lastY = y;
+
+      const probeY = headEl.offsetHeight * 0.52;
       const zones = root.querySelectorAll<HTMLElement>("[data-nav-tone]");
 
       let detected: "light" | "dark" = "light";
@@ -53,10 +59,10 @@ export function SiteHeader() {
           if (val === "dark" || val === "light") {
             detected = val;
           }
-          // On Home hero, switch smoothly to white once the dark emerald dive enters behind the navbar
+          // On Home hero, switch to white once the dark ground arrives behind the navbar
           if (zone.classList.contains("home-hero") && rect.height > 0) {
             const scrolledRatio = -rect.top / rect.height;
-            if (scrolledRatio >= 0.42) {
+            if (scrolledRatio >= 0.58) {
               detected = "dark";
             }
           }
@@ -110,6 +116,7 @@ export function SiteHeader() {
       ref={header}
       className="site-head"
       data-tone={tone}
+      data-away={away}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           header.current?.querySelector<HTMLElement>("details[open] summary")?.focus();
@@ -140,7 +147,7 @@ export function SiteHeader() {
           Bergabung
         </Link>
         <Link className="btn btn-nav-primary" href="/partnership">
-          Kemitraan <ArrowUpRight size={16} aria-hidden="true" />
+          Kemitraan
         </Link>
       </div>
 
@@ -165,7 +172,7 @@ export function SiteHeader() {
               Bergabung
             </Link>
             <Link className="btn btn-primary" href="/partnership" onClick={closeMenus}>
-              Kemitraan <ArrowUpRight size={16} aria-hidden="true" />
+              Kemitraan
             </Link>
           </div>
         </nav>

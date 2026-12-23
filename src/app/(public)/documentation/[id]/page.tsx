@@ -50,7 +50,6 @@ export default async function AlbumDetailPage({ params }: { params: Promise<{ id
               <p className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted">
                 <Calendar className="h-4 w-4 text-emerald" aria-hidden="true" />
                 <time dateTime={albumData.activityDate}>{formatDateId(albumData.activityDate)}</time>
-                <span>·</span>
                 <span className="tabular-nums-strict">{albumData.photos.length} foto berizin</span>
               </p>
               <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-canopy sm:text-4xl">

@@ -6,34 +6,23 @@ export async function SiteFooter() {
   const settings = await getPublicSettingsData();
 
   return (
-    <footer data-nav-tone="dark" className="mt-20 border-t border-canopy/15 bg-canopy text-ground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 lg:px-12">
-        <div className="md:col-span-5">
-          <div className="flex items-center gap-3">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-timber font-display text-base font-bold text-ink"
-              aria-hidden="true"
-            >
-              DK
-            </span>
-            <div>
-              <p className="font-display text-lg font-bold text-ground">UKM DAKAURI</p>
-              <p className="text-xs text-ground/75">
-                Dari Kami Untuk Negeri · Universitas Pembangunan Jaya
-              </p>
-            </div>
-          </div>
+    <footer data-nav-tone="dark" >
+      <div className="footer-roof genteng" aria-hidden="true" />
+      <div className="grid gap-12 px-(--edge) py-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="poster-type text-5xl lg:text-6xl">Dari Kami Untuk Negeri</p>
+          <p className="mt-5 text-sm text-ground/80">UKM DAKAURI, Universitas Pembangunan Jaya</p>
 
           {settings.secretariatAddress && (
             <p className="mt-5 flex items-start gap-2.5 text-sm leading-relaxed text-ground/80">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-timber" aria-hidden="true" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ground" aria-hidden="true" />
               <span>{settings.secretariatAddress}</span>
             </p>
           )}
         </div>
 
-        <div className="md:col-span-3">
-          <h2 className="font-display text-sm font-bold text-ground">Jelajahi</h2>
+        <div className="lg:col-span-3">
+          <h2 className="poster-type text-2xl text-ground">Jelajahi</h2>
           <ul className="mt-4 space-y-2.5 text-sm text-ground/80">
             <li>
               <Link href="/about" className="hover:text-ground hover:underline">
@@ -68,15 +57,15 @@ export async function SiteFooter() {
           </ul>
         </div>
 
-        <div className="md:col-span-4">
-          <h2 className="font-display text-sm font-bold text-ground">Kontak &amp; Kanal Resmi</h2>
+        <div className="lg:col-span-4">
+          <h2 className="poster-type text-2xl text-ground">Kontak &amp; Kanal Resmi</h2>
           <div className="mt-4 space-y-3 text-sm text-ground/85">
             {settings.officialEmail && (
               <a
                 href={`mailto:${settings.officialEmail}`}
                 className="flex items-center gap-2 hover:text-ground hover:underline"
               >
-                <Mail className="h-4 w-4 shrink-0 text-timber" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-ground" aria-hidden="true" />
                 <span>{settings.officialEmail}</span>
               </a>
             )}
@@ -115,7 +104,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-ground/12">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-ground/75 sm:px-6 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-(--edge) py-5 text-xs text-ground/75">
           <p>
             © {new Date().getFullYear()} UKM DAKAURI Universitas Pembangunan Jaya. Hak cipta dilindungi.
           </p>

@@ -78,7 +78,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-emerald" aria-hidden="true" />
                 {formatDateId(item.startDate)}
-                {item.endDate ? ` — ${formatDateId(item.endDate)}` : " (berlangsung)"}
+                {item.endDate ? ` sampai ${formatDateId(item.endDate)}` : " (berlangsung)"}
               </span>
             </div>
           </header>
@@ -136,7 +136,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                   <p className="mt-2 font-display text-sm font-bold text-ink">{m.metricName}</p>
                 </div>
                 <p className="mt-4 border-t border-canopy/10 pt-3 text-xs text-ink-muted">
-                  Tahun {m.year} · Sumber: {m.dataSource}
+                  Sumber data {m.year}: {m.dataSource}
                 </p>
               </div>
             ))}
@@ -193,7 +193,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                     {alb.activityName}
                   </h3>
                   <p className="mt-1 text-xs text-ink-muted">
-                    {formatDateId(alb.activityDate)} · {alb.photoCount} foto berizin
+                    {formatDateId(alb.activityDate)}, {alb.photoCount} foto berizin
                   </p>
                 </div>
               </Link>

@@ -37,7 +37,7 @@ export default async function PartnershipPage() {
       }
     >
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 lg:col-span-5">
           {/* Company Profile PDF Download Card */}
           <section className="depth-card rounded-3xl bg-canopy p-6 text-ground">
             <h2 className="font-display text-xl font-bold text-ground">Profil Organisasi (PDF)</h2>
@@ -119,7 +119,7 @@ export default async function PartnershipPage() {
           </section>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <PartnershipForm />
         </div>
       </div>

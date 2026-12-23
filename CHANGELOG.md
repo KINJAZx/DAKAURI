@@ -4,6 +4,15 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Village print poster redesign on ARYA (2026-12-23)
+
+- Rebuilt the public look as flat printed posters: narrow Bricolage Grotesque headlines, solid rice terraces, and roof tile, woven bamboo, paddy and kawung patterns. Removed glass orbs, glass cards, gradients, card shadows and arrow icons on ordinary links.
+- Impact figures on Home now draw one roof tile per recorded unit. Programs are three edge to edge posters, news has one lead story, and agendas use a tear-off calendar date.
+- The frameless navbar moves away while scrolling down so it no longer covers page text.
+- Phones load the 3D engine only after the visitor touches the model. Home mobile Lighthouse performance rose from 78 to 99 in single local runs.
+- Fixed horizontal overflow on `/partnership` at 360 px and in the footer at 768 px. Kept the Home headline on a dark ground at every tested size.
+- Added `.claude/launch.json` for a local preview on port 3100. Results are in [Architecture 04](documents/architecture/04-test-plan.md).
+
 ### Release safety fixes (2026-12-23)
 
 - Added SMTP delivery through `nodemailer`. Unknown providers, and console mode in production, now fail instead of reporting a message as sent. Console mode prints the invite or reset link locally.

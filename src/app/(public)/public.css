@@ -5,10 +5,58 @@
   --mist: #e8faf1;
   --leaf: #b9ef98;
   --line: #638775;
+  --muted: #456457;
   --edge: clamp(18px, 3.25vw, 72px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Poster type: Bricolage Grotesque at its narrowest width */
+:where([data-dakauri-public]) :where(.daka-home, .public-page, footer) :where(h1, h2),
+:where(.daka-home h3),
+.poster-type {
+  font-family: var(--font-poster), var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.88;
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+
+/* Pattern set, two flat colours each */
+.genteng {
+  background: #087749 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='52'%3E%3Cg fill='%23b9ef98'%3E%3Cpath d='M2 0h44v8a22 16 0 0 1-44 0z'/%3E%3Cpath d='M-22 26h44v8a22 16 0 0 1-44 0zM26 26h44v8a22 16 0 0 1-44 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.anyaman {
+  background: #032d22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23e8faf1'%3E%3Cpath d='M1 3h22v5H1zM1 10h22v5H1zM1 17h22v5H1zM25 27h22v5H25zM25 34h22v5H25zM25 41h22v5H25z'/%3E%3C/g%3E%3Cg fill='%23b9ef98'%3E%3Cpath d='M27 1h5v22h-5zM34 1h5v22h-5zM41 1h5v22h-5zM3 25h5v22H3zM10 25h5v22h-5zM17 25h5v22h-5z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.sawah {
+  background: #b9ef98 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cpath d='M-60 14Q-30 34 0 14T60 14T120 14T180 14' fill='none' stroke='%23087749' stroke-width='9'/%3E%3C/svg%3E");
+}
+.kawung {
+  background: #e8faf1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23032d22'%3E%3Cellipse cx='14' cy='14' rx='8' ry='15' transform='rotate(-45 14 14)'/%3E%3Cellipse cx='42' cy='42' rx='8' ry='15' transform='rotate(-45 42 42)'/%3E%3Cellipse cx='42' cy='14' rx='8' ry='15' transform='rotate(45 42 14)'/%3E%3Cellipse cx='14' cy='42' rx='8' ry='15' transform='rotate(45 14 42)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tear-off calendar, sized by its own font-size */
+.calendar-sheet {
+  flex: none;
+  width: 10em;
+  padding: 0.7em 0 0.9em;
+  border-top: 1.1em solid var(--action);
+  background: var(--leaf);
+  color: var(--forest);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.calendar-sheet span {
+  display: block;
+}
+.calendar-sheet b {
+  display: block;
+  font: 800 7.4em / 0.9 var(--font-poster), sans-serif;
+  font-stretch: 75%;
 }
 
 /* Top emerald optical route transition progress */
@@ -19,8 +67,7 @@
   z-index: 90;
   pointer-events: none;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #087749, #4be39b 58%, #b9ef98);
-  box-shadow: 0 0 14px #4be39b99;
+  background: var(--action);
 }
 .daka-route-progress[data-state="loading"] {
   animation: daka-progress-glide 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -51,7 +98,7 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, #c9f7e4, #032d2280 85%);
+  background: #e8faf1;
 }
 
 [data-dakauri-public] :is(a, button, summary):focus-visible {
@@ -85,7 +132,8 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   text-decoration: none;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
   box-shadow: none;
   transition:
     background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -200,6 +248,17 @@
 .site-head > * {
   pointer-events: auto;
 }
+/* Steps aside while reading so links never sit on top of page text */
+.site-head {
+  transition:
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s;
+}
+.site-head[data-away="true"]:not(:focus-within) {
+  translate: 0 -100%;
+  visibility: hidden;
+}
 
 /* Brand wordmark (left) */
 .daka-brand {
@@ -303,6 +362,7 @@
   gap: 10px;
 }
 .daka-actions .btn {
+  white-space: nowrap;
   min-height: 40px;
   padding: 0.5rem 1.05rem;
   font-size: 0.875rem;
@@ -485,21 +545,16 @@
   }
 }
 
-/* Footer integration */
+/* Footer */
 [data-dakauri-public] footer {
-  margin-top: 0;
   background: var(--forest);
-  border-top: 1px solid #ffffff26;
-  --color-timber: #b9ef98;
+  color: #fff;
   overflow-wrap: anywhere;
 }
-[data-dakauri-public] footer .btn {
-  min-height: 40px;
-  font-size: 0.84rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: 8px;
+.footer-roof {
+  height: 78px;
+  background-color: var(--forest);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .daka-route-progress,
   .daka-route-veil {

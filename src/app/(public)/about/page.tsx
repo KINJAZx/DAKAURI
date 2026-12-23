@@ -1,7 +1,7 @@
 import { PublicPage } from "@/components/public/PublicPage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Users, CheckCircle2, Layers } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { parsePositiveInt } from "@/lib/http/responses";
 import { getPublicOrganizationData, recordAnonymousVisit } from "@/lib/services/publicData";
 
@@ -81,31 +81,20 @@ export default async function AboutPage({
             </ul>
           </div>
 
-          <div className="lg:col-span-12">
+          <div className="mt-8 lg:col-span-12">
             <h2 className="font-display text-2xl font-bold text-canopy">Lima Nilai Inti</h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {profile.values.map((val, idx) => (
-                <div
-                  key={idx}
-                  className="depth-card rounded-2xl border border-canopy/12 bg-ground p-5 shadow-2xs"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-surface font-display text-sm font-bold text-canopy tabular-nums-strict">
-                    {idx + 1}
-                  </span>
-                  <p className="mt-3 font-display text-base font-bold text-ink">{val}</p>
-                </div>
+            <ul className="value-list poster-type mt-5">
+              {profile.values.map((val) => (
+                <li key={val}>{val}</li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
 
       {/* Divisions */}
       <section className="mt-16">
-        <div className="flex items-center gap-2.5">
-          <Layers className="h-5 w-5 text-emerald" aria-hidden="true" />
-          <h2 className="font-display text-2xl font-bold text-canopy sm:text-3xl">Divisi</h2>
-        </div>
+        <h2 className="font-display text-2xl font-bold text-canopy sm:text-3xl">Divisi</h2>
 
         {divisions.length === 0 ? (
           <p className="mt-4 text-sm text-ink-muted">Belum ada data divisi yang tersedia.</p>
@@ -128,12 +117,9 @@ export default async function AboutPage({
       <section id="struktur-pengurus" className="mt-16 border-t border-canopy/10 pt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2.5">
-              <Users className="h-5 w-5 text-emerald" aria-hidden="true" />
-              <h2 className="font-display text-2xl font-bold text-canopy sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-canopy sm:text-3xl">
                 Struktur Pengurus
               </h2>
-            </div>
             <p className="mt-2 text-sm text-ink-muted">
               Pilih periode kepengurusan untuk melihat pengurus aktif maupun arsip periode sebelumnya.
               Potret pengurus hanya ditampilkan dengan persetujuan eksplisit.

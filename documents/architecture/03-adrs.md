@@ -57,7 +57,7 @@ Status: proposed · Last updated: 2026-12-23
 
 **Proposed 2026-12-23.** Apply the [design guide](02-design-system-motion-3d.md) to public pages. Keep ADR-003, the CMS and content model. The [reference site](https://peachweb.io/) informs visual hierarchy and navigation. Its implementation is unknown.
 
-- Use the requested [green and white palette](dakauri-colors.html) with gradients in the landscape, primary controls and impact band. Flat white reading surfaces protect legibility. The reference colors would obscure DAKAURI's chosen identity.
+- Use the requested [green and white palette](dakauri-colors.html) as flat colour fields. Flat white reading surfaces protect legibility. The reference colors would obscure DAKAURI's chosen identity.
 - Choose one full-width village scene, compact navigation and a transition into program evidence. The split layout in the December 22 build limits the space for the landscape and its reflection.
 - Retain the same server content, URLs and approval rules in the static and live views. An embedded third-party page or mandatory scroll sequence would make navigation and the performance budget harder to control.
 - Keep secondary art static and public tokens scoped. A second animated canvas competes for rendering time. Changing the shared defaults could affect CMS forms and tables.
@@ -68,6 +68,8 @@ Status: proposed · Last updated: 2026-12-23
 
 Extended the visual system to all public routes. Use pre-rendered Blender objects and scroll-linked transforms outside Home. A separate WebGL scene per route would add download and GPU costs without improving form entry, gallery navigation or long-form reading.
 
-Built on `ARYA` for Home and the shared header. Glass capsules, one progressive Blender scene, three perspective cards and a second diagonal gallery implement the new brief. Keep cards as HTML links and layered images so the single WebGL context remains available for the village.
+Built on `ARYA` for Home and the shared header. One progressive Blender scene, three flat program posters and a diagonal gallery implement the brief. Architecture 02 section 9 records the poster direction.
+
+Keep cards as HTML links and layered images so the single WebGL context remains available for the village.
 
 Use eligible album covers and local decorative panels for the gallery. A remote embed would break the server visibility policy. The action opens the existing documentation route. Visual sign-off remains pending.

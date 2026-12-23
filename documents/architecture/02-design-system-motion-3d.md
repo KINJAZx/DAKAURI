@@ -2,6 +2,8 @@
 
 Status: Public routes built on `ARYA` · Updated 2026-12-23 · Visual acceptance pending
 
+**Current direction, 2026-12-23: village print poster.** Section 9 describes the built public pages and takes precedence over earlier notes here on gradients, glass orbs, lake reflection, heading fonts, card tilt and startup on touch screens.
+
 Use this guide for future DAKAURI public UI work. The [SRS crosswalk](../README.md) governs content and behavior. The 2026-12-23 design request sets the visual direction. FR-11 remains a separate Should proposal. The December 22 build uses the earlier green, split layout.
 
 ## 1. Design brief
@@ -265,3 +267,22 @@ Respect server publication and consent checks in HTML, response data, media and 
 - Offline prototype, ran 2026-12-23 in Chrome. Tested widths 360, 390, 768, 960, 1024, 1440 and 1920 px, manual angles, pause, reduced motion, keyboard, simulated touch, modal focus return and the static path. No production test credit.
 - Heading check, ran 2026-12-23. With reduced motion and text hidden, sampled the full heading rectangle against white at seven viewport sizes, including 1920 × 740. Minimum 5.66:1. Recheck moving backgrounds separately.
 - See [local Home verification](04-test-plan.md). Full browser coverage, BKAL visual approval and human acceptance remain pending.
+
+## 9. Village print poster direction
+
+The stakeholder asked on 2026-12-23 for a distinctive graphic design without generic generated styling. The pages keep the Blender village, green and white palette, frameless navbar, 10 px buttons and landscape to impact order. Visual approval by BKAL UPJ remains pending.
+
+| Element | Built rule |
+| --- | --- |
+| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages. |
+| Display type | Bricolage Grotesque 800 at 75% width through `--font-poster`, loaded in the public layout. Plus Jakarta Sans stays for body and controls. The CMS keeps the root fonts. |
+| Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
+| Patterns | `genteng`, `anyaman`, `sawah` and `kawung` in `public.css`, two flat colours each. Used on the diagonal strip and footer roof only. |
+| Programs | Three edge to edge posters with the mapped 3D object. Pointer movement turns the object, not the text. |
+| Impact | `TileCount` draws one roof tile per recorded unit. Above 800 tiles each stands for 10, 100 or more and the scale is printed. The figure, year and source stay in text. |
+| Agenda | `CalendarSheet` shows a tear-off date. It is hidden from assistive technology because the full date follows in text. |
+| Navbar | Still frameless. It moves away while scrolling down and returns on upward scroll or keyboard focus, so links no longer cover page text. |
+| Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
+| Motion | Hero scroll, diagonal strip and roof tiles laid row by row. The repeated card and section entrances were removed. Reduced motion stays static. |
+
+Avoid arrow icons on ordinary links, numbered markers for unordered content and one card style for every section.
