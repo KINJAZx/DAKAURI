@@ -157,9 +157,36 @@
 }
 
 /* Program unggulan: glass cards on a dark stage, sized to fill one screen */
-.program-section,
-.showcase {
-  --stage: #011e19;
+/* Program, gallery and impact share this one backdrop. It stays in view while they scroll over it,
+   so there is no colour seam between them. Keep the three sections transparent */
+.stage-flow {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--forest);
+}
+.stage-flow::before {
+  content: "";
+  position: sticky;
+  z-index: -1;
+  top: 0;
+  display: block;
+  height: 100lvh;
+  margin-bottom: -100lvh;
+  background: radial-gradient(
+    ellipse 78% 50% at 50% 50%,
+    #0b5c3fff 0%,
+    #0b5c3ff9 10%,
+    #0b5c3fe7 20%,
+    #0b5c3fca 30%,
+    #0b5c3fa7 40%,
+    #0b5c3f80 50%,
+    #0b5c3f58 60%,
+    #0b5c3f35 70%,
+    #0b5c3f18 80%,
+    #0b5c3f06 90%,
+    #0b5c3f00 100%
+  );
 }
 :is(.program-section, .showcase) :is(h2, h3) {
   line-height: 0.94;
@@ -172,10 +199,6 @@
   flex-direction: column;
   justify-content: center;
   padding-block: clamp(76px, 10svh, 112px) clamp(36px, 5svh, 64px);
-  background:
-    linear-gradient(180deg, transparent 70%, var(--stage) 100%),
-    radial-gradient(ellipse 68% 58% at 75% 50%, #0a593a, transparent 66%),
-    linear-gradient(180deg, var(--forest), var(--stage));
   overflow: clip;
 }
 .program-section .section-line {
@@ -446,12 +469,9 @@
   text-decoration: underline;
 }
 
-/* Cerita dari desa binaan: overlapping frames cross a dark stage behind the title */
+/* Cerita dari desa binaan: overlapping frames cross the stage behind the title */
 .showcase {
   height: 170svh;
-  background:
-    radial-gradient(ellipse 72% 52% at 50% 52%, #085a3b 0%, transparent 68%),
-    var(--stage);
   overflow-x: clip;
 }
 .film-stage {
@@ -548,15 +568,21 @@
   background: radial-gradient(#ffffffda 1px, transparent 3px) 0 0/10px 10px;
   transform: rotate(-15deg);
 }
-/* Keeps the title readable whichever frame passes behind it */
-.film-stage::after {
-  content: "";
+/* The frames themselves fade out behind the title, so nothing dark covers the backdrop */
+.film-view {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 52% 36% at 50% 80%, #011e19f2 20%, #011e19b3 52%, transparent),
-    linear-gradient(transparent 56%, #011e19d9 82%, var(--stage));
-  pointer-events: none;
+  overflow: clip;
+  mask-image:
+    radial-gradient(ellipse 52% 36% at 50% 80%, #0000000d 20%, #0000004d 52%, #000), linear-gradient(#000 56%, #00000026 82%, #0000);
+  mask-composite: intersect;
+}
+/* On a phone held sideways the title reaches up into the frames */
+@media (max-height: 559px) and (orientation: landscape) {
+  .film-view {
+    mask-image:
+      radial-gradient(ellipse 44% 64% at 50% 74%, #0000000d 42%, #0000004d 70%, #000), linear-gradient(#000 56%, #00000026 82%, #0000);
+  }
 }
 .film-title {
   position: absolute;
@@ -578,8 +604,8 @@
     --frame: clamp(150px, min(48vw, 29svh), 420px);
     top: 40%;
   }
-  .film-stage::after {
-    background: linear-gradient(transparent 44%, #011e19d9 66%, var(--stage) 86%);
+  .film-view {
+    mask-image: linear-gradient(#000 44%, #00000026 66%, #0000 86%);
   }
   .film-title {
     bottom: clamp(36px, 10svh, 120px);
@@ -592,21 +618,6 @@
   --band-gap: clamp(16px, 1.8vw, 40px);
   overflow: clip;
   padding-block: clamp(44px, 5.6svh, 92px);
-  /* The glow fades out exactly at the top and bottom edge, so it meets the gallery without a line */
-  background: radial-gradient(
-    ellipse 76% 50% at 50% 50%,
-    #0c503d 0%,
-    #0c4f3c 10%,
-    #0b4b3a 20%,
-    #0a4636 30%,
-    #083f31 40%,
-    #07372b 50%,
-    #052f25 60%,
-    #032820 70%,
-    #02231c 80%,
-    #011f1a 90%,
-    #011e19 100%
-  );
   color: #fff;
 }
 .impact-section .section-line {

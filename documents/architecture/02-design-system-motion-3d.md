@@ -274,13 +274,13 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 
 | Element | Built rule |
 | --- | --- |
-| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the three dark Home stages below. |
+| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the three dark Home stages below. Those three share one backdrop, `.stage-flow` in `home.css`: forest with a soft green glow that stays in view while they scroll over it. Keep the sections transparent, because separate backgrounds left dark breaks between them. |
 | Heading type | Bricolage Grotesque 800 at 75% width through `posterFont.ts`, for every `h1` to `h4`, big figures and the wordmark. |
 | Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
 | Pattern | `genteng` in `public.css`, two flat colours, on the footer roof. |
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
-| Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. |
+| Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |
 | Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
 | Kabar dari lapangan | A leaf title panel with the megaphone beside one dark lead story and two white cards, all with 28 px corners. Text sets the height and pictures fill it. |
 | Agenda | `CalendarSheet` shows a tear-off date. It is hidden from assistive technology because the full date follows in text. |

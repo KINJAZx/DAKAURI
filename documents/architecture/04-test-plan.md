@@ -30,14 +30,15 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | Section height at 390 x 844 | Dampak program 1.94 screens, before 2.22. Kabar dari lapangan 1.43, before 1.24, because all stories now have a picture |
 | Text and overflow, both sections at 12 sizes from 320 to 2560 px | No text outside its card or under the 3D object, no sideways scroll |
 | Dampak program at 31 widths from 320 to 2560 px, sources closed and open | 3D object stays inside its card at the sides and bottom, and clear of the text |
-| Colour step between the gallery and Dampak program at 6 sizes | 0 to 1 of 255 levels, before 7 to 9 |
+| Shared backdrop from the hero to the end of Dampak program at 6 sizes | At most 2 of 255 colour levels between nearby rows, so no seam. It stops where Kabar dari lapangan starts |
+| Text contrast behind the gallery title and Dampak program heading while scrolling, at 5 sizes | 5.69:1 or higher |
 | One or two items, no pictures, long names, a 7-digit figure, at 3 sizes | No cut-off text. Checked by changing the rendered page, not CMS data |
-| Text contrast, Dampak program at 5 sizes from 320 to 1366 px with sources open | 5.29:1 or higher |
+| Text contrast, Dampak program at 5 sizes from 320 to 1366 px with sources open | 5.19:1 or higher |
 | Text contrast, Kabar dari lapangan at 1366, 820 and 390 px | 5.61:1 or higher |
 | Keyboard, scroll motion, reduced motion, no JavaScript | Sources open with Enter, objects settle, and all 9 figures are in the server HTML |
 | Typecheck, lint, build, Vitest | Passed, 19 of 19 tests, 4 new for `ImpactBand` |
 | axe-core on 10 URLs at 360 and 1440 px | 0 violations |
-| Lighthouse mobile on Home, three runs | Performance 100, 97 and 97, other categories 100. LCP 1.7 to 1.8 s, CLS 0, 991 KB |
+| Lighthouse mobile on Home, three runs | Performance 97, 96 and 96, other categories 100. LCP 1.7 to 1.8 s, CLS 0, 991 KB |
 
 Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
 

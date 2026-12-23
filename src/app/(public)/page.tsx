@@ -43,85 +43,90 @@ export default async function HomePage() {
 
   return (
     <HomeMotion intro={intro} landscape={<Landscape />}>
-      <section className="home-section program-section" id="program" data-nav-tone="dark">
-        <div className="section-line">
-          <h2>Program unggulan</h2>
-          <Link className="btn btn-dark" href="/programs">
-            Semua program <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </div>
-        {featuredPrograms.length ? (
-          <div className="program-deck">
-            {featuredPrograms.slice(0, 3).map((p) => (
-              <ProgramCard key={p.contentId} title={p.title} slug={p.slug} year={p.year} cover={p.cover} />
-            ))}
-          </div>
-        ) : (
-          <p>Belum ada program unggulan yang diterbitkan.</p>
-        )}
-        {featuredPrograms.slice(3).map((p) => (
-          <Link className="home-row" key={p.contentId} href={`/programs/${p.slug}`}>
-            {p.title}
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-        ))}
-      </section>
-
-      <section className="showcase" aria-labelledby="gallery-title" data-nav-tone="dark">
-        <div className="film-stage">
-          <div className="filmstrip" aria-hidden="true">
-            {Array.from({ length: 9 }, (_, i) => {
-              const cover = gallery[i]?.cover;
-              const motifs = ["air", "buku", "desa", "usaha"];
-              return (
-                <div key={i} className={`film-frame film-${i}`}>
-                  <span className="poster-type">DAKAURI</span>
-                  {cover ? (
-                    <img className="film-photo" src={cover.url} alt="" loading="lazy" width="840" height="700" />
-                  ) : i % 2 === 0 ? (
-                    <img src={`/3d/${motifs[(i / 2) % 4]}.webp`} alt="" loading="lazy" width="840" height="700" />
-                  ) : (
-                    <i />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div className="film-title">
-            <h2 id="gallery-title">
-              Cerita dari
-              <br />
-              desa binaan
-            </h2>
-            <Link className="btn btn-dark" href="/documentation">
-              Buka dokumentasi <ArrowUpRight aria-hidden="true" />
+      {/* One backdrop stays in view while these three sections scroll over it */}
+      <div className="stage-flow">
+        <section className="home-section program-section" id="program" data-nav-tone="dark">
+          <div className="section-line">
+            <h2>Program unggulan</h2>
+            <Link className="btn btn-dark" href="/programs">
+              Semua program <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
+          {featuredPrograms.length ? (
+            <div className="program-deck">
+              {featuredPrograms.slice(0, 3).map((p) => (
+                <ProgramCard key={p.contentId} title={p.title} slug={p.slug} year={p.year} cover={p.cover} />
+              ))}
+            </div>
+          ) : (
+            <p>Belum ada program unggulan yang diterbitkan.</p>
+          )}
+          {featuredPrograms.slice(3).map((p) => (
+            <Link className="home-row" key={p.contentId} href={`/programs/${p.slug}`}>
+              {p.title}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
+        </section>
 
-      <section className="home-section impact-section" id="dampak" data-nav-tone="dark">
-        <div className="section-line">
-          <div>
-            <h2>Dampak program</h2>
-            {impact.length > 0 && (
-              <p>Hasil yang tercatat dari {["satu", "dua", "tiga"][impact.length - 1]} program unggulan.</p>
-            )}
+        <section className="showcase" aria-labelledby="gallery-title" data-nav-tone="dark">
+          <div className="film-stage">
+            <div className="film-view" aria-hidden="true">
+              <div className="filmstrip">
+                {Array.from({ length: 9 }, (_, i) => {
+                  const cover = gallery[i]?.cover;
+                  const motifs = ["air", "buku", "desa", "usaha"];
+                  return (
+                    <div key={i} className={`film-frame film-${i}`}>
+                      <span className="poster-type">DAKAURI</span>
+                      {cover ? (
+                        <img className="film-photo" src={cover.url} alt="" loading="lazy" width="840" height="700" />
+                      ) : i % 2 === 0 ? (
+                        <img src={`/3d/${motifs[(i / 2) % 4]}.webp`} alt="" loading="lazy" width="840" height="700" />
+                      ) : (
+                        <i />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="film-title">
+              <h2 id="gallery-title">
+                Cerita dari
+                <br />
+                desa binaan
+              </h2>
+              <Link className="btn btn-dark" href="/documentation">
+                Buka dokumentasi <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <Link className="btn btn-dark" href="/programs?isFeatured=true">
-            Portofolio dampak
-          </Link>
-        </div>
-        {impact.length ? (
-          <ul className="impact-bands">
-            {impact.map((p) => (
-              <ImpactBand key={p.contentId} program={p} />
-            ))}
-          </ul>
-        ) : (
-          <p>Data dampak belum tersedia.</p>
-        )}
-      </section>
+        </section>
+
+        <section className="home-section impact-section" id="dampak" data-nav-tone="dark">
+          <div className="section-line">
+            <div>
+              <h2>Dampak program</h2>
+              {impact.length > 0 && (
+                <p>Hasil yang tercatat dari {["satu", "dua", "tiga"][impact.length - 1]} program unggulan.</p>
+              )}
+            </div>
+            <Link className="btn btn-dark" href="/programs?isFeatured=true">
+              Portofolio dampak
+            </Link>
+          </div>
+          {impact.length ? (
+            <ul className="impact-bands">
+              {impact.map((p) => (
+                <ImpactBand key={p.contentId} program={p} />
+              ))}
+            </ul>
+          ) : (
+            <p>Data dampak belum tersedia.</p>
+          )}
+        </section>
+      </div>
 
       <section className="home-section story-section" data-nav-tone="light">
         <div className="story-board">
