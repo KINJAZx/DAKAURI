@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UKM DAKAURI UPJ · Prototipe 3D</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#032d22;--pine:#064532;--leaf:#b9ef98;--mist:#e8faf1;--action:linear-gradient(135deg,#087749,#04603e 56%,#064532);--edge:clamp(18px,3vw,60px);color:white;background:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{appearance:none;border:0;background:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+h1,h2,h3{font-weight:500;line-height:1.02;letter-spacing:-.052em}
+.bar,.actions,.view,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{position:absolute;inset:22px var(--edge) auto;z-index:5;justify-content:space-between;color:var(--ink)}
+.brand{font-size:clamp(22px,2.1vw,36px);font-weight:750;letter-spacing:-.06em;display:inline-flex;align-items:center;gap:9px}
+.brand svg{width:1.25em;height:1.25em}
+.pill,nav,.menu,.view{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;padding:0 21px;gap:10px;font-weight:500}
+.pill,.menu{background:white;color:var(--ink)}
+.outline{background:#032d2233;color:white;border:1px solid white}
+.pill:hover,nav a:hover,nav button:hover,footer a:hover,.menu:hover,.view button:hover{text-decoration:underline;text-underline-offset:5px}
+.green,.menu{background:var(--action);color:white}
+nav{background:#fffc;padding:2px 10px;gap:0;backdrop-filter:blur(16px);box-shadow:0 4px 25px #124f3010}
+nav>*{min-height:44px;display:flex;align-items:center;padding:0 14px}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);height:max(740px,100svh)}
+.world,.veil,.mountains,.dive{position:absolute;inset:0;pointer-events:none}
+.world{background:radial-gradient(ellipse at 61% 38%,#fffde9 0%,#fcffe6a8 15%,transparent 42%),linear-gradient(#fbfffc,#d8f5eb 29%,#fcffe8 56%,#aeecb9 68%,#34a478 69%,#032d22)}
+.mountains{height:72%;width:100%}
+.lake{position:absolute;inset:68% 0 0;background:linear-gradient(180deg,#d6ffbf 0%,#53c49c 8%,#1d997b 38%,#032d22 100%);overflow:hidden}
+.lake:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(179deg,#dffff641 0 1px,transparent 2px 9px,#fff2 10px,transparent 11px 23px);mask-image:linear-gradient(#000,transparent 90%)}
+.orb{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 28% 15%,white 0 1%,transparent 12%),radial-gradient(ellipse at 57% 95%,#f4ffd7,transparent 43%),linear-gradient(174deg,#dcffe8 3%,#91e4c0 31%,#177957 48%,#07372f 52%,#beffd1 55%,#57d297 72%,#fff6a9);box-shadow:inset 2px 2px 7px #fffffff2,inset -6px -7px 14px #33ffba45,0 16px 32px #03452814;animation:float 6s ease-in-out infinite alternate}
+.a{width:clamp(60px,8.3vw,155px);left:19%;top:27%}
+.b{width:clamp(48px,6vw,116px);right:8%;top:48%;animation-delay:-3s}
+.c{width:clamp(21px,2.2vw,40px);right:18%;top:23%;animation-delay:-4s}
+.veil{background:radial-gradient(ellipse 60% 57% at 18% 91%,#032d22 2%,#032d22ee 54%,transparent 97%),linear-gradient(transparent 74%,#032d22)}
+.dive{background:linear-gradient(transparent,#032d22 82%);opacity:var(--depth,0)}
+.island,.mirror{width:min(53vw,85vh);position:absolute;left:58%;transform:translateX(-50%);top:12%;height:55%}
+.island{touch-action:pan-y;cursor:ew-resize;perspective:1100px}
+.island img,.mirror img{object-fit:contain;height:100%;width:100%;user-select:none;pointer-events:none}
+.island img{animation:float 5s ease-in-out infinite alternate;filter:drop-shadow(0 17px 17px #00381d35)}
+.flying{height:100%;transform:translate3d(0,var(--drop,0px),0) scale(var(--zoom,1));transform-origin:50% 68%}
+.mirror{top:0;height:172%;filter:blur(3px);opacity:.48;mask-image:linear-gradient(black,transparent 66%)}
+.mirror img{transform:scaleY(-1)}
+.ripple{position:absolute;top:1%;left:58%;width:28%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#033c2eb3,transparent 68%);border:1px solid #eeffc490}
+.copy{position:absolute;left:6%;bottom:7%;max-width:52%}
+h1{font-size:clamp(48px,min(5.15vw,9.8vh),104px)}
+.copy p{margin:15px 0 25px;font-size:clamp(18px,1.5vw,24px);letter-spacing:-.02em}
+.jump{display:flex;flex-direction:column;justify-content:space-between;position:absolute;right:var(--edge);bottom:7%;width:clamp(166px,14vw,245px);aspect-ratio:1.24;padding:19px;background:var(--action);border-radius:24px;border:1px solid #ffffffad;font-size:clamp(24px,2vw,32px);line-height:1.05;letter-spacing:-.045em}
+.jump span{align-self:end;font-size:1.3em;transition:transform .22s}
+.jump:hover span{transform:translateY(4px)}
+.view{position:absolute;left:59%;bottom:9%;transform:translateX(-50%);background:#032d22e8;padding:0 3px;gap:0;border:1px solid #ffffff73}
+.view button{padding:0 12px;min-width:44px;min-height:44px;border-radius:14px}
+.view button:disabled{opacity:.6;cursor:default}
+.view button+button{border-left:1px solid #ffffff36}
+#program{padding:clamp(66px,10vw,152px) 5.5% clamp(100px,14vw,202px);background:radial-gradient(ellipse at 80% 70%,#095336,transparent 57%),linear-gradient(#032d22,#021f18)}
+h2{font-size:clamp(40px,5vw,84px)}
+#program>p{margin:16px 0 30px;color:var(--mist);font-size:18px}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(15px,2vw,42px);align-items:start}
+.slot{perspective:1050px;padding-block:28px}
+.slot:nth-child(2){margin-top:4vw}
+.slot:nth-child(3){margin-top:8vw}
+.card{display:block;position:relative;text-align:left;width:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;border-radius:30px;padding:0 clamp(19px,2.2vw,36px) 28px;isolation:auto}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 44%,#032d22aa 69%),radial-gradient(circle at var(--mx,50%) var(--my,18%),#ffffff3d,transparent 48%),linear-gradient(156deg,var(--hue),#063d31 78%);border:1px solid #ffffff55;border-radius:inherit;box-shadow:0 36px 50px -20px #00181080;transform:translateZ(-6px)}
+.card img{display:block;width:100%;aspect-ratio:1.2;object-fit:contain;transform:translateZ(42px) translateY(-3%);filter:drop-shadow(0 24px 18px #032d2270);transition:transform .32s;pointer-events:none}
+.card:is(:hover,:focus-visible) img{transform:translateZ(84px) translateY(-10%) scale(1.05)}
+.card span,.card strong{display:block;position:relative;transform:translateZ(18px)}
+.card strong{font-weight:500;letter-spacing:-.04em;font-size:clamp(24px,2.35vw,46px);line-height:1.15;margin:7px 0 26px}
+.tag{font-size:15px;color:var(--mist)}
+.card .more{display:flex;justify-content:space-between;padding-top:16px;border-top:1px solid #fff6;align-items:center}
+.more b{font-size:22px;font-weight:400}
+footer{padding:35px 5.5%;justify-content:space-between;background:white;color:var(--ink)}
+dialog{border:0;color:var(--ink);padding:32px;border-radius:28px;width:min(490px,92vw);max-height:88svh}
+dialog::backdrop{background:#011e18ba;backdrop-filter:blur(7px)}
+dialog .close{position:absolute;right:16px;top:16px;border-radius:50%;background:var(--mist);width:44px;height:44px;font-size:26px}
+dialog h2{font-size:clamp(30px,7vw,38px);margin:30px 0 20px}
+dialog p{margin-bottom:24px}
+dialog img{width:100%;height:clamp(120px,28vh,280px);object-fit:contain;background:var(--mist);border-radius:18px}
+body:has(dialog[open]){overflow:hidden}
+@keyframes float{to{translate:0 -13px}}
+@media(max-width:960px){
+ nav,.bar>.green{display:none}
+ .menu{display:inline-flex}
+ nav.open{display:flex;position:absolute;top:64px;right:0;flex-direction:column;align-items:stretch;background:white;padding:14px;box-shadow:0 16px 40px #032d222b}
+ .hero{height:max(800px,100svh)}
+ .island,.mirror,.ripple{left:50%}
+ .island,.mirror{width:min(82vw,60vh)}
+ .island{top:11%;height:45%}
+ .lake{top:56%}.mirror{height:102%}
+ .mountains{height:60%}
+ .copy{left:5%;bottom:5%;max-width:90%}
+ .view{left:auto;right:5%;transform:none;bottom:39%}
+ .jump{display:none}
+ .veil{background:linear-gradient(transparent 50%,#032d22ee 65%,#032d22)}
+ .a{left:7%}.b{right:4%;top:40%}.c{right:13%;top:17%}
+ .deck{grid-template-columns:1fr;max-width:490px;margin:auto}
+ .slot:nth-child(n){margin:0;padding:16px 0}
+ .card img{height:clamp(180px,53vw,275px)}
+ .card strong{font-size:32px}
+}
+@media(max-width:620px){
+ .bar{top:15px}.bar>.green{display:none}
+ .hero{height:max(760px,100svh)}
+ .island,.mirror{width:99vw}
+ .island{top:12%;height:39%}
+ .lake{top:51%}.mirror{height:80%}.mountains{height:54%}
+ .a{top:17%;left:4%;width:45px}.b{top:40%;width:36px}
+ .view{bottom:auto;top:52%;font-size:14px}
+ .copy{max-width:94%}
+ .copy{bottom:4.5%}
+ h1{font-size:clamp(32px,8.9vw,50px);line-height:1.06}
+ .copy p{margin:12px 0 20px;font-size:16px}
+ .pill,.menu{font-size:15px;padding:0 15px}
+ .veil{background:linear-gradient(transparent 49%,#032d22f5 65%,#032d22)}
+ .slot{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+.still *,.still .card:is(:hover,:focus-visible) img{animation-play-state:paused!important;transition:none!important}
+.still .card:is(:hover,:focus-visible) img{transform:translateZ(42px) translateY(-3%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+<noscript><style>
+.orb,.island img{animation:none}
+.island{cursor:default}
+button[data-about],.more,.card .more{display:none}
+.card{cursor:default;pointer-events:none}
+</style></noscript>
+</head>
+<body>
+<header class="bar">
+<a class="brand" href="#beranda"><svg viewBox="0 0 48 48" aria-hidden="true" fill="#087749"><path d="M2 19Q18 18 22 4v22Q5 36 2 19"/><path d="M2 25Q15 34 46 18Q43 42 24 44Q7 41 2 25"/><path d="M26 24V5Q32 14 46 14Z" fill="#56ad49"/></svg>DAKAURI</a>
+<button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu ☰</button>
+<nav id="nav" aria-label="Navigasi prototipe">
+<a href="#beranda">Beranda</a><button data-about>Tentang kami</button><a href="#program">Program ↓</a>
+</nav>
+<a class="pill green" href="#program">Lihat program</a>
+</header>
+<main>
+<section class="hero" id="beranda" aria-label="Beranda">
+<div class="world" aria-hidden="true">
+<svg class="mountains" viewBox="0 0 1440 620" preserveAspectRatio="none">
+<defs>
+<linearGradient id="far" x2="0" y2="1"><stop stop-color="#8ddfb3"/><stop offset=".65" stop-color="#e1fac4"/></linearGradient>
+<linearGradient id="mid" x2=".06" y2="1"><stop stop-color="#51b689"/><stop offset=".46" stop-color="#80d88b"/><stop offset="1" stop-color="#047149"/></linearGradient>
+<linearGradient id="near" x2=".04" y2="1"><stop stop-color="#b9ef98"/><stop offset=".32" stop-color="#6bc457"/><stop offset=".88" stop-color="#09633c"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".57 .21" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#far)" d="M0 364Q127 255 358 386T807 366T1270 334Q1390 349 1440 315V620H0Z"/>
+<path fill="url(#mid)" d="M0 361Q177 265 396 413T881 421Q1070 353 1216 404T1440 334V620H0Z"/>
+<path fill="url(#mid)" d="M0 392Q216 460 453 473T938 466Q1204 406 1440 383V620H0Z"/>
+<path fill="url(#near)" d="M0 407Q295 438 484 513T914 523Q1115 433 1440 447V620H0Z"/>
+<path fill="url(#near)" d="M0 526Q340 466 675 546T1440 493V620H0Z"/>
+</svg>
+<svg width="100%" height="100%" style="position:absolute;opacity:.13;mix-blend-mode:multiply"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div class="lake"><div class="mirror"><img src="3d/desa.webp" alt=""></div><div class="ripple"></div></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+</div>
+<div class="island"><div class="flying"><img src="3d/desa.webp" alt="Diorama desa dengan pendopo, pepohonan dan saluran air di atas teras hijau." draggable="false"></div></div>
+<div class="veil"></div><div class="dive"></div>
+<div class="view" role="group" aria-label="Sudut pandang desa" hidden>
+<button aria-label="Putar desa ke kiri" id="prev">←</button><button id="pause">Jeda 3D</button><button aria-label="Putar desa ke kanan" id="next">→</button>
+</div>
+<div class="copy"><h1>Langkah Kecil untuk<br>Membangun Negeri</h1>
+<p>UKM DAKAURI UPJ</p>
+<div class="actions"><a class="pill" href="#program">Lihat program</a><button class="pill outline" data-about>Tentang kami</button></div></div>
+<a class="jump" href="#program">Jelajahi<br>kegiatan<span aria-hidden="true">↓</span></a>
+</section>
+<section id="program">
+<h2>Program pengabdian</h2>
+<p>Pilih kartu untuk melihat cerita di balik setiap program.</p>
+<div class="deck">
+<div class="slot"><button class="card" disabled data-model="air" style="--hue:#187e83" aria-haspopup="dialog">
+<img src="3d/air.webp" alt=""><span class="tag">PHP2D 2020</span><strong>Saluran air</strong><span class="more">Lihat cerita <b aria-hidden="true">↗</b></span>
+</button></div>
+<div class="slot"><button class="card" disabled data-model="usaha" style="--hue:#669541" aria-haspopup="dialog">
+<img src="3d/usaha.webp" alt=""><span class="tag">DAMBADES 2024</span><strong>Digitalisasi UMKM</strong><span class="more">Lihat cerita <b aria-hidden="true">↗</b></span>
+</button></div>
+<div class="slot"><button class="card" disabled data-model="buku" style="--hue:#248c62" aria-haspopup="dialog">
+<img src="3d/buku.webp" alt=""><span class="tag">DAMBADES 2025</span><strong>Ruang belajar</strong><span class="more">Lihat cerita <b aria-hidden="true">↗</b></span>
+</button></div>
+</div>
+<noscript><p>PHP2D 2020 berfokus pada saluran air. DAMBADES 2024 mencakup revitalisasi madrasah dan digitalisasi UMKM. DAMBADES 2025 berfokus pada ruang belajar.</p></noscript>
+</section>
+</main>
+<footer><span>UKM DAKAURI UPJ · Prototipe desain</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+<dialog aria-labelledby="title">
+<button class="close" aria-label="Tutup">×</button>
+<h2 id="title"></h2><p id="story"></p><img hidden alt="">
+<div class="actions" id="rotate" hidden><button class="pill green" aria-label="Sudut sebelumnya">←</button><span>Putar objek</span><button class="pill green" aria-label="Sudut berikutnya">→</button></div>
+</dialog>
+<script>
+const $=selector=>document.querySelector(selector)
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const root=document.documentElement
+const hero=$('.hero'), island=$('.island'), menu=$('.menu'), nav=$('nav')
+const dialog=$('dialog'), photo=$('dialog img'), controls=$('#rotate')
+const cards=[...document.querySelectorAll('.card')]
+const stories={
+ air:'Pada 2020, DAKAURI mengerjakan saluran air melalui PHP2D.',
+ usaha:'Dalam DAMBADES 2024, DAKAURI mendukung digitalisasi usaha mikro, kecil, dan menengah. Kegiatan tahun itu juga mencakup revitalisasi madrasah.',
+ buku:'Pada 2025, DAMBADES berfokus pada ruang belajar di desa. Miniatur pendopo di atas buku menggambarkan tema pendidikan dalam kegiatan ini.'
+}
+let paused=false,angle=0,start=null,model,frame=0,trigger,raf=0
+function still(){return paused||motion.matches}
+function path(key,index){return '3d/'+key+(index||'')+'.webp'}
+function turn(value){
+ const target=Math.min(4,Math.max(-4,value))
+ if(target===angle)return
+ angle=target
+ $('.flying img').src=$('.mirror img').src=path('desa',angle)
+ $('#prev').disabled=angle===-4
+ $('#next').disabled=angle===4
+}
+$('#prev').onclick=()=>turn(angle-1)
+$('#next').onclick=()=>turn(angle+1)
+island.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ start={x:e.clientX,angle}
+ island.setPointerCapture(e.pointerId)
+}
+island.onpointermove=e=>{
+ if(start&&e.isPrimary)turn(start.angle+Math.round((e.clientX-start.x)/Math.min(48,island.clientWidth/9)))
+}
+island.onlostpointercapture=()=>start=null
+function reset(card){
+ card.removeAttribute('data-tilted')
+ for (const key of ['--rx','--ry','--mx','--my'])card.style.removeProperty(key)
+ card.querySelector('img').src=path(card.dataset.model,0)
+}
+function tilt(card,x,y){
+ if(still())return
+ card.dataset.tilted='true'
+ card.style.setProperty('--rx',-y*8+'deg')
+ card.style.setProperty('--ry',x*12+'deg')
+ card.style.setProperty('--mx',50+x*50+'%')
+ card.style.setProperty('--my',50+y*50+'%')
+ const img=card.querySelector('img'),url=path(card.dataset.model,Math.round(x*2))
+ if(img.getAttribute('src')!==url)img.src=url
+}
+for(const card of cards){
+ card.disabled=false
+ card.onpointermove=e=>{
+  if(e.pointerType!=='mouse')return
+  const r=card.parentElement.getBoundingClientRect()
+  tilt(card,2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1)
+ }
+ card.onfocus=()=>tilt(card,.44,-.48)
+ card.onpointerleave=card.onblur=()=>reset(card)
+ card.onclick=()=>show(card)
+}
+function show(node){
+ trigger=node
+ model=node.dataset.model
+ frame=0
+ $('#title').textContent=model?node.querySelector('strong').textContent:'Dari Kami Untuk Negeri'
+ $('#story').textContent=model?stories[model]:'UKM DAKAURI Universitas Pembangunan Jaya berfokus pada pengabdian masyarakat. Jelajahi program kami di bidang infrastruktur, usaha lokal, dan pendidikan.'
+ controls.hidden=photo.hidden=!model
+ if(model){photo.src=path(model,0);photo.alt='Miniatur '+$('#title').textContent+' dari '+node.querySelector('.tag').textContent}
+ dialog.showModal()
+}
+controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ frame=((frame+(i?1:-1)+7)%5)-2
+ photo.src=path(model,frame)
+})
+$('.close').onclick=()=>dialog.close()
+dialog.onclose=()=>{trigger.focus({preventScroll:true})}
+document.querySelectorAll('[data-about]').forEach(b=>b.onclick=()=>show(b))
+function toggle(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+ menu.textContent=open?'Tutup ×':'Menu ☰'
+}
+menu.hidden=false
+menu.onclick=()=>toggle(!nav.classList.contains('open'))
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>toggle(false))
+document.addEventListener('keydown',e=>{
+ if(!dialog.open&&e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}
+})
+function draw(){
+ raf=0
+ if(still())return
+ const t=Math.max(0,Math.min(1,scrollY/hero.offsetHeight))
+ hero.style.setProperty('--drop',t*hero.offsetHeight*.35+'px')
+ hero.style.setProperty('--zoom',1+t*.18)
+ hero.style.setProperty('--depth',Math.min(1,t*1.4))
+}
+function refresh(){
+ root.classList.toggle('still',still())
+ $('#pause').hidden=motion.matches
+ $('#pause').textContent=paused?'Putar 3D':'Jeda 3D'
+ if(still()){
+  cards.forEach(reset)
+  if(motion.matches)hero.removeAttribute('style')
+ }else draw()
+}
+$('.view').hidden=false
+const visible=new IntersectionObserver(entries=>{hero.classList.toggle('still',!entries[0].isIntersecting)})
+visible.observe(hero)
+$('#pause').onclick=()=>{paused=!paused;refresh()}
+motion.addEventListener('change',refresh)
+function update(){if(!raf&&!still())raf=requestAnimationFrame(draw)}
+addEventListener('scroll',update,{passive:true})
+addEventListener('resize',update)
+refresh()
+</script>
+</body>
+</html>

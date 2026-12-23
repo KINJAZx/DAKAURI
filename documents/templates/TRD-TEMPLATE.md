@@ -2,9 +2,9 @@
 
 Status: proposed | built on branch `<branch>` | deployed · Last verified: YYYY-MM-DD (<what it was checked against>)
 Code: `<path>` for each file the feature touches (planned) when not built yet
-Source: PRD `../prd/NN-<name>.md`
+Source: [PRD-NN](../prd/README.md) (replace with the paired file)
 
-<!-- Delete every comment before saving. Sections 1 and 3 to 9 are required. -->
+<!-- Delete every comment before saving. Keep all nine numbered sections. Write None for an empty section. Appendices are unnumbered. -->
 
 ## 1. Purpose and scope
 
@@ -34,7 +34,7 @@ Key decisions:
 
 ## 5. Interfaces
 
-<!-- Endpoints, messages, tables, fields, statuses. Name the owner of each. -->
+<!-- Name owners, paths, verbs, input, response, state transitions and errors. Link the shared HTTP, role and data contracts. -->
 
 | Item | Detail |
 | ---- | ------ |
@@ -58,7 +58,9 @@ Errors:
 
 ## 8. Verification
 
-<!-- Say what ran and what did not. Never mark a check done without running it. -->
+<!-- Cite source reviews with dates separately. Link TC and NFR evidence. Never mark a check done without running it. -->
+
+Application tests: Nothing has run yet.
 
 - Unit:
 - Integration:

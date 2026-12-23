@@ -1,0 +1,96 @@
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  check,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
+import { admin } from "./auth";
+import { mediaAsset } from "./support";
+
+export const profile = pgTable(
+  "profile",
+  {
+    id: integer("id").primaryKey(),
+    organizationName: text("organization_name").notNull(),
+    slogan: text("slogan").notNull(),
+    history: text("history").notNull(),
+    vision: text("vision").notNull(),
+    mission: jsonb("mission").$type<string[]>().notNull(),
+    values: jsonb("values").$type<string[]>().notNull(),
+    version: integer("version").notNull().default(1),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedByAdminId: integer("updated_by_admin_id").references(() => admin.adminId, {
+      onDelete: "restrict",
+    }),
+  },
+  (t) => [check("profile_singleton_id", sql`${t.id} = 1`)]
+);
+
+export const period = pgTable(
+  "period",
+  {
+    periodId: integer("period_id").primaryKey().generatedByDefaultAsIdentity(),
+    startYear: integer("start_year").notNull(),
+    endYear: integer("end_year").notNull(),
+    isActive: boolean("is_active").notNull().default(false),
+    version: integer("version").notNull().default(1),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedByAdminId: integer("updated_by_admin_id").references(() => admin.adminId, {
+      onDelete: "restrict",
+    }),
+  },
+  (t) => [
+    uniqueIndex("period_year_pair_unique").on(t.startYear, t.endYear),
+    uniqueIndex("period_single_active_unique")
+      .on(t.isActive)
+      .where(sql`${t.isActive} = true`),
+    check("period_year_order", sql`${t.endYear} >= ${t.startYear}`),
+  ]
+);
+
+export const division = pgTable("division", {
+  divisionId: integer("division_id").primaryKey().generatedByDefaultAsIdentity(),
+  name: text("name").notNull().unique(),
+  description: text("description").notNull(),
+  displayOrder: integer("display_order").notNull().default(0),
+  version: integer("version").notNull().default(1),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedByAdminId: integer("updated_by_admin_id").references(() => admin.adminId, {
+    onDelete: "restrict",
+  }),
+});
+
+export const officer = pgTable(
+  "officer",
+  {
+    officerId: integer("officer_id").primaryKey().generatedByDefaultAsIdentity(),
+    periodId: integer("period_id")
+      .notNull()
+      .references(() => period.periodId, { onDelete: "restrict" }),
+    divisionId: integer("division_id")
+      .notNull()
+      .references(() => division.divisionId, { onDelete: "restrict" }),
+    name: text("name").notNull(),
+    position: text("position").notNull(),
+    photoId: integer("photo_id").references(() => mediaAsset.assetId, {
+      onDelete: "restrict",
+    }),
+    photoAlt: text("photo_alt"),
+    photoConsent: boolean("photo_consent").notNull().default(false),
+    version: integer("version").notNull().default(1),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedByAdminId: integer("updated_by_admin_id").references(() => admin.adminId, {
+      onDelete: "restrict",
+    }),
+  },
+  (t) => [
+    index("officer_period_idx").on(t.periodId),
+    index("officer_division_idx").on(t.divisionId),
+  ]
+);

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Private local uploads, backups, and logs
+.storage/
+backups/
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+
+# Test & coverage outputs
+coverage/
+playwright-report/
+test-results/

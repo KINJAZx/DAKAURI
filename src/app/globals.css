@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #F7F9F8;
+  --color-surface: #ECF2EF;
+  --color-canopy: #0E3A2F;
+  --color-emerald: #147A58;
+  --color-timber: #C87A19;
+  --color-ink: #111B18;
+  --color-ink-muted: #4B5D57;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-tap-highlight-color: rgba(20, 122, 88, 0.14);
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald);
+    outline-offset: 2px;
+  }
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 58, 47, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 58, 47, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-dakauri {
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+.prose-dakauri p {
+  margin-bottom: 1.15rem;
+}
+.prose-dakauri h2,
+.prose-dakauri h3,
+.prose-dakauri h4 {
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-canopy);
+}
+.prose-dakauri h2 {
+  font-size: 1.5rem;
+}
+.prose-dakauri h3 {
+  font-size: 1.25rem;
+}
+.prose-dakauri ul,
+.prose-dakauri ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+.prose-dakauri ul {
+  list-style-type: disc;
+}
+.prose-dakauri ol {
+  list-style-type: decimal;
+}
+.prose-dakauri li {
+  margin-bottom: 0.4rem;
+}
+.prose-dakauri blockquote {
+  border-left: 3px solid var(--color-timber);
+  padding-left: 1rem;
+  color: var(--color-ink-muted);
+  margin: 1.25rem 0;
+}
+.prose-dakauri a {
+  color: var(--color-emerald);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

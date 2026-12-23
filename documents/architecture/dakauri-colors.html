@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palet hijau dan putih · UKM DAKAURI</title>
+<style id="tokens">
+[data-dakauri-public] {
+  --public-white: #FFFFFF;
+  --public-mist: #E8FAF1;
+  --public-leaf: #B9EF98;
+  --public-action: #087749;
+  --public-pine: #064532;
+  --public-ink: #032D22;
+  --public-muted: #456457;
+  --public-line: #638775;
+  --public-error: #AD2B20;
+  --public-sky: linear-gradient(180deg, #FFFFFF 0%, #E8FAF1 24%, #A0E6BD 58%, #087749 100%);
+  --public-water: linear-gradient(180deg, #B9EF98 0%, #31B882 18%, #087749 55%, #032D22 100%);
+  --public-primary: linear-gradient(135deg, #087749 0%, #04603E 56%, #064532 100%);
+  --public-impact: linear-gradient(180deg, #032D22 0%, #064532 50%, #032D22 100%);
+  --public-shade: radial-gradient(ellipse 62% 62% at 18% 84%, #032D22 0%, rgb(3 45 34 / 89%) 46%, rgb(3 45 34 / 16%) 75%, rgb(3 45 34 / 0%) 100%);
+  --public-fade: linear-gradient(180deg, rgb(3 45 34 / 0%) 0%, rgb(3 45 34 / 94%) 34%, #032D22 100%);
+}
+</style>
+<style>
+* { box-sizing:border-box }
+body { color:var(--public-ink); background:white; margin:0; font:16px/1.55 "Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif }
+main,header { width:min(1220px,91%); margin:auto }
+header,.row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px }
+header { padding:24px 0; border-bottom:1px solid #d5e5dd }
+header b { font-size:22px; letter-spacing:-1px }
+header span,p,small { color:var(--public-muted) }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { font-weight:500; line-height:1.1; letter-spacing:-.045em; text-wrap:balance }
+h1 { font-size:clamp(38px,5vw,70px); margin-block:42px 12px }
+h2 { font-size:clamp(30px,3.5vw,46px); margin-bottom:12px }
+h3 { font-size:26px }
+section { margin:64px 0 }
+button { border:0; background:transparent; color:inherit; font:inherit; cursor:pointer; min-height:46px; min-width:46px; padding:9px 18px; border-radius:14px }
+button:focus-visible { outline:3px solid var(--public-action); outline-offset:4px }
+button:hover { text-decoration:underline; text-underline-offset:4px }
+button.primary { color:white; background:var(--public-primary); font-weight:500; min-height:50px; padding-inline:24px }
+button.primary:hover { background:var(--public-pine) }
+button.primary:active { background:var(--public-ink) }
+.switch { background:var(--public-mist); padding:4px; border-radius:18px; display:flex; gap:4px }
+[aria-pressed="true"] { color:white; background:var(--public-pine) }
+figure { margin-top:24px; background:var(--public-mist); border-radius:20px; overflow:hidden }
+figure[data-mode="phone"] { width:min(390px,100%); margin-inline:auto }
+figure img { width:100%; display:block }
+figure + a { display:inline-block; color:var(--public-action); padding:12px 0 }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:24px }
+.color { padding:0; text-align:left; display:grid; gap:4px; align-content:start; overflow-wrap:anywhere }
+.color strong { display:flex; justify-content:space-between; gap:6px; font-weight:600; flex-wrap:wrap }
+.color i { display:block; height:108px; border-radius:14px; box-shadow:inset 0 0 0 1px #032d221c; margin-bottom:8px }
+.color small { font-size:14px }
+code,textarea { font:14px/1.55 ui-monospace,Menlo,monospace; font-weight:400 }
+#gradients i { height:150px }
+#components { background:var(--public-mist); padding:clamp(20px,3vw,40px); border-radius:24px }
+#components p { margin:10px 0 22px; max-width:57ch }
+#components.dark { background:var(--public-impact); color:white }
+#components.dark p { color:var(--public-mist) }
+.dark .primary { color:var(--public-ink); background:white }
+.dark .primary:hover { background:var(--public-mist) }
+.dark .primary:active { background:var(--public-leaf) }
+.dark .primary:focus-visible { outline-color:var(--public-leaf) }
+#components .switch { color:var(--public-ink) }
+details { margin:30px 0 60px }
+summary { cursor:pointer; font-weight:600; padding:12px 0 }
+textarea { display:block; width:100%; min-height:300px; color:var(--public-ink); background:white; border:1px solid var(--public-line); padding:12px; border-radius:10px }
+#notice { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; background:var(--public-ink); color:white; padding:12px 20px; border-radius:14px; pointer-events:none }
+#notice:empty { display:none }
+@media(max-width:850px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:560px) { .grid { grid-template-columns:1fr; gap:16px } section { margin:44px 0 } header { gap:2px } .color i { height:80px } #gradients i { height:110px } }
+</style>
+</head>
+<body data-dakauri-public>
+<header><b>DAKAURI</b><span>Panduan desain web publik · Usulan</span></header>
+<main>
+<h1>Hijau dan putih</h1>
+<div class="row">
+  <p>Perbukitan hijau, cahaya pagi, dan pantulan pendopo di air.</p>
+  <div class="switch" role="group" aria-label="Ukuran sketsa">
+    <button type="button" aria-pressed="true" data-mode="wide">Desktop</button>
+    <button type="button" aria-pressed="false" data-mode="phone">Ponsel</button>
+  </div>
+</div>
+<figure data-mode="wide"><img src="3d/desktop.webp" alt="Studi Beranda DAKAURI dengan slogan dan tombol putih di atas pantulan pendopo."></figure>
+<a href="dakauri-3d.html">Coba desa dan kartu 3D interaktif</a>
+<section>
+<h2>Warna dasar</h2>
+<p>Pilih warna untuk menyalin kode HEX. Tiga warna terakhir membantu pembacaan dan pengisian formulir.</p>
+<div class="grid" id="colors"></div>
+</section>
+<section>
+<h2>Gradasi</h2>
+<p>Pilih contoh untuk menyalin nilai CSS. Dua lapisan pelindung teks ditampilkan di atas warna mint.</p>
+<div class="grid" id="gradients"></div>
+</section>
+<section id="components" class="row">
+  <div>
+    <h3>Uji tombol utama</h3>
+    <p>Ganti latar, lalu arahkan kursor atau gunakan Tab untuk melihat batas fokus. Tombol menyalin seluruh variabel warna dan gradasi.</p>
+    <button class="primary" type="button" id="copy">Salin semua token CSS</button>
+  </div>
+  <div class="switch" role="group" aria-label="Latar tombol utama">
+    <button type="button" aria-pressed="true" data-bg="light">Terang</button>
+    <button type="button" aria-pressed="false" data-bg="dark">Gelap</button>
+  </div>
+</section>
+<details id="source">
+  <summary>Lihat kode CSS untuk halaman publik</summary>
+  <p>Pasang atribut data-dakauri-public pada pembungkus halaman publik. Pertahankan tema admin yang sudah ada.</p>
+  <textarea id="css" aria-label="Kode CSS palet publik" readonly spellcheck="false"></textarea>
+</details>
+<div id="notice" role="status" aria-live="polite"></div>
+</main>
+<script>
+const get = selector => document.querySelector(selector)
+const css = get('#tokens').textContent.trim()
+get('#css').value = css
+let timeout
+async function copy(value, label) {
+  clearTimeout(timeout)
+  try {
+    await navigator.clipboard.writeText(value)
+    get('#notice').textContent = label + ' disalin.'
+  } catch {
+    get('#source').open = true
+    const field = get('#css')
+    const start = css.indexOf(value)
+    field.focus()
+    field.setSelectionRange(start, start + value.length)
+    get('#notice').textContent = 'Kode sudah dipilih. Gunakan perintah Salin pada perangkat.'
+  }
+  timeout = setTimeout(() => { get('#notice').textContent = '' }, 3200)
+}
+get('#copy').onclick = () => copy(css, 'Semua token')
+function switchGroup(attr, apply) {
+  const buttons = document.querySelectorAll('button[data-' + attr + ']')
+  for (const button of buttons) button.onclick = () => {
+    for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(button === candidate))
+    apply(button.dataset[attr])
+  }
+}
+switchGroup('mode', mode => { get('figure').dataset.mode = mode; get('figure img').src = mode === 'phone' ? '3d/phone.webp' : '3d/desktop.webp' })
+switchGroup('bg', bg => get('#components').classList.toggle('dark', bg === 'dark'))
+if (matchMedia('(max-width: 560px)').matches) get('button[data-mode=phone]').click()
+const values = getComputedStyle(document.body)
+for (const [key, title, purpose] of [
+  ['white', 'Putih', 'Artikel, formulir, dan tombol pada latar gelap'],
+  ['mist', 'Mint', 'Langit pagi dan latar pilihan'],
+  ['leaf', 'Pucuk daun', 'Kilau air dan fokus pada latar gelap'],
+  ['action', 'Zamrud', 'Tautan, tombol, dan fokus pada latar terang'],
+  ['pine', 'Pinus', 'Bagian dampak dan tombol saat disorot'],
+  ['ink', 'Hutan', 'Judul, teks utama, dan kaki halaman'],
+  ['muted', 'Daun teduh', 'Keterangan di atas putih dan mint'],
+  ['line', 'Hijau kelabu', 'Garis kolom isian di atas putih dan mint'],
+  ['error', 'Merah bata', 'Khusus ikon dan pesan kesalahan pada putih'],
+  ['sky', 'Langit pagi', 'Dari putih di belakang navigasi ke bukit hijau'],
+  ['water', 'Pantulan air', 'Dari garis air ke hijau hutan'],
+  ['primary', 'Aksi utama', 'Teks putih di atas zamrud dan pinus'],
+  ['impact', 'Dampak', 'Teks putih dan angka di antara dua permukaan gelap'],
+  ['shade', 'Pelindung desktop', 'Pusat di kiri bawah, mengikuti posisi slogan'],
+  ['fade', 'Pelindung ponsel', 'Mulai di bawah pendopo hingga tepi bawah']
+]) {
+  const name = '--public-' + key
+  const value = values.getPropertyValue(name).trim()
+  const solid = value.startsWith('#')
+  const item = document.createElement('button')
+  item.type = 'button'
+  item.className = 'color'
+  item.setAttribute('aria-label', 'Salin ' + title + ' ' + (solid ? value : name))
+  item.innerHTML = '<i></i><strong><span></span><code></code></strong><small></small>'
+  item.querySelector('i').style.background = value + (solid ? '' : ' var(--public-mist)')
+  item.querySelector('span').textContent = title
+  item.querySelector('code').textContent = solid ? value : name
+  item.querySelector('small').textContent = purpose
+  item.onclick = () => copy(value, title)
+  get(solid ? '#colors' : '#gradients').append(item)
+}
+</script>
+</body>
+</html>

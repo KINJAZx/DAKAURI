@@ -3,7 +3,7 @@
 Status: draft | approved | in build | shipped · Last updated: YYYY-MM-DD
 Owner: <name>
 Source: <meeting, ticket or design file>
-Related: TRD `../trd/NN-<name>.md`
+Related: [TRD-NN](../trd/README.md) (replace with the paired file)
 
 <!-- Delete every comment before saving. Write "None" instead of deleting a section. -->
 
@@ -19,7 +19,7 @@ Related: TRD `../trd/NN-<name>.md`
 
 | Goals | Non-goals |
 | ----- | --------- |
-| G1.   | NG1.      |
+| G1.   | NG1. Won't: |
 
 ## 4. Users
 
@@ -65,13 +65,15 @@ IDs are permanent. Priority is Must, Should, Could or Won't; mark unconfirmed on
 
 ## 9. Success metrics
 
+<!-- Cite source and method. Mark unconfirmed targets proposed (assumed). -->
+
 | Metric | Today | Target | How measured |
 | ------ | ----- | ------ | ------------ |
 |        |       |        |              |
 
 ## 10. Scope and delivery
 
-<!-- In scope, out of scope, branch or date each part ships. -->
+<!-- Name the increment and dependency. Keep exclusions in section 3. Use TBD until confirmed. -->
 
 ## 11. Decisions
 
@@ -81,6 +83,6 @@ IDs are permanent. Priority is Must, Should, Could or Won't; mark unconfirmed on
 
 ## 12. Open questions and assumptions
 
-| #   | Question or assumption | Who decides | Status |
-| --- | ---------------------- | ----------- | ------ |
-| Q1  |                        |             | open   |
+| # | Decision or evidence needed | Evidence | Check by | Who decides | Status |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | | assumed | Milestone and check | Owner | open |

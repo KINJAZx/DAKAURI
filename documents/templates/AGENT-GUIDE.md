@@ -8,14 +8,14 @@ Read before writing or editing anything in `documents/`.
 - No em dash. Use a comma, period, colon or parentheses.
 - Ids (`FR-n`, `NFR-n`, `F1`, `N1`) never renumber. New ones go at the end.
 - Every TRD requirement row cites a PRD id. Every PRD requirement has an acceptance criterion a tester can run.
-- Status is `proposed` until code exists. Never write "as built" or a passing test for unbuilt work.
-- Verification says what ran. If nothing ran, say "Nothing has run yet".
+- PRDs start at `draft`. Use `approved` only after a recorded product decision. TRDs and architecture start at `proposed`. ADR acceptance records a decision only. Require implementation and verification evidence before claiming a build or deployment.
+- Verification separates document review, tool versions and executed product checks. If no application tests ran, write "Application tests: Nothing has run yet."
 - An external fact you did not check (model id, price, URL format, quota) goes under Open items, not in the requirements as truth.
 - Name who decides every open item.
 - Tag every unverified claim `assumed`, `read in docs (date)` or `ran (date)`. Never write `ran` for something you read. Each open item names a Check by step.
-- Success targets nobody measured carry `(assumed)`. Do not turn a guess into a number without a method.
-- Record dates as `TBD` until the presenter gives them.
-- Every non-goal is a Won't. List it once in the goals and non-goals table, not again as a requirement row.
+- Record SRS thresholds as initial targets with their table and method. Label additional unconfirmed targets proposed (assumed). Never report a target as a measurement.
+- Use `TBD` for unknown delivery, approval and test dates. Use the actual date for source reviews and executed checks.
+- Label exclusions Won't in the PRD goals table. Do not duplicate them as requirements. Keep Could features separate.
 - Put forced limits (platform, budget, existing system) and unproven assumptions in Constraints and assumptions, not in prose elsewhere.
 - Examples use fake data. No tokens, keys, faces or real emails.
 
@@ -32,7 +32,7 @@ Check the current docs with Context7 before you name a function, option or model
 
 ## Same commit
 
-A change to behavior updates its TRD, its PRD, `AGENTS.md` (if a rule moved) and `CHANGELOG.md` together. Flip `Status` and `Last verified` when code lands.
+Update matching PRD, TRD, affected architecture and CHANGELOG together for behavior, endpoint, schema or status changes. Update AGENTS.md when repository rules change. Keep IDs stable. Check the SRS crosswalk and update the admin guide for changed workflows.
 
 ## Check before commit
 
@@ -48,4 +48,4 @@ for f in glob.glob("documents/**/*.md",recursive=True):
 PY
 ````
 
-No output means pass. Also count sections: a PRD has 12 numbered, a TRD has 9.
+No output means the prose check passed. Count 12 numbered PRD sections and 9 numbered TRD sections. Use None for empty sections. Appendices are unnumbered. Check links, table shape, paired IDs, conditions, permissions, tests and open-item evidence separately.

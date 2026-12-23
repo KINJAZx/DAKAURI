@@ -1,22 +1,25 @@
 # PRD-05: CMS and Admin Authentication
 
-Status: draft · Last updated: 2026-12-22 Owner: Core Officers, UKM DAKAURI UPJ Source: UKM DAKAURI Website SRS v2.0 (2026-11-10) Related: TRD `../trd/05-cms-and-admin-authentication.md`
+Status: in build · Last updated: 2026-12-23
+Owner: Core Officers, UKM DAKAURI UPJ
+Source: UKM DAKAURI Website SRS v2.0 (2026-11-10)
+Related: [TRD-05](../trd/05-cms-and-admin-authentication.md) and [acceptance plan](../architecture/04-test-plan.md)
 
 ## 1. Overview
 
-This feature provides a no-code Content Management System (CMS) panel and role-based authentication (`SuperAdmin` and `Editor`) for UKM DAKAURI officers. Current and future management periods can update all public content safely without programming skills.
+This feature provides a built-in no-code Content Management System (CMS) panel and role-based authentication (`SuperAdmin` and `Editor`) for UKM DAKAURI officers. Current and future management periods can update all public content safely without programming skills.
 
 ## 2. Problem
 
-Today, content updates are slow and depend on individuals who hold personal social media credentials. When a management period ends, handover is hard if website updates require code changes.
+Four of eight respondents described slow updates or the need for regular updates. Individual ownership of current accounts still needs confirmation (SRS tables 3.4 and 3.6).
 
 ## 3. Goals and non-goals
 
-| Goals                                                                                                   | Non-goals                                                                                  |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| G1. Let authenticated officers create, edit, draft, publish, and delete all public content without code.| NG1. Allow public self-registration for admin accounts.                                    |
-| G2. Enforce role-based access (`SuperAdmin` vs. `Editor`) and brute-force lockout protection.           | NG2. Build multi-step editorial approval workflows beyond `Draft` and `Published` (Phase 2).|
-| G3. Keep all accounts and repositories under official organization ownership.                           | NG3. Integrate campus Single Sign-On (SSO).                                                |
+| Goals                                                                                                   | Non-goals                                                                                   |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| G1. Let authenticated officers manage public information without code and draft editorial content.| NG1. Won't: Allow public self-registration for admin accounts.                                     |
+| G2. Enforce role-based access (`SuperAdmin` vs. `Editor`) and brute-force lockout protection.           | NG2. Won't: Build multi-step editorial approval workflows beyond `Draft` and `Published` (Phase 2).|
+| G3. Keep all accounts and repositories under official organization ownership.                           | NG3. Won't: Integrate campus Single Sign-On (SSO).                                                 |
 
 ## 4. Users
 
@@ -29,7 +32,13 @@ Today, content updates are slow and depend on individuals who hold personal soci
 
 Today: No CMS exists. Content updates require manual file edits or social media posts.
 
-Expected: Admins log in at `/admin/login` with email and password. Editors manage content as `Draft` or `Published` (visible publicly within 5 minutes) and see a confirmation dialog before deleting. Super Admins also open `Accounts` to create accounts, assign roles, and activate or deactivate accounts. The system always keeps at least 1 active `SuperAdmin`.
+Expected: Admins log in at `/admin/login` with email and password. Editors preview drafts and confirm deletions. Published changes appear within five minutes. Settings have a separate review and save step.
+
+Super Admins also open `Accounts` to create accounts, assign roles, and activate or deactivate accounts. New admins set their password through an email invitation. At least one active SuperAdmin must remain after setup.
+
+[Public design proposal](../architecture/02-design-system-motion-3d.md) (2026-12-23, assumed).
+
+Officers keep their existing editor and administration screens. Publishing the profile, featured work, news or an agenda updates the corresponding public section. No additional scene editor, manual marker entry or access role is required.
 
 ## 6. User stories
 
@@ -39,52 +48,56 @@ Expected: Admins log in at `/admin/login` with email and password. Editors manag
 
 ## 7. Requirements
 
-IDs are permanent. Priority is Must, Should, Could, or Won't. Mark unconfirmed items "(proposed)".
+Priorities follow SRS tables 3.9 to 3.12. Acceptance targets remain unmeasured.
 
 ### Functional
 
-| ID    | Requirement                                                                                                                                                                                                                                                            | Priority | Acceptance criteria                                                                                                                                                                                                                                                                               |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-08 | Provide a no-code CMS panel for authenticated admins to manage all FR-01 to FR-07 content, file uploads, and site settings. Support `Draft`/`Published`, delete confirmation, and audit trail (timestamp + admin).                                                     | Must     | Given a `Draft` item, it does not appear publicly. Given an item is published, it appears publicly within 5 minutes. Given an admin clicks Delete, a confirmation prompt appears. Given a new officer uses the admin guide, they publish 1 news item in $< 10\text{ minutes}$.                      |
-| FR-10 | Authenticate admins by email and password. Lock the account for 15 minutes after 5 failed attempts. Provide 60-minute password recovery links. Expire idle sessions after 2 hours. Restrict account management to `SuperAdmin` and keep $\ge 1$ active `SuperAdmin`.     | Must     | Given 5 failed logins, the account locks for 15 minutes. Given an `Editor` opens Account Management, access is denied. Given only 1 active `SuperAdmin` exists, when deactivating them, the system rejects the action.                                                                            |
+| ID    | Requirement                                                                                                                                                                                                                                                | Priority | Acceptance criteria                                                                                                                                                                                                                                                                       |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-08 | Manage FR-01 to FR-07 without code. Preview drafts, validate and publish, withdraw to draft, review settings, confirm deletes and record the actor and time. | Must | Private drafts return 404 publicly. Verify the first public response after five minutes, withdrawal, canceled and completed deletion, and audit records. A new officer publishes a news article in under ten minutes using the guide. |
+| FR-10 | SuperAdmin invites officers by email and manages roles. Lock after five failed logins for 15 minutes. Recovery links last 60 minutes. Sessions expire after two idle hours. | Must | New admins set a password once by link. Test expiry, reuse, logout and role changes. Deny Editor account access. Concurrent deactivation and demotion must preserve an active SuperAdmin. Deactivating an Editor remains possible. |
 
 ### Non-functional
 
-| ID     | Requirement                                                                                                                          | Priority | How we check it                                   |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------------------------------------------------- |
-| NFR-02 | Enforce HTTPS, minimum 10-character passwords hashed with bcrypt/Argon2, XSS/SQLi protection, and `.env` secrets.                    | Must     | Security access tests and malicious input tests.  |
-| NFR-03 | Keep $\ge 99\%$ monthly uptime, weekly backups, RPO $\le 7\text{ days}$, and RTO $\le 24\text{ hours}$.                              | Must     | Uptime monitor (INT-05) and backup restore drill. |
-| NFR-07 | Keep Git repository, README, admin guide, and service accounts under official organization email. Limit recurring cost to domain.    | Must     | Handover inspection and live demonstration.       |
+| ID     | Requirement                                                                                                                       | Priority | How we check it                                   |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------- |
+| NFR-02 | Enforce HTTPS, minimum 10-character passwords hashed with bcrypt/Argon2, XSS/SQLi protection, and `.env` secrets.                 | Must     | Security access tests and malicious input tests.  |
+| NFR-03 | Keep >= 99% monthly uptime, weekly backups, RPO <= 7 days, and RTO <= 24 hours.                                                   | Must     | Uptime monitor (INT-05) and backup restore drill. |
+| NFR-07 | Keep the Git repository, README, admin guide and service accounts under organization control using official email. Maintain anonymous visit statistics and error logs. Only the domain may incur recurring cost. | Must | Inspect ownership, recovery access, expense inventory, aggregate visit counts and sanitized error records. Rehearse handover with a new officer. |
 
 ## 8. Constraints and assumptions
 
-| \#  | Constraint or assumption                                                                                         | Evidence            |
-| --- | ---------------------------------------------------------------------------------------------------------------- | ------------------- |
-| C1  | Technical complexity for FR-08, FR-10, and NFR-02 is High due to file uploads, RBAC, lockout, and sanitization.  | SRS v2.0 Table 3.13 |
-| C2  | Core Officers will appoint initial `SuperAdmin` and `Editor` officers in Weeks 1–3.                              | assumed             |
+| #  | Constraint or assumption                                                                                       | Evidence                  |
+| -- | -------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| C1 | Technical complexity for FR-08, FR-10, and NFR-02 is High due to uploads, RBAC, and lockout. (SRS Table 3.13)  | read in docs (2026-12-22) |
+| C2 | Core Officers will appoint initial `SuperAdmin` and `Editor` officers in Weeks 1 to 3.                         | assumed                   |
 
 ## 9. Success metrics
 
-| Metric                                      | Today         | Target                 | How measured             |
-| ------------------------------------------- | ------------- | ---------------------- | ------------------------ |
-| Time for new officer to publish 1 news item | N/A           | $< 10\text{ minutes}$  | Handover test (TC-08)    |
-| Publish-to-live propagation time            | Manual / slow | $\le 5\text{ minutes}$ | Integration test (TC-08) |
-| Monthly uptime                              | No website    | $\ge 99\%$             | Uptime monitor (INT-05)  |
+Targets are proposed (assumed), pending measurement against SRS tables 3.10 and 3.21 and the linked acceptance plan.
+
+| Metric                                      | Today         | Target        | How measured             |
+| ------------------------------------------- | ------------- | ------------- | ------------------------ |
+| Time for new officer to publish 1 news item | N/A           | < 10 minutes  | Handover test (TC-08)    |
+| Publish-to-live propagation time            | Manual / slow | <= 5 minutes  | Integration test (TC-08) |
+| Monthly uptime                              | No website    | >= 99%        | Uptime monitor (INT-05)  |
 
 ## 10. Scope and delivery
 
-In scope: No-code CMS panel, authentication, lockout, password recovery, RBAC account management (FR-08, FR-10). Out of scope: Public registration, campus SSO. Delivery: Increment 2 (Weeks 5–6).
+Built-in no-code CMS panel, authentication, lockout, password recovery, RBAC account management (FR-08, FR-10). Planned for Increment 2 (Weeks 5 to 6, before Increment 3 content modules per SRS table 3.22).
 
 ## 11. Decisions
 
-| Decision                                                    | Why                                                                           | Alternatives rejected                           |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| Limit roles to `SuperAdmin` and `Editor`.                   | Fits small student organization needs without extra complexity.               | Granular per-division RBAC permissions.         |
-| Enforce 5-attempt lockout (15 min) and 2-hour idle timeout. | Protects admin accounts from brute-force attacks and shared laptop misuse.    | Unlimited login attempts or permanent sessions. |
+| Decision                                                    | Why                                                                       | Alternatives rejected                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------- |
+| Limit roles to `SuperAdmin` and `Editor`.                   | Fits small student organization needs without extra complexity.           | Granular per-division RBAC permissions.       |
+| Enforce 5-attempt lockout (15 min) and 2-hour idle timeout. | Protects admin accounts from brute-force attacks and shared laptop misuse.| Unlimited login attempts or permanent sessions.|
+| Build integrated no-code CMS on Next.js 16 + PostgreSQL.    | Matches exact DAKAURI workflows, RBAC, and free-tier serverless limits.   | Separate headless CMS hosting or Payload v3.  |
 
 ## 12. Open questions and assumptions
 
-| \#  | Question or assumption                                                            | Who decides              | Status |
-| --- | --------------------------------------------------------------------------------- | ------------------------ | ------ |
-| Q1  | Appoint the initial `SuperAdmin` and `Editor` officers and confirm handover date. | Core Officers            | open   |
-| Q2  | Select the specific CMS and hosting stack that runs on a free tier.               | Dev Team & Core Officers | open   |
+| # | Decision or evidence needed | Evidence | Check by | Who decides | Status |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | Appoint the initial `SuperAdmin` and `Editor` officers and confirm handover date. | assumed | Week 3 review | Core Officers | open |
+| Q2 | Select the free-tier production host (Vercel or campus VPS) and managed PostgreSQL tier. | assumed | Week 3 review | Dev Team & Core Officers | open |
+| Q3 | Confirm publishing authority, training participants, service ownership and escalation contact. | assumed | Week 2 officer interview | Chair and Core Officers | open |

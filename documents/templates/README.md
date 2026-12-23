@@ -5,7 +5,7 @@ Copy a template, rename it `NN-short-name.md`, fill every section. Agents: read 
 ## Shape
 
 - PRD: overview, problem, goals and non-goals, users, behavior, stories, requirements with permanent ids, constraints and assumptions, metrics, scope, decisions, open questions. Twelve sections.
-- TRD: eight to nine sections adapted from [arc42](https://arc42.org) (goals, constraints, solution strategy, runtime view, quality, risks), each requirement mapped to a PRD id.
+- TRD: nine numbered sections adapted from arc42. Map every technical requirement to a PRD ID. Use None for empty sections. Appendices are unnumbered.
 - Pairing: PRD-NN pairs with TRD-NN. Ids never renumber.
 - Honesty: status says what exists, verification says what ran, unchecked facts sit under open items.
 
@@ -19,7 +19,7 @@ Copy a template, rename it `NN-short-name.md`, fill every section. Agents: read 
 
 ## Order of work
 
-1. Grill the open decisions until the design tree is settled.
+1. Record open decisions, evidence, owners and review milestones.
 2. Write the PRD. Ids are final once written.
 3. Write the TRD. Every `F` and `N` row cites a PRD id.
-4. Check against the guide, run the paragraph check, then commit.
+4. Synchronize architecture, acceptance plan and CHANGELOG. Follow the agent guide and check the diff before committing.

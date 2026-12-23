@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1870 844" width="1870" height="844" role="img" aria-labelledby="title desc">
+  <title id="title">Studi tampilan Beranda UKM DAKAURI</title>
+  <desc id="desc">Sketsa desktop dan ponsel. Pendopo kayu dan bukit hijau berlapis memantul di air. Slogan dan tautan program berada di bawah, menu berada di atas.</desc>
+  <defs>
+    <style>
+      text { font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; fill: #032d22; font-size: 18px; font-weight: 400 }
+      .light { fill: #ffffff }
+      .logo { font-size: 32px; font-weight: 700; letter-spacing: -1px }
+      .title { font-size: 64px; letter-spacing: -2.7px; font-weight: 400 }
+      .compact { font-size: 16px }
+    </style>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".24" stop-color="#e8faf1"/><stop offset=".58" stop-color="#a0e6bd"/><stop offset="1" stop-color="#087749"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#ffffff"/><stop offset=".45" stop-color="#faffdd" stop-opacity=".96"/><stop offset="1" stop-color="#faffdd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#b9ef98"/><stop offset=".18" stop-color="#31b882"/><stop offset=".55" stop-color="#087749"/><stop offset="1" stop-color="#032d22"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".14" y2="1">
+      <stop stop-color="#71cc9b"/><stop offset=".68" stop-color="#e8faf1"/><stop offset="1" stop-color="#b9ef98"/>
+    </linearGradient>
+    <linearGradient id="bank" x2=".12" y2="1">
+      <stop stop-color="#d9f9a7"/><stop offset=".42" stop-color="#69cd75"/><stop offset="1" stop-color="#066343"/>
+    </linearGradient>
+    <linearGradient id="paddy" x2=".2" y2="1">
+      <stop stop-color="#63c889"/><stop offset=".56" stop-color="#109761"/><stop offset="1" stop-color="#064532"/>
+    </linearGradient>
+    <radialGradient id="shade" cx=".18" cy=".84" r=".62">
+      <stop stop-color="#032d22"/><stop offset=".46" stop-color="#032d22" stop-opacity=".89"/><stop offset=".75" stop-color="#032d22" stop-opacity=".16"/><stop offset="1" stop-color="#032d22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#032d22" stop-opacity="0"/><stop offset=".34" stop-color="#032d22" stop-opacity=".94"/><stop offset="1" stop-color="#032d22"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".5" y2="1">
+      <stop stop-color="#e3ffbb"/><stop offset=".25" stop-color="#88cf79"/><stop offset=".72" stop-color="#178759"/><stop offset="1" stop-color="#06553a"/>
+    </linearGradient>
+    <linearGradient id="tile" x2="1" y2="1">
+      <stop stop-color="#087749"/><stop offset=".56" stop-color="#04603e"/><stop offset="1" stop-color="#064532"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".38" cy=".25" r=".75">
+      <stop stop-color="#ffffff"/><stop offset=".18" stop-color="#faffdd"/><stop offset=".57" stop-color="#b9ef98"/><stop offset=".84" stop-color="#139860"/><stop offset="1" stop-color="#c2ffd6"/>
+    </radialGradient>
+    <linearGradient id="wood" x2="1" y2="0">
+      <stop stop-color="#ffe0a4"/><stop offset=".3" stop-color="#c7884b"/><stop offset="1" stop-color="#634329"/>
+    </linearGradient>
+    <pattern id="screen" width="8" height="10" patternUnits="userSpaceOnUse">
+      <rect width="8" height="10" fill="#083d2d"/><rect width="3" height="10" fill="#c79c61"/>
+    </pattern>
+    <pattern id="tiles" width="9" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0H9M4 0V4" stroke="#ffffff" opacity=".16" fill="none"/>
+    </pattern>
+    <path id="canopy" d="M-211 -163Q-120 -175 -75 -218L-22 -282H23L76 -218Q134 -171 211 -163Q0 -154 -211 -163Z"/>
+    <g id="tree">
+      <path d="M0 0Q5 -39 -6 -82" stroke="#064532" stroke-width="5" fill="none"/>
+      <path d="M-6 -62 C-73 -33 -57 -89 -31 -91 C-32 -138 19 -144 23 -103 C61 -85 43 -43 -6 -62" fill="url(#paddy)"/>
+      <path d="M-30 -92 C-35 -134 19 -144 27 -96 Q3 -111 -30 -92" fill="url(#bank)"/>
+      <path d="M0 -21L-4 -100M-1 -48L19 -76M-3 -66L-20 -85" fill="none" stroke="#064532" stroke-width="2"/>
+    </g>
+    <g id="village">
+      <use xlink:href="#tree" transform="translate(-255 -16) scale(.57)"/>
+      <use xlink:href="#tree" transform="translate(-205 -18) scale(.94)"/>
+      <use xlink:href="#tree" transform="translate(192 -28) scale(1.1)"/>
+      <use xlink:href="#tree" transform="translate(244 -20) scale(.68)"/>
+      <path fill="url(#paddy)" d="M-331 0Q-280 -39 -196 -38Q-63 -68 93 -51T309 -4L324 0Z"/>
+      <path fill="url(#bank)" d="M-324 -3Q-237 -48 -81 -39L-146 -22ZM310 -4Q235 -35 152 -26L228 -14Z"/>
+      <path fill="#a3de76" d="M-174 -54H172L144 -36H-152Z"/>
+      <rect x="-142" y="-162" width="284" height="100" fill="#073c2c" opacity=".62"/>
+      <path d="M-117 -136H117V-67H-117Z" fill="url(#screen)"/>
+      <path d="M-40 -135H40V-63H-40Z" fill="#fff5cf"/>
+      <path d="M-85 -132V-70M-40 -132V-70M0 -132V-70M40 -132V-70M85 -132V-70" stroke="#6f4b2b" stroke-width="3"/>
+      <path fill="#032d22" d="M-166 -52V-68H166V-52ZM-146 -66V-176H-131V-66ZM-52 -66V-176H-37V-66ZM37 -66V-176H52V-66ZM131 -66V-176H146V-66Z"/>
+      <path stroke="#e7b17a" stroke-width="4" d="M-145 -67V-149M-51 -67V-149M38 -67V-149M132 -67V-149"/>
+      <path fill="#083c2c" d="M-192 -163H192L157 -145H-157ZM-155 -96H-44V-89H-155ZM45 -96H145V-89H45Z"/>
+      <use xlink:href="#canopy" fill="url(#roof)"/>
+      <path fill="#064532" d="M23 -282L76 -218Q134 -171 211 -163L74 -160Z"/>
+      <use xlink:href="#canopy" fill="url(#tiles)"/>
+      <path fill="none" stroke="#fff8cf" stroke-width="3" d="M-35 -285Q0 -278 35 -285M-211 -163Q-120 -175 -75 -218L-22 -282M-78 -219H77M-207 -162Q0 -154 207 -162"/>
+      <path d="M-84 -218Q0 -213 84 -218M-173 -151H173M-166 -65H166M-166 -56H166" stroke="#ca9e69" stroke-width="3" fill="none"/>
+      <path fill="url(#wood)" d="M-31 -62H31L67 -4H-64Z"/>
+      <path stroke="#664e31" stroke-width="4" d="M-36 -52H36M-42 -41H42M-48 -30H48M-55 -18H55M-63 -6H63"/>
+    </g>
+    <path id="swift" d="M-18 -5Q-8 -5 0 2Q7 -7 22 -7Q9 -4 0 8Q-9 -3 -18 -5Z" fill="#087749"/>
+    <g id="landscape">
+      <rect width="1440" height="844" fill="url(#sky)"/>
+      <ellipse cx="895" cy="309" rx="512" ry="300" fill="url(#sun)"/>
+      <circle cx="895" cy="318" r="153" fill="#ffffff" opacity=".84"/>
+      <g opacity=".68">
+        <use xlink:href="#swift" transform="translate(475 204) rotate(-13) scale(.84)"/>
+        <use xlink:href="#swift" transform="translate(430 229) rotate(13) scale(.53)"/>
+        <use xlink:href="#swift" transform="translate(533 191) rotate(7) scale(.46)"/>
+      </g>
+      <path d="M0 337Q210 142 373 272T743 366Q903 336 1136 254T1440 236V548H0Z" fill="url(#ridge)" opacity=".53"/>
+      <path d="M0 245Q83 198 320 322T794 365T1270 293Q1375 312 1440 260V548H0Z" fill="url(#ridge)"/>
+      <path d="M0 415Q210 277 473 396T981 418Q1250 278 1440 360V550H0Z" fill="url(#bank)"/>
+      <path d="M0 325Q155 383 344 438T816 457T1440 362V551H0Z" fill="url(#paddy)"/>
+      <path d="M0 415Q135 374 321 458T674 495Q887 444 1058 479T1440 423V550H0Z" fill="url(#bank)"/>
+      <g fill="none" stroke="#e8faf1" opacity=".69">
+        <path d="M0 356Q208 431 391 462M0 377Q160 425 345 461M1080 449Q1262 438 1440 380M1136 455Q1282 454 1440 397"/>
+        <path stroke-width="3" d="M0 434Q125 407 330 485T766 480M0 457Q95 429 310 508M1087 488Q1262 509 1440 440M1150 507Q1282 522 1440 461"/>
+        <path d="M0 490Q129 458 331 535M1000 506Q1282 551 1440 489M1200 536Q1302 551 1440 510"/>
+      </g>
+      <rect y="548" width="1440" height="296" fill="url(#water)"/>
+      <use xlink:href="#village" transform="translate(895 548) scale(1 -.87)" opacity=".44"/>
+      <path fill="none" stroke="#e8faf1" stroke-width="2" opacity=".52" d="M0 550H1440M570 575H964M819 582H1239M430 610H916M987 620H1203M627 663H1065M848 671H1121M620 705H949M936 731H1351M759 760H1030M709 762H933M555 808H964"/>
+      <path fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".58" d="M759 556h310M846 560h123M986 571h136M634 570h71M822 598h154M697 615h132M926 646h124M643 648h82M860 698h44M884 694h71M756 721h56M928 749h70M850 798h78"/>
+      <use xlink:href="#village" transform="translate(895 548)"/>
+      <g fill="url(#glass)" stroke="#ffffff" stroke-width="2">
+        <circle cx="663" cy="322" r="21"/><circle cx="1024" cy="242" r="16"/><circle cx="1120" cy="328" r="25"/>
+      </g>
+    </g>
+    <clipPath id="wide"><rect width="1440" height="844" rx="20"/></clipPath>
+    <clipPath id="phone"><rect width="390" height="844" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#wide)">
+    <use xlink:href="#landscape"/>
+    <rect width="1440" height="844" fill="url(#shade)"/>
+    <text x="28" y="54" class="logo">DAKAURI</text>
+    <rect x="488" y="16" width="464" height="52" rx="16" fill="#ffffff" opacity=".82" stroke="#087749" stroke-opacity=".19"/>
+    <text x="517" y="49">Tentang Kami</text><text x="678" y="49">Program</text><text x="799" y="49">Publikasi</text>
+    <path d="M886 37l7 7 7 -7" fill="none" stroke="#032d22" stroke-width="2"/>
+    <rect x="1110" y="16" width="145" height="52" rx="16" fill="none" stroke="#032d22"/>
+    <text x="1182.5" text-anchor="middle" y="49">Bergabung</text>
+    <rect x="1267" y="16" width="149" height="52" rx="16" fill="url(#tile)"/>
+    <text class="light" x="1341.5" text-anchor="middle" y="49">Kemitraan</text>
+    <rect x="1297" y="459" width="119" height="48" rx="16" fill="#032d22"/>
+    <text x="1356.5" text-anchor="middle" y="489" class="light">Jeda 3D</text>
+    <text x="86" y="540" class="title light">Langkah Kecil untuk</text>
+    <text x="86" y="612" class="title light">Membangun Negeri</text>
+    <text x="89" y="672" class="light" style="font-size:24px">UKM DAKAURI UPJ</text>
+    <rect x="86" y="714" width="171" height="52" rx="16" fill="#ffffff"/>
+    <text x="171.5" text-anchor="middle" y="747">Lihat program</text>
+    <rect x="269" y="714" width="135" height="52" rx="16" fill="none" stroke="#ffffff"/>
+    <text x="336.5" text-anchor="middle" y="747" class="light">Jadi mitra</text>
+    <rect x="1172" y="625" width="200" height="162" rx="24" fill="url(#tile)" stroke="#ffffff" stroke-width="2"/>
+    <text x="1195" y="670" class="light" style="font-size:30px">Lihat<tspan x="1195" dy="32">dampak</tspan></text>
+    <path d="M1333 729v34m-14 -14 14 14 14 -14" fill="none" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <g transform="translate(1480)" clip-path="url(#phone)">
+    <rect width="390" height="844" fill="#ffffff"/>
+    <rect y="698" width="390" height="146" fill="#032d22"/>
+    <use xlink:href="#landscape" transform="translate(-467 82) scale(.74)"/>
+    <rect y="426" width="390" height="418" fill="url(#fade)"/>
+    <text x="17" y="49" class="logo" style="font-size:25px">DAKAURI</text>
+    <rect x="326" y="16" width="48" height="48" rx="15" fill="url(#tile)"/>
+    <path d="M340 34H360M340 40H360M340 46H360" stroke="#ffffff" stroke-width="2"/>
+    <rect x="265" y="465" width="109" height="44" rx="16" fill="#032d22"/>
+    <text x="319.5" text-anchor="middle" y="492" class="compact light">Jeda 3D</text>
+    <text x="16" y="586" class="light" style="font-size:36px;letter-spacing:-1.6px">Langkah Kecil untuk<tspan x="16" dy="41">Membangun Negeri</tspan></text>
+    <text x="17" y="678" class="light">UKM DAKAURI UPJ</text>
+    <rect x="16" y="705" width="154" height="48" rx="16" fill="#ffffff"/>
+    <text x="93" text-anchor="middle" y="735" class="compact">Lihat program</text>
+    <rect x="182" y="705" width="120" height="48" rx="16" fill="none" stroke="#ffffff"/>
+    <text x="242" text-anchor="middle" y="735" class="compact light">Jadi mitra</text>
+    <text x="17" y="802" class="compact light">Lihat dampak ↓</text>
+  </g>
+</svg>
