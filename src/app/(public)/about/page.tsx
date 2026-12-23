@@ -146,7 +146,7 @@ export default async function AboutPage({
                     </span>
                     {p.isActive && (
                       <span
-                        className={`rounded-md px-1.5 py-0.5 text-[11px] ${
+                        className={`rounded-md px-1.5 py-0.5 text-xs ${
                           active ? "bg-timber text-ink" : "bg-surface text-emerald"
                         }`}
                       >
@@ -194,9 +194,9 @@ export default async function AboutPage({
                   </div>
                 )}
                 <div className="min-w-0">
-                  <h3 className="truncate font-display text-base font-bold text-ink">{off.name}</h3>
+                  <h3 className="break-words font-display text-base font-bold text-ink">{off.name}</h3>
                   <p className="text-sm font-medium text-emerald">{off.position}</p>
-                  <p className="mt-0.5 truncate text-xs text-ink-muted">{off.divisionName}</p>
+                  <p className="mt-0.5 break-words text-xs text-ink-muted">{off.divisionName}</p>
                 </div>
               </article>
             ))}

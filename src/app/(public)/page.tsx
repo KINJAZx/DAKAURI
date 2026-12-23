@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { getPublicHomeData, getPublicAlbumsData, recordAnonymousVisit } from "@/lib/services/publicData";
 import { formatDateId, formatDateTimeWib, formatNumberId } from "@/lib/labels";
 import { HomeMotion, ProgramCard } from "@/components/home/HomeMotion";
@@ -46,7 +46,7 @@ export default async function HomePage() {
         <div className="section-line">
           <h2>Program unggulan</h2>
           <Link className="btn btn-dark" href="/programs">
-            Semua program
+            Semua program <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
         {featuredPrograms.length ? (
@@ -61,7 +61,7 @@ export default async function HomePage() {
         {featuredPrograms.slice(3).map((p) => (
           <Link className="home-row" key={p.contentId} href={`/programs/${p.slug}`}>
             {p.title}
-           
+            <ArrowUpRight aria-hidden="true" />
           </Link>
         ))}
       </section>
@@ -74,12 +74,13 @@ export default async function HomePage() {
               const motifs = ["air", "buku", "desa", "usaha"];
               return (
                 <div key={i} className={`film-frame film-${i}`}>
+                  <span>DAKAURI</span>
                   {cover ? (
                     <img className="film-photo" src={cover.url} alt="" loading="lazy" width="840" height="700" />
                   ) : i % 2 === 0 ? (
                     <img src={`/3d/${motifs[(i / 2) % 4]}.webp`} alt="" loading="lazy" width="840" height="700" />
                   ) : (
-                    <i className={["genteng", "anyaman", "sawah", "kawung"][((i - 1) / 2) % 4]} />
+                    <i />
                   )}
                 </div>
               );
@@ -92,7 +93,7 @@ export default async function HomePage() {
               desa binaan
             </h2>
             <Link className="btn btn-dark" href="/documentation">
-              Buka dokumentasi
+              Buka dokumentasi <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -68,7 +68,7 @@ Status: proposed · Last updated: 2026-12-23
 
 Extended the visual system to all public routes. Use pre-rendered Blender objects and scroll-linked transforms outside Home. A separate WebGL scene per route would add download and GPU costs without improving form entry, gallery navigation or long-form reading.
 
-Built on `ARYA` for Home and the shared header. One progressive Blender scene, three flat program posters and a diagonal gallery implement the brief. Architecture 02 section 9 records the poster direction.
+Built on `ARYA` for Home and the shared header. One progressive Blender scene, three glass program cards and a diagonal gallery implement the brief. Architecture 02 section 9 records the poster direction.
 
 Keep cards as HTML links and layered images so the single WebGL context remains available for the village.
 

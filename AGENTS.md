@@ -8,7 +8,7 @@ For future public UI work, read [Architecture 02](documents/architecture/02-desi
 
 For DAKAURI reference design and clone requests, apply the [project creative skill](.agents/skills/dakauri-creative-3d/SKILL.md). Use REA to compare public PeachWeb frames and interactions with local work. Record observed and proposed behavior separately. Preserve the requested scope.
 
-Use the [green and white palette](documents/architecture/dakauri-colors.html) for public pages. Use flat colour fields and the poster rules in Architecture 02 section 9. Use solid reading surfaces and check rendered contrast in light and dark states.
+Use the [green and white palette](documents/architecture/dakauri-colors.html) for public pages. Follow Architecture 02 section 9: flat colour fields, with glass only on the Home program and gallery stages. Use solid reading surfaces and check rendered contrast in light and dark states.
 
 Keep the CMS theme separate. Respect the SRS, pending BKAL review, the static path and all quality gates below. Check the [visual scenarios](documents/architecture/04-test-plan.md) before reporting implementation status.
 

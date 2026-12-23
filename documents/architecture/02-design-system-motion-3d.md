@@ -274,15 +274,27 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 
 | Element | Built rule |
 | --- | --- |
-| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages. |
+| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the two dark Home stages below. |
 | Display type | Bricolage Grotesque 800 at 75% width through `--font-poster`, loaded in the public layout. Plus Jakarta Sans stays for body and controls. The CMS keeps the root fonts. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
-| Patterns | `genteng`, `anyaman`, `sawah` and `kawung` in `public.css`, two flat colours each. Used on the diagonal strip and footer roof only. |
-| Programs | Three edge to edge posters with the mapped 3D object. Pointer movement turns the object, not the text. |
+| Pattern | `genteng` in `public.css`, two flat colours, on the footer roof. |
+| Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
+| Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred Plus Jakarta Sans title, restored on stakeholder request. |
 | Impact | `TileCount` draws one roof tile per recorded unit. Above 800 tiles each stands for 10, 100 or more and the scale is printed. The figure, year and source stay in text. |
 | Agenda | `CalendarSheet` shows a tear-off date. It is hidden from assistive technology because the full date follows in text. |
 | Navbar | Still frameless. It moves away while scrolling down and returns on upward scroll or keyboard focus, so links no longer cover page text. |
 | Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
 | Motion | Hero scroll, diagonal strip and roof tiles laid row by row. The repeated card and section entrances were removed. Reduced motion stays static. |
 
-Avoid arrow icons on ordinary links, numbered markers for unordered content and one card style for every section.
+### Responsive layouts
+
+| Screen | Program unggulan | Hero |
+| --- | --- | --- |
+| Landscape, 600 px and wider, 560 px and taller | Three columns on a gentle stair, one screen high | Headline below the village |
+| Upright, 600 px and wider | Three stacked wide cards, picture beside text | Headline below the village |
+| Up to 599 px wide | Swipe row with the next card in sight, button below | Compact art on screens up to 700 px high |
+| Landscape, up to 559 px high | Swipe row of wide cards | Headline on its own hill beside the village |
+
+Keep links and buttons at least 24 px high, form text at 16 px, and names wrapped instead of cut off.
+
+Outside the two dark Home stages, avoid arrow icons on ordinary links, numbered markers for unordered content and one card style for every section.

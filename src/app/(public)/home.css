@@ -1,4 +1,4 @@
-/* Home reads as a run of flat printed posters. Colour changes at each chapter, never inside one. */
+/* Home is a run of flat printed posters. Program unggulan and Cerita dari desa binaan keep the glass stage. */
 .daka-home {
   background: var(--forest);
   color: #fff;
@@ -156,79 +156,276 @@
   font-size: clamp(16px, 1.25vw, 20px);
 }
 
-/* Program wall: three posters pasted edge to edge */
+/* Program unggulan: glass cards on a dark stage, sized to fill one screen */
+.program-section,
+.showcase {
+  --stage: #011e19;
+}
+:is(.program-section, .showcase) :is(h2, h3) {
+  font-family: var(--font-jakarta), sans-serif;
+  font-weight: 500;
+  font-stretch: normal;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+.daka-home :is(.program-section, .showcase) h2 {
+  font-size: clamp(30px, min(9.4vw, 8.6svh), 36px);
+}
 .program-section {
-  padding-bottom: 0;
-  background: var(--forest);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(76px, 10svh, 112px) clamp(36px, 5svh, 64px);
+  background:
+    linear-gradient(180deg, transparent 70%, var(--stage) 100%),
+    radial-gradient(ellipse 68% 58% at 75% 50%, #0a593a, transparent 66%),
+    linear-gradient(180deg, var(--forest), var(--stage));
   overflow: clip;
 }
+.program-section .section-line {
+  align-items: center;
+  margin-bottom: clamp(20px, 3.4svh, 44px);
+}
 .program-deck {
+  --step: clamp(12px, 3svh, 34px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-inline: calc(-1 * var(--edge));
+  gap: clamp(14px, 2vw, 40px);
+  height: 58vw;
 }
+/* Equal cards on a gentle stair: every card loses the same total height */
 .program-slot {
-  background: var(--leaf);
-  color: var(--forest);
+  --hue: #248c62;
+  display: flex;
+  min-width: 0;
+  margin-block: 0 calc(2 * var(--step));
+  border-radius: 28px;
   perspective: 1050px;
 }
 .program-slot:nth-child(2) {
-  background: var(--mist);
+  --hue: #719c44;
+  margin-block: var(--step);
 }
 .program-slot:nth-child(3) {
-  background: var(--pine);
-  color: #fff;
+  --hue: #137d82;
+  margin-block: calc(2 * var(--step)) 0;
 }
 .program-deck:has(> :only-child) {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 560px);
 }
 .program-deck:has(> :nth-child(2):last-child) {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 620px));
 }
 .program-face {
+  position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  height: 100%;
-  min-height: clamp(520px, 47vw, 900px);
-  padding: clamp(24px, 2.6vw, 48px);
-}
-.program-face h3 {
-  font-size: clamp(36px, 3.9vw, 76px);
-  line-height: 0.92;
-}
-.program-face img {
-  width: 112%;
-  max-width: none;
-  margin: auto -6%;
-  aspect-ratio: 1.2;
-  object-fit: contain;
+  min-width: 0;
+  padding: clamp(10px, 1.4svh, 18px) clamp(16px, 1.9vw, 38px) clamp(14px, 2svh, 24px);
+  border-radius: 28px;
+  transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.18s ease-out;
+}
+.program-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff60;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 2px 8px #ffffff30,
+    0 36px 50px -20px #00181080;
+  transform: translateZ(-6px);
+  background:
+    linear-gradient(transparent 34%, #032d22bd 64%),
+    radial-gradient(circle at var(--mx, 50%) var(--my, 18%), #ffffff42, transparent 46%),
+    linear-gradient(156deg, var(--hue), #063d31 78%);
+}
+.program-face img {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  transform: translateZ(42px) translateY(-3%);
+  filter: drop-shadow(0 24px 18px #032d2270);
+  transition: transform 0.32s;
   pointer-events: none;
 }
 .program-face .cover {
-  width: 100%;
-  margin: 28px 0;
+  margin-top: 8px;
   object-fit: cover;
+  border-radius: 18px;
 }
-.program-face p {
+.daka-home[data-still="false"] .program-slot:is(:hover, :focus-visible) img {
+  transform: translateZ(84px) translateY(-6%) scale(1.04);
+}
+.daka-home[data-still="true"] .program-face {
+  transform: none;
+}
+.program-face > :is(span, .card-copy) {
+  position: relative;
+  transform: translateZ(18px);
+}
+.card-copy {
+  padding-top: 10px;
+}
+.card-copy p {
+  color: var(--mist);
+  font-size: clamp(14px, 1vw, 17px);
+}
+.card-copy h3 {
+  /* Two lines are always reserved, so the three cards stay level */
+  min-height: 2.3em;
+  margin: 5px 0 clamp(10px, 1.8svh, 22px);
+  font-size: clamp(21px, min(2.1vw, 3.7svh), 44px);
+  line-height: 1.15;
+}
+.program-face > span {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
-  font-weight: 600;
-}
-.program-face .go {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  gap: 12px;
+  padding-top: clamp(10px, 1.6svh, 16px);
+  border-top: 1px solid #fff6;
 }
 .daka-home .program-slot:focus-visible {
-  outline: 4px solid var(--forest);
-  outline-offset: -10px;
-  box-shadow: inset 0 0 0 6px #fff;
+  outline: 3px solid var(--leaf);
+  outline-offset: 4px;
+  box-shadow: none;
 }
-.program-slot:hover .go {
-  text-decoration-thickness: 3px;
+@media (min-width: 600px) {
+  .daka-home :is(.program-section, .showcase) h2 {
+    font-size: clamp(34px, min(6.4vw, 8.6svh), 92px);
+  }
+}
+/* Every shape below fits the heading and the cards into one screen */
+/* 1. Landscape tablets, laptops and monitors: three columns */
+@media (min-width: 600px) and (min-aspect-ratio: 5/4) and (min-height: 560px) {
+  .program-section {
+    min-height: 100svh;
+  }
+  .program-deck {
+    flex: 1 1 auto;
+    height: 0;
+    min-height: 400px;
+    max-height: 56vw;
+  }
+}
+/* 2. Upright tablets and foldables: three wide cards, picture beside text */
+@media (min-width: 600px) and (max-aspect-ratio: 1249/1000) and (min-height: 560px) {
+  .program-section {
+    min-height: 100svh;
+  }
+  .program-deck:nth-child(n) {
+    flex: 1 1 auto;
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(0, 1fr);
+    height: 0;
+    min-height: 560px;
+    max-height: 118vw;
+  }
+}
+/* 3. Phones: one swipe row with the next card in sight */
+@media (max-width: 599px) {
+  .program-section {
+    min-height: min(100svh, 800px);
+    padding-block: clamp(48px, 9svh, 76px) clamp(24px, 4svh, 40px);
+  }
+  .program-section .section-line {
+    display: contents;
+  }
+  .program-section .section-line .btn {
+    order: 1;
+    align-self: stretch;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .program-deck:nth-child(n) {
+    flex: 1 1 auto;
+    grid-auto-columns: min(80vw, 360px);
+    height: 0;
+    min-height: 350px;
+    max-height: 560px;
+    margin-top: 10px;
+  }
+  .card-copy h3 {
+    font-size: clamp(21px, 6.4vw, 28px);
+  }
+}
+/* 4. Phones on their side: a swipe row of wide cards */
+@media (max-height: 559px) and (orientation: landscape) {
+  .program-section {
+    min-height: 0;
+    padding-block: 28px 20px;
+  }
+  .program-section .section-line {
+    display: flex;
+    flex-wrap: nowrap;
+    margin-bottom: 6px;
+  }
+  .program-section .section-line .btn {
+    order: 0;
+    align-self: center;
+    margin: 0;
+  }
+  .program-deck:nth-child(n) {
+    flex: none;
+    grid-auto-columns: minmax(min(400px, 80vw), 1fr);
+    height: clamp(210px, calc(100svh - 118px), 360px);
+    min-height: 0;
+    margin-top: 0;
+  }
+}
+@media (max-width: 599px), (max-height: 559px) and (orientation: landscape) {
+  .program-deck:nth-child(n) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 6px var(--edge) 12px;
+    scroll-padding-inline: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .program-deck:has(> :only-child) {
+    grid-auto-columns: 100%;
+  }
+  .program-slot:nth-child(n) {
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 599px), (max-aspect-ratio: 1249/1000), (max-height: 559px) and (orientation: landscape) {
+  .program-slot:nth-child(n) {
+    margin-block: 0;
+  }
+}
+/* Wide card used by shapes 2 and 4 */
+@media (min-width: 600px) and (max-aspect-ratio: 1249/1000) and (min-height: 560px),
+  (max-height: 559px) and (orientation: landscape) {
+  .program-face {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 0.95fr) minmax(0, 1fr);
+    column-gap: clamp(12px, 3vw, 40px);
+  }
+  .program-face img {
+    grid-row: 1 / 3;
+    height: 100%;
+    transform: translateZ(42px);
+  }
+  /* Lifted text would drift past the edge of a card this wide */
+  .program-face > :is(span, .card-copy) {
+    transform: none;
+  }
+  .card-copy {
+    align-self: end;
+  }
+  .card-copy h3 {
+    min-height: 0;
+    font-size: clamp(20px, min(3.9vw, 6svh), 42px);
+  }
 }
 .home-row {
   display: flex;
@@ -241,67 +438,145 @@
   text-decoration: underline;
 }
 
-/* Diagonal strip: published covers and DAKAURI patterns */
+/* Cerita dari desa binaan: overlapping frames cross a dark stage behind the title */
 .showcase {
   height: 170svh;
-  background: var(--action);
+  background:
+    radial-gradient(ellipse 72% 52% at 50% 52%, #085a3b 0%, transparent 68%),
+    var(--stage);
   overflow-x: clip;
 }
 .film-stage {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 640px;
+  min-height: 340px;
+  isolation: isolate;
   overflow: clip;
 }
 .filmstrip {
+  --frame: clamp(130px, min(19vw, 35svh), 470px);
   position: absolute;
   left: 50%;
-  top: 37%;
+  top: 43%;
   display: flex;
-  gap: clamp(12px, 1.4vw, 28px);
+  align-items: center;
   width: max-content;
-  transform: translate(-50%, -50%) rotate(-8deg) translateX(var(--travel, 0%));
+  transform: translate(-50%, -50%) rotate(-10deg) translateX(var(--travel, 0%));
 }
 .film-frame {
-  width: clamp(190px, 20vw, 420px);
-  aspect-ratio: 0.8;
+  position: relative;
+  width: var(--frame);
+  aspect-ratio: 0.77;
+  margin-inline: calc(var(--frame) * -0.2);
   overflow: hidden;
-  background: var(--mist);
+  border: 1px solid #ffffffa1;
+  border-radius: 8%;
+  background:
+    radial-gradient(ellipse at 58% 55%, var(--glow, #5cffab), transparent 66%),
+    linear-gradient(152deg, #032d22, #0e885e);
+  box-shadow:
+    inset 0 2px 6px #fff6,
+    0 18px 48px #001b1699;
+  transform: rotate(10deg) perspective(850px) rotateY(var(--tilt, -46deg)) rotateZ(9deg);
 }
-.film-frame:nth-child(4n + 1) {
-  background: var(--leaf);
+/* Clears the pattern behind the label */
+.film-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 24%;
+  background: linear-gradient(#043a2b 48%, transparent);
 }
-.film-frame:nth-child(4n + 3) {
-  background: #fff;
+.film-frame span {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  top: 5%;
+  color: #fff;
+  font-size: calc(var(--frame) * 0.055);
+  font-weight: 800;
 }
 .film-frame img {
+  position: absolute;
+  inset: 13% 0;
   width: 100%;
-  height: 100%;
+  height: 76%;
   object-fit: contain;
+  filter: drop-shadow(0 15px 22px #012f2377);
 }
 .film-frame .film-photo {
+  inset: 14% 6% 6%;
+  width: 88%;
+  height: 80%;
   object-fit: cover;
+  border-radius: 6%;
 }
 .film-frame i {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 12% -40% -20%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 6%, #fff8 8%, transparent 10%);
+  transform: rotate(-50deg) scaleX(0.64);
+}
+:is(.film-0, .film-5) {
+  --glow: #ffbb4a;
+}
+:is(.film-1, .film-6) {
+  --glow: #2adbe8;
+}
+:is(.film-2, .film-7) {
+  --glow: #c0f851;
+}
+.film-3 {
+  --glow: #96b8ff;
+}
+.film-5 i {
+  background: repeating-conic-gradient(#faffddc9 0 2deg, transparent 3deg 7deg);
+  transform: rotate(36deg);
+}
+.film-7 i {
+  inset: 0;
+  background: radial-gradient(#ffffffda 1px, transparent 3px) 0 0/10px 10px;
+  transform: rotate(-15deg);
+}
+/* Keeps the title readable whichever frame passes behind it */
+.film-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 36% at 50% 80%, #011e19f2 20%, #011e19b3 52%, transparent),
+    linear-gradient(transparent 56%, #011e19d9 82%, var(--stage));
+  pointer-events: none;
 }
 .film-title {
   position: absolute;
-  inset: auto var(--edge) clamp(28px, 6svh, 64px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+  z-index: 1;
+  inset: auto var(--edge) clamp(24px, 7svh, 84px);
+  text-align: center;
 }
-.film-title .btn-dark {
-  border-color: #fff;
+.film-title .btn {
+  margin-top: clamp(14px, 2.6svh, 28px);
 }
 .daka-home[data-still="true"] .showcase {
   height: auto;
+}
+@media (max-aspect-ratio: 1/1) {
+  .showcase {
+    height: 140svh;
+  }
+  .filmstrip {
+    --frame: clamp(150px, min(48vw, 29svh), 420px);
+    top: 40%;
+  }
+  .film-stage::after {
+    background: linear-gradient(transparent 44%, #011e19d9 66%, var(--stage) 86%);
+  }
+  .film-title {
+    bottom: clamp(36px, 10svh, 120px);
+  }
 }
 
 /* Impact: every tile is one recorded unit */
@@ -313,6 +588,10 @@
 .impact-list {
   display: grid;
   gap: clamp(44px, 5vw, 96px);
+}
+.impact-list a {
+  display: inline-block;
+  padding-block: 6px;
 }
 .impact-list li {
   display: grid;
@@ -448,7 +727,7 @@
 
 @media (max-width: 960px) {
   .home-hero {
-    min-height: max(740px, 100svh);
+    min-height: max(600px, 100svh);
   }
   .home-hero .sun {
     left: 50%;
@@ -468,31 +747,85 @@
     background: linear-gradient(var(--leaf) 50%, var(--forest) 50%);
   }
   .hero-copy h1 {
-    font-size: clamp(52px, min(15.6vw, 10.4svh), 130px);
+    font-size: clamp(46px, min(15.6vw, 10.4svh), 130px);
   }
   .hero-foot .text-link {
     padding-inline: 0;
-  }
-  .program-deck:nth-child(n) {
-    grid-template-columns: 1fr;
-  }
-  .program-face {
-    min-height: 0;
-  }
-  .program-face img {
-    width: min(100%, 460px);
-    margin: 12px auto;
   }
   .impact-list li,
   .story-grid {
     grid-template-columns: 1fr;
   }
-  .showcase {
-    height: 135svh;
+}
+/* Small upright phones: headline and buttons stay on the first screen */
+@media (max-width: 420px) and (max-height: 700px) {
+  .home-hero {
+    min-height: max(540px, 100svh);
+  }
+  .home-hero .island {
+    top: 8%;
+    height: 35%;
+  }
+  .home-hero .sun {
+    top: 8%;
+    width: min(70vw, 36svh);
+  }
+  .hero-foot {
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .hero-foot p {
+    font-size: 14px;
+  }
+  .hero-foot .text-link {
+    display: none;
   }
 }
-@media (max-width: 960px) and (orientation: portrait) {
-  .film-frame {
-    width: 46vw;
+/* Short landscape screens: headline on its own hill, village beside it */
+@media (max-height: 559px) and (orientation: landscape) {
+  .home-hero {
+    min-height: max(320px, 100svh);
+  }
+  .home-hero .sun {
+    left: 77%;
+    top: 12%;
+    width: min(38vw, 74svh);
+  }
+  .home-hero .island {
+    left: 77%;
+    top: 12%;
+    width: 42vw;
+    height: 80%;
+  }
+  .home-hero .terraces {
+    top: 34%;
+    height: 66%;
+  }
+  .home-hero .world {
+    background: linear-gradient(var(--leaf) 70%, var(--forest) 70%);
+  }
+  .hero-copy {
+    width: 58%;
+    padding-right: 0;
+    padding-bottom: 20px;
+  }
+  .hero-copy::before {
+    inset: -44px -30% 0 -2%;
+    border-radius: 0 52% 0 0 / 0 100% 0 0;
+  }
+  .hero-copy h1 {
+    font-size: clamp(34px, min(6.4vw, 17svh), 90px);
+  }
+  .hero-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .hero-foot p {
+    font-size: 14px;
+  }
+  .hero-foot .text-link {
+    display: none;
   }
 }

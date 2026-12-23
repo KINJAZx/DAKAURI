@@ -24,20 +24,10 @@
   text-wrap: balance;
 }
 
-/* Pattern set, two flat colours each */
+/* Roof tile pattern on the footer edge */
 .genteng {
   background: #087749 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='52'%3E%3Cg fill='%23b9ef98'%3E%3Cpath d='M2 0h44v8a22 16 0 0 1-44 0z'/%3E%3Cpath d='M-22 26h44v8a22 16 0 0 1-44 0zM26 26h44v8a22 16 0 0 1-44 0z'/%3E%3C/g%3E%3C/svg%3E");
 }
-.anyaman {
-  background: #032d22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23e8faf1'%3E%3Cpath d='M1 3h22v5H1zM1 10h22v5H1zM1 17h22v5H1zM25 27h22v5H25zM25 34h22v5H25zM25 41h22v5H25z'/%3E%3C/g%3E%3Cg fill='%23b9ef98'%3E%3Cpath d='M27 1h5v22h-5zM34 1h5v22h-5zM41 1h5v22h-5zM3 25h5v22H3zM10 25h5v22h-5zM17 25h5v22h-5z'/%3E%3C/g%3E%3C/svg%3E");
-}
-.sawah {
-  background: #b9ef98 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cpath d='M-60 14Q-30 34 0 14T60 14T120 14T180 14' fill='none' stroke='%23087749' stroke-width='9'/%3E%3C/svg%3E");
-}
-.kawung {
-  background: #e8faf1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23032d22'%3E%3Cellipse cx='14' cy='14' rx='8' ry='15' transform='rotate(-45 14 14)'/%3E%3Cellipse cx='42' cy='42' rx='8' ry='15' transform='rotate(-45 42 42)'/%3E%3Cellipse cx='42' cy='14' rx='8' ry='15' transform='rotate(45 42 14)'/%3E%3Cellipse cx='14' cy='42' rx='8' ry='15' transform='rotate(45 14 42)'/%3E%3C/g%3E%3C/svg%3E");
-}
-
 /* Tear-off calendar, sized by its own font-size */
 .calendar-sheet {
   flex: none;

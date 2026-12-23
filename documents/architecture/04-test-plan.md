@@ -22,6 +22,23 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
 
+### Responsive layouts and restored Home stages, 2026-12-23
+
+Claude Code ran these checks on macOS against a local production build on port 3200 with headless Chrome. Device sizes were emulated.
+
+| Check | Result |
+| --- | --- |
+| Typecheck, lint, build, Vitest | Passed, 0 lint errors, 15 of 15 tests |
+| 10 URLs at 10 sizes from 320 x 568 to 2560 x 1440 | No overflow, cut-off text or text below 12 px. The only target below 24 px is the 20 px consent box, whose label is also clickable |
+| Program unggulan at 12 sizes | Heading and visible cards fit one screen, no clipped card content |
+| Hero headline and buttons | On the first screen at 7 sizes, including 844 x 390 and 568 x 320 |
+| Contrast, Home headline at 11 sizes | 14.98:1 |
+| Contrast, gallery title at 6 sizes and 5 scroll positions | 7.97:1 or higher |
+| axe-core, WCAG 2.0 to 2.2 A and AA | 0 violations on 10 URLs at 360 and 1440 px with reduced motion |
+| Lighthouse mobile, Home, one run | 100 in all four categories. LCP 1.7 s, CLS 0, transfer 899,754 bytes |
+
+Safari, Firefox, Edge, real devices, screen readers and BKAL review remain pending.
+
 ### Village print poster redesign, 2026-12-23
 
 Claude Code ran these checks on macOS against a local production build on port 3200, using the development database and headless Chrome. No REA evidence IDs were recorded.

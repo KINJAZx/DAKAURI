@@ -4,6 +4,14 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Restored Home stages and responsive layouts on ARYA (2026-12-23)
+
+- Restored the glass program cards and the diagonal gallery on Home after stakeholder feedback, replacing the flat poster versions. Both now fit one screen.
+- Added layouts for four screen shapes: wide landscape, upright tablet, phone, and phone on its side. Phones get a swipe row, tablets get stacked wide cards.
+- Kept the hero headline and buttons on the first screen for small phones and phones held sideways.
+- Fixed horizontal overflow on `/about` at 320 px and cut-off officer names. Enlarged footer links and the consent checkbox, and gave the tablet footer two columns.
+- Results are in [Architecture 04](documents/architecture/04-test-plan.md).
+
 ### Village print poster redesign on ARYA (2026-12-23)
 
 - Rebuilt the public look as flat printed posters: narrow Bricolage Grotesque headlines, solid rice terraces, and roof tile, woven bamboo, paddy and kawung patterns. Removed glass orbs, glass cards, gradients, card shadows and arrow icons on ordinary links.

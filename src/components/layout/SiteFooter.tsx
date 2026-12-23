@@ -6,10 +6,10 @@ export async function SiteFooter() {
   const settings = await getPublicSettingsData();
 
   return (
-    <footer data-nav-tone="dark" >
+    <footer data-nav-tone="dark">
       <div className="footer-roof genteng" aria-hidden="true" />
-      <div className="grid gap-12 px-(--edge) py-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="grid gap-12 px-(--edge) py-16 md:grid-cols-2 lg:grid-cols-12">
+        <div className="md:col-span-2 lg:col-span-5">
           <p className="poster-type text-5xl lg:text-6xl">Dari Kami Untuk Negeri</p>
           <p className="mt-5 text-sm text-ground/80">UKM DAKAURI, Universitas Pembangunan Jaya</p>
 
@@ -23,34 +23,34 @@ export async function SiteFooter() {
 
         <div className="lg:col-span-3">
           <h2 className="poster-type text-2xl text-ground">Jelajahi</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-ground/80">
+          <ul className="mt-3 text-sm text-ground/80">
             <li>
-              <Link href="/about" className="hover:text-ground hover:underline">
+              <Link href="/about" className="inline-block py-1.5 hover:text-ground hover:underline">
                 Tentang Kami &amp; Struktur
               </Link>
             </li>
             <li>
-              <Link href="/programs" className="hover:text-ground hover:underline">
+              <Link href="/programs" className="inline-block py-1.5 hover:text-ground hover:underline">
                 Program &amp; Portofolio Dampak
               </Link>
             </li>
             <li>
-              <Link href="/documentation" className="hover:text-ground hover:underline">
+              <Link href="/documentation" className="inline-block py-1.5 hover:text-ground hover:underline">
                 Dokumentasi Lapangan
               </Link>
             </li>
             <li>
-              <Link href="/news" className="hover:text-ground hover:underline">
+              <Link href="/news" className="inline-block py-1.5 hover:text-ground hover:underline">
                 Berita Kegiatan
               </Link>
             </li>
             <li>
-              <Link href="/agendas" className="hover:text-ground hover:underline">
+              <Link href="/agendas" className="inline-block py-1.5 hover:text-ground hover:underline">
                 Agenda Publik
               </Link>
             </li>
             <li>
-              <Link href="/join" className="hover:text-ground hover:underline">
+              <Link href="/join" className="inline-block py-1.5 hover:text-ground hover:underline">
                 Rekrutmen Relawan
               </Link>
             </li>
@@ -63,10 +63,10 @@ export async function SiteFooter() {
             {settings.officialEmail && (
               <a
                 href={`mailto:${settings.officialEmail}`}
-                className="flex items-center gap-2 hover:text-ground hover:underline"
+                className="flex min-h-11 items-center gap-2 hover:text-ground hover:underline"
               >
                 <Mail className="h-4 w-4 shrink-0 text-ground" aria-hidden="true" />
-                <span>{settings.officialEmail}</span>
+                <span className="min-w-0 break-words">{settings.officialEmail}</span>
               </a>
             )}
             {settings.whatsappUrl && (
@@ -110,7 +110,7 @@ export async function SiteFooter() {
           </p>
           <Link
             href="/admin/login"
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-ground/80 hover:bg-ground/10 hover:text-ground"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-ground/80 hover:bg-ground/10 hover:text-ground"
           >
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Panel Pengurus</span>

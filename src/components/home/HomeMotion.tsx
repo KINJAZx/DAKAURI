@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { programArt } from "@/components/public/programArt";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { HeroVillageShell } from "@/components/three/HeroVillageShell";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -46,15 +47,33 @@ export function HomeMotion({
         .to(".home-hero .sun", { yPercent: 38, ease: "none" }, 0)
         .to(".home-hero .terraces", { yPercent: 8, ease: "none" }, 0);
 
-      // Poster strip travels diagonally across the stage
+      // Program cards rise together. Phones use a swipe row, which must not move vertically
+      if (matchMedia("(min-width: 600px) and (min-height: 560px)").matches) {
+        gsap.from(".program-slot", {
+          y: 78,
+          scale: 0.96,
+          stagger: 0.12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".program-deck",
+            start: "top bottom",
+            end: "top 38%",
+            scrub: 0.55,
+          },
+        });
+      }
+
+      // Diagonal filmstrip travels while each frame turns
+      const strip = { trigger: rail, start: "top bottom", end: "bottom top", scrub: 0.65 };
       gsap.fromTo(
         ".filmstrip",
-        { "--travel": "30%" },
-        {
-          "--travel": "-24%",
-          ease: "none",
-          scrollTrigger: { trigger: rail, start: "top bottom", end: "bottom top", scrub: 0.65 },
-        },
+        { "--travel": "29%" },
+        { "--travel": "-29%", ease: "none", scrollTrigger: { ...strip } },
+      );
+      gsap.fromTo(
+        ".film-frame",
+        { "--tilt": "-30deg" },
+        { "--tilt": "-66deg", stagger: 0.032, ease: "none", scrollTrigger: { ...strip } },
       );
 
       // Roof tiles are laid row by row
@@ -107,10 +126,12 @@ export function ProgramCard({
     const y = (2 * (event.clientY - box.top)) / box.height - 1;
     link.style.setProperty("--rx", -y * 8.5 + "deg");
     link.style.setProperty("--ry", x * 12.5 + "deg");
+    link.style.setProperty("--mx", (x + 1) * 50 + "%");
+    link.style.setProperty("--my", (y + 1) * 50 + "%");
     if (model) setAngle(Math.round(x * 2));
   }
   function reset(link: HTMLAnchorElement) {
-    for (const key of ["--rx", "--ry"]) link.style.removeProperty(key);
+    for (const key of ["--rx", "--ry", "--mx", "--my"]) link.style.removeProperty(key);
     setAngle(0);
   }
   return (
@@ -122,16 +143,18 @@ export function ProgramCard({
       onBlur={(e) => reset(e.currentTarget)}
     >
       <article className="program-face">
-        <h3>{name.length ? name.join(": ") : title}</h3>
         {model ? (
           <img src={`/3d/${model}${angle || ""}.webp`} alt="" loading="lazy" width="840" height="700" />
         ) : cover ? (
           <img className="cover" src={cover.url} alt={cover.alt} loading="lazy" />
         ) : null}
-        <p>
-          <span>{name.length ? label : year}</span>
-          <span className="go">Lihat program</span>
-        </p>
+        <div className="card-copy">
+          <p>{name.length ? label : year}</p>
+          <h3>{name.length ? name.join(": ") : title}</h3>
+        </div>
+        <span>
+          Lihat program <ArrowUpRight aria-hidden="true" />
+        </span>
       </article>
     </Link>
   );

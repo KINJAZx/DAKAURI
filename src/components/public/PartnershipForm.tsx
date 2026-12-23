@@ -359,7 +359,7 @@ export function PartnershipForm() {
             name="dataConsent"
             checked={values.dataConsent}
             onChange={(e) => handleChange("dataConsent", e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 rounded border-canopy/30 accent-emerald"
+            className="mt-0.5 h-5 w-5 shrink-0 rounded border-canopy/30 accent-emerald"
           />
           <span>
             Saya menyetujui penyimpanan dan pemrosesan data pribadi ini untuk keperluan tindak lanjut
