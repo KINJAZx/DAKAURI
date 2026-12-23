@@ -36,7 +36,7 @@ Expected: Visitors open `Partnership and Contact`, complete the form with data c
 
 Admins open `Inbox` in the panel, filter messages, update status (`New`, `In Progress`, `Resolved`, or reopen resolved messages), and add notes. The system logs every change in an history with immutable event metadata.
 
-Use Sponsorship, CSR, Collaboration, Media, Feedback or Other. The footer and Partnership page share the official contact details. Follow up outside the website.
+Use Sponsorship, CSR, Collaboration, Media, Feedback or Other. The footer and Partnership page share the official contact details. The footer links to all eight public destinations. Follow up outside the website.
 
 [Public design](../architecture/02-design-system-motion-3d.md) built on `ARYA` (2026-12-23). Visual approval is pending.
 

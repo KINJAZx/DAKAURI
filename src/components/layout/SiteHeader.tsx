@@ -5,17 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-
-const primary = [
-  ["/", "Beranda"],
-  ["/about", "Tentang kami"],
-  ["/programs", "Program"],
-];
-const publication = [
-  ["/documentation", "Dokumentasi"],
-  ["/news", "Berita"],
-  ["/agendas", "Agenda"],
-];
+import { isCurrentPath, primary, publication } from "@/components/layout/siteLinks";
 
 export function SiteHeader() {
   const path = usePathname();
@@ -106,9 +96,8 @@ export function SiteHeader() {
   }, [path, closeMenus]);
 
   function navLink([href, label]: string[]) {
-    const isCurrent = href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
     return (
-      <Link key={href} href={href} onClick={closeMenus} aria-current={isCurrent ? "page" : undefined}>
+      <Link key={href} href={href} onClick={closeMenus} aria-current={isCurrentPath(href, path) ? "page" : undefined}>
         {label}
       </Link>
     );

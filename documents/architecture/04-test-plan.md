@@ -22,6 +22,22 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
 
+### Footer, 2026-12-24
+
+| Check | Result |
+| --- | --- |
+| Home at 15 sizes from 320 to 2560 px | No text cut, split or under the village, no sideways scroll. Links are at least 44 px high |
+| 10 other public URLs at 1366, 820 and 390 px | Same result. The curve stays 40 px or more below the page content and the menu marks the right page |
+| No contacts, or five social links with long texts, at 4 sizes | No cut-off text. Checked by changing the rendered page, not CMS data |
+| Height including the curve | 1.01 screens at 1366 x 768, before 0.77. 0.66 at 820 x 1180, before 0.74. 1.51 at 390 x 844, before 1.50 |
+| Keyboard and no JavaScript | Focus is visible on all 13 links in reading order. All links are in the server HTML |
+| Public menu after sharing its link list, 7 pages | Same behaviour as in the next table |
+| Typecheck, lint, build, Vitest | Passed, 27 of 27 tests, 4 new for the footer |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile | Home three runs, all categories 100, LCP 1.7 s, CLS 0, 993 KB. Berita one run, Performance 99, LCP 2.0 s, 773 KB |
+
+Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
+
 ### News and agenda board, 2026-12-24
 
 This replaces the Kabar dari lapangan results in the next table.

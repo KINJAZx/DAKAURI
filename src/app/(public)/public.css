@@ -33,9 +33,11 @@
   line-height: 1.02;
 }
 
-/* Roof tile pattern on the footer edge */
-.genteng {
-  background: #087749 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='52'%3E%3Cg fill='%23b9ef98'%3E%3Cpath d='M2 0h44v8a22 16 0 0 1-44 0z'/%3E%3Cpath d='M-22 26h44v8a22 16 0 0 1-44 0zM26 26h44v8a22 16 0 0 1-44 0z'/%3E%3C/g%3E%3C/svg%3E");
+/* Rice terrace edge between two chapters */
+.terrace-edge {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 9vw, 180px);
 }
 /* Tear-off calendar, sized by its own font-size */
 .calendar-sheet {
@@ -554,15 +556,201 @@
   }
 }
 
-/* Footer */
-[data-dakauri-public] footer {
-  background: var(--forest);
+/* Footer. The terrace edge covers the padding that ends each page, so it works on any page colour */
+[data-dakauri-public] {
+  --footer-edge: clamp(44px, 7vw, 140px);
+}
+.site-foot {
+  --space: clamp(16px, 1.9vw, 40px);
+  position: relative;
+  margin-top: calc(-1 * var(--footer-edge));
   color: #fff;
+  overflow-wrap: break-word;
+}
+.site-foot .terrace-edge {
+  height: var(--footer-edge);
+}
+.foot-body {
+  position: relative;
+  margin-top: -2px;
+  padding-inline: var(--edge);
+  background: var(--forest);
+}
+.foot-top,
+.foot-info {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space);
+}
+.foot-top {
+  align-items: end;
+}
+.foot-top > div {
+  grid-column: 1 / 8;
+  padding-top: clamp(14px, 1.6vw, 32px);
+}
+.foot-logo {
+  width: auto;
+  height: clamp(60px, 5.6vw, 110px);
+  margin-bottom: clamp(14px, 1.4vw, 28px);
+}
+.foot-slogan {
+  font-size: clamp(56px, 8.4vw, 170px);
+  line-height: 0.86;
+}
+/* The village stands in front of the terraces, with its roof over the upper bands */
+.foot-village {
+  grid-column: 8 / 13;
+  justify-self: end;
+  width: 100%;
+  height: auto;
+  margin-top: calc(-0.8 * var(--footer-edge));
+}
+.foot-info {
+  padding-block: clamp(20px, 2vw, 44px) clamp(16px, 1.6vw, 32px);
+}
+.foot-info h2 {
+  margin-bottom: 10px;
+  font-size: clamp(24px, 1.95vw, 40px);
+  line-height: 1.02;
+}
+.foot-org {
+  grid-column: 1 / 5;
+  max-width: 40ch;
+  color: var(--mist);
+  font-size: clamp(16px, 1.15vw, 20px);
+  line-height: 1.55;
+}
+.foot-org h2,
+.foot-org p {
+  color: #fff;
+}
+.foot-org address {
+  font-style: normal;
+}
+.foot-nav {
+  grid-column: 5 / 9;
+}
+.foot-nav ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: var(--space);
+}
+.foot-nav a,
+.foot-mail,
+.foot-social,
+.foot-end a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 1.2vw, 21px);
+}
+.foot-nav a[aria-current] {
+  color: var(--leaf);
+  font-weight: 600;
+}
+.site-foot a:not(.btn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-dakauri-public] .site-foot a:focus-visible {
+  outline-color: var(--leaf);
+  box-shadow: 0 0 0 5px #032d22d9;
+}
+.foot-contact {
+  grid-column: 9 / 13;
+}
+.foot-mail {
+  gap: 12px;
+}
+.foot-mail span,
+.foot-social span {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
-.footer-roof {
-  height: 78px;
-  background-color: var(--forest);
+.foot-mail svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.foot-chat {
+  width: 100%;
+  margin-block: 6px;
+  background: var(--leaf);
+  color: var(--forest);
+}
+.foot-chat:hover:not(:disabled) {
+  background: #fff;
+}
+.foot-social {
+  gap: 12px;
+}
+.foot-social b {
+  font-weight: 600;
+}
+.foot-social svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+}
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-block: 10px 14px;
+  border-top: 1px solid #ffffff29;
+  color: var(--mist);
+  font-size: 15px;
+}
+.foot-end a {
+  gap: 8px;
+  font-size: 15px;
+}
+.foot-end svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 1000px) {
+  .foot-org {
+    grid-column: 1 / -1;
+    max-width: 62ch;
+  }
+  .foot-top > div {
+    grid-column: 1 / 7;
+  }
+  .foot-village {
+    grid-column: 7 / 13;
+  }
+  .foot-info {
+    row-gap: 28px;
+  }
+  .foot-nav {
+    grid-column: 1 / 6;
+  }
+  .foot-contact {
+    grid-column: 6 / 13;
+  }
+}
+@media (max-width: 599px) {
+  .foot-top {
+    display: block;
+  }
+  .foot-slogan {
+    font-size: 19vw;
+  }
+  .foot-village {
+    width: 80%;
+    margin: 14px 0 0 auto;
+  }
+  .foot-nav,
+  .foot-contact {
+    grid-column: 1 / -1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .daka-route-progress,

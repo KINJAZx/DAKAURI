@@ -196,7 +196,7 @@ Cards rise 34 px and settle from a 5.5 degree tilt between the bottom and 68% of
 
 Selecting another public page starts at its heading. Preserve local anchors, filter state and history restoration. Switching the officer period loads the selected server page at the structure heading.
 
-The public 404 uses a static village, status heading and return link. The shared footer uses the same glass controls for WhatsApp and social channels. Retain existing destinations and analytics.
+The public 404 uses a static village, status heading and return link. The shared footer uses flat colours. WhatsApp is its one button, and email and social channels are aligned rows. Retain existing destinations and analytics.
 
 Carry the same navigation, type, color pairs, spacing and action hierarchy to all public routes. Use a shallow horizon on section openers. Remove the immersive camera on detail, form and administration screens so tasks stay in view.
 
@@ -279,7 +279,8 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Heading type | Bricolage Grotesque 800 at 75% width through `posterFont.ts`, for every `h1` to `h4`, big figures and the wordmark. |
 | Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
-| Pattern | `genteng` in `public.css`, two flat colours, on the footer roof. |
+| Footer | `FooterView.tsx` ends every public page at the Home village. It stands in front of a `TerraceEdge` beside the slogan. Below are the secretariat, all eight destinations with the current page in leaf, and the contacts from CMS settings. Without contacts it links to `/partnership`. |
+| Page endings | `--footer-edge` in `public.css` sets the height of the footer curve. `.page-content` and Home `.connect` add it to their bottom padding, so the curve covers empty space in the page colour. |
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
 | Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |
 | Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
@@ -321,6 +322,8 @@ Impact bands use one row from 1001 px, a picture beside stacked text from 600 px
 The object, name and figures scale with the width of the band, so they keep their proportions between those sizes. On phones the object shrinks while the sources are open.
 
 The news board uses 12 columns from 1001 px: the lead story takes 8, two stories take 4 each and the agenda card takes 4 across both rows. From 600 px the agenda moves below the news at full width. Below that everything stacks.
+
+The footer uses three columns from 1001 px. From 600 px the secretariat takes a full row above the menu and contacts. Below that the village follows the slogan and the menu keeps two columns.
 
 | Screen | Program unggulan | Hero |
 | --- | --- | --- |

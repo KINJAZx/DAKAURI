@@ -123,7 +123,7 @@
 }
 .page-content {
   position: relative;
-  padding: clamp(22px, 3vw, 50px) 0 clamp(65px, 7vw, 120px);
+  padding: clamp(22px, 3vw, 50px) 0 calc(clamp(40px, 4.4vw, 80px) + var(--footer-edge, 0px));
   scroll-margin-top: 92px;
 }
 .page-content {

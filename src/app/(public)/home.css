@@ -833,12 +833,6 @@
   }
 }
 
-/* Rice terrace edge between two chapters */
-.terrace-edge {
-  display: block;
-  width: 100%;
-  height: clamp(48px, 9vw, 180px);
-}
 /* Overlaps the edge above it, because fractional heights can leave a hairline there */
 .daka-home :is(.story-section, .connect) {
   position: relative;
@@ -1155,7 +1149,7 @@
 
 /* Closing */
 .daka-home .connect {
-  padding-top: clamp(28px, 3.4vw, 64px);
+  padding-block: clamp(28px, 3.4vw, 64px) calc(clamp(48px, 5vw, 96px) + var(--footer-edge));
   background: var(--leaf);
   color: var(--forest);
 }

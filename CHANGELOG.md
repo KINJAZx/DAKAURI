@@ -4,6 +4,14 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Footer returns to the village on ARYA (2026-12-24)
+
+- Every public page now ends at the 3D village from the Home opening, beside the slogan. Rice terrace curves replace the roof tile pattern.
+- The footer menu lists all eight destinations and marks the current page. Beranda and Kemitraan were missing.
+- WhatsApp is the only button. Email and social links are aligned rows. Footer links are at least 44 px high, up from 32 px.
+- Without any contact channel in the settings, the footer links to the partnership form.
+- The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/footer.md) keeps the previews and the other option.
+
 ### News and agenda share one board on ARYA (2026-12-24)
 
 - Kabar dari lapangan and Agenda terdekat are now one white board. A large date shows the next activity beside the news, with "Hari ini", "Besok" or the number of days left in WIB.
