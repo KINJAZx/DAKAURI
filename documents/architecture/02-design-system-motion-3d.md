@@ -314,7 +314,9 @@ Place it through `BrandLogo.tsx` with the matching `surface`. Never put it in a 
 
 ### Responsive layouts
 
-Impact bands use one row from 1001 px, a picture beside stacked text from 600 px, and a compact card with the object in the corner below that. The news board stacks at the same widths.
+Impact bands use one row from 1001 px, a picture beside stacked text from 600 px, and a compact card with the object in the corner below that.
+
+The object, name and figures scale with the width of the band, so they keep their proportions between those sizes. On phones the object shrinks while the sources are open. The news board stacks at the same widths.
 
 | Screen | Program unggulan | Hero |
 | --- | --- | --- |

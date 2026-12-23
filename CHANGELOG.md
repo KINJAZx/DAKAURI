@@ -8,6 +8,8 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 - Dampak program shows one glass band per featured program with its 3D object and three figures. All nine figures fit about one laptop screen, and PHP2D 2020 appears again. The roof tile count is gone because it compared unlike units.
 - Kabar dari lapangan pairs a title panel and megaphone with one lead story and two more. Every story now shows its picture, category and date.
+- The green glow behind the impact bands now fades out before the section edge. It left a visible line below the gallery.
+- The 3D objects, names and figures in the impact bands now scale with the card on phones and tablets. The objects were a small fixed size and left the right side empty.
 - The stakeholder chose the dark glass version on 2026-12-24. The [plan](documents/plans/dampak-dan-kabar.md) keeps the previews and rejected options.
 
 ### One heading font and one body font on ARYA (2026-12-23)

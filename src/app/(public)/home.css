@@ -592,7 +592,21 @@
   --band-gap: clamp(16px, 1.8vw, 40px);
   overflow: clip;
   padding-block: clamp(44px, 5.6svh, 92px);
-  background: radial-gradient(ellipse 60% 70% at 50% 45%, #0b4a38, #011e19 78%);
+  /* The glow fades out exactly at the top and bottom edge, so it meets the gallery without a line */
+  background: radial-gradient(
+    ellipse 76% 50% at 50% 50%,
+    #0c503d 0%,
+    #0c4f3c 10%,
+    #0b4b3a 20%,
+    #0a4636 30%,
+    #083f31 40%,
+    #07372b 50%,
+    #052f25 60%,
+    #032820 70%,
+    #02231c 80%,
+    #011f1a 90%,
+    #011e19 100%
+  );
   color: #fff;
 }
 .impact-section .section-line {
@@ -718,12 +732,15 @@
   font-size: clamp(14px, 0.98vw, 17px);
   line-height: 1.3;
 }
+/* Below here the object, the names and the figures scale with the band (cqi), not with fixed steps */
 @media (max-width: 1000px) {
   .impact-band {
-    --fall: 110deg;
     grid-template-columns: var(--band-art) repeat(3, minmax(0, 1fr));
     row-gap: 14px;
     padding: 20px 24px 22px 0;
+    background:
+      radial-gradient(circle at 17% 42%, #ffffff30, transparent 24%),
+      radial-gradient(ellipse 46% 130% at 0 40%, var(--hue), #0a4a39 78%, #063d31 150%);
   }
   .impact-band:has(> img) {
     --band-art: 34%;
@@ -739,8 +756,14 @@
   .band-name {
     grid-column: 2 / -1;
   }
+  .band-name h3 {
+    font-size: clamp(23px, 3.6cqi, 32px);
+  }
   .band-name + .band-figure {
     grid-column: 2;
+  }
+  .band-figure:not([data-long="true"]) strong {
+    font-size: clamp(56px, 8.6cqi, 80px);
   }
   .band-name ul {
     grid-template-columns: 1fr;
@@ -750,41 +773,52 @@
 }
 @media (max-width: 599px) {
   .impact-bands {
-    gap: 40px;
-    padding-top: 8px;
+    gap: 48px;
+    padding-top: 14px;
   }
   .impact-band {
-    --fall: 215deg;
-    --shine: 88%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 16px;
     padding: 20px 20px 22px;
+    background:
+      radial-gradient(circle 34vw at 80% 18vw, #ffffff30, transparent),
+      radial-gradient(ellipse 84vw 74vw at 100% 0, var(--hue), #0a4a39 74%, #063d31 130%);
   }
-  .impact-band > :is(.band-art, .band-cover) {
-    inset: -34px 4px auto auto;
-    width: 126px;
-    height: 116px;
+  /* The object fills the corner beside the name and the main figure */
+  .impact-band > .band-art {
+    --size: clamp(118px, 47cqi, 250px);
+    inset: calc(var(--size) * -0.2) -8px auto auto;
+    width: auto;
+    height: var(--size);
+    aspect-ratio: 1440 / 1240;
     translate: none;
+    transition: height 0.25s;
+  }
+  .impact-band:has([open]) > .band-art {
+    --size: clamp(118px, 40cqi, 150px);
   }
   .impact-band > .band-cover {
     inset: 16px 16px auto auto;
-    width: 92px;
-    height: 80px;
+    width: 40cqi;
+    height: 30cqi;
   }
   .band-name {
     grid-column: 1 / -1;
   }
-  .band-name :is(p, h3) {
-    padding-right: 106px;
+  .impact-band:has(> img) .band-name :is(p, h3) {
+    padding-right: 45cqi;
   }
   .band-name h3 {
-    font-size: clamp(22px, 6.9vw, 27px);
+    font-size: clamp(21px, 6.8cqi, 32px);
   }
   .band-name + .band-figure {
     grid-column: 1 / -1;
   }
+  .band-figure:not([data-long="true"]) strong {
+    font-size: clamp(50px, 16.5cqi, 76px);
+  }
   .band-name + .band-figure:not([data-long="true"]) strong {
-    font-size: 88px;
+    font-size: clamp(74px, 27cqi, 124px);
   }
 }
 
