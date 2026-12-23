@@ -4,6 +4,12 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Dampak program and Kabar dari lapangan redesigned on ARYA (2026-12-24)
+
+- Dampak program shows one glass band per featured program with its 3D object and three figures. All nine figures fit about one laptop screen, and PHP2D 2020 appears again. The roof tile count is gone because it compared unlike units.
+- Kabar dari lapangan pairs a title panel and megaphone with one lead story and two more. Every story now shows its picture, category and date.
+- The stakeholder chose the dark glass version on 2026-12-24. The [plan](documents/plans/dampak-dan-kabar.md) keeps the previews and rejected options.
+
 ### One heading font and one body font on ARYA (2026-12-23)
 
 - Every public heading, big figure and the wordmark now uses narrow Bricolage Grotesque. Every description, label, menu and button uses Plus Jakarta Sans. Program unggulan, Cerita dari desa binaan, card titles and the 404 page used other styles before.

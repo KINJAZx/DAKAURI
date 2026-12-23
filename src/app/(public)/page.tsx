@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getPublicHomeData, getPublicAlbumsData, recordAnonymousVisit } from "@/lib/services/publicData";
-import { formatDateId, formatDateTimeWib, formatNumberId } from "@/lib/labels";
+import { formatDateId, formatDateTimeWib } from "@/lib/labels";
 import { HomeMotion, ProgramCard } from "@/components/home/HomeMotion";
-import { CalendarSheet, TileCount } from "@/components/public/Motif";
+import { ImpactBand } from "@/components/home/ImpactBand";
+import { CalendarSheet } from "@/components/public/Motif";
 import { Landscape } from "@/components/home/Landscape";
 import "./home.css";
 
@@ -15,11 +16,11 @@ export default async function HomePage() {
     getPublicAlbumsData(),
     recordAnonymousVisit("/"),
   ]);
-  const { profile, featuredPrograms, impactSummary, latestNews, upcomingAgenda } = data;
+  const { profile, featuredPrograms, latestNews, upcomingAgenda } = data;
   const slogan = profile?.slogan?.trim();
   const headline = slogan && slogan.length <= 40 ? slogan : "Langkah Kecil untuk Membangun Negeri";
   const gallery = albums.slice(0, 9);
-  const [leadStory, ...otherStories] = latestNews;
+  const impact = featuredPrograms.filter((p) => p.metrics.length > 0).slice(0, 3);
   const intro = (
     <div className="hero-copy">
       <h1>{headline}</h1>
@@ -99,35 +100,22 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="home-section impact-section" id="dampak" data-nav-tone="light">
+      <section className="home-section impact-section" id="dampak" data-nav-tone="dark">
         <div className="section-line">
           <div>
             <h2>Dampak program</h2>
-            {impactSummary.length > 0 && <p>Setiap genteng mewakili satu capaian yang tercatat.</p>}
+            {impact.length > 0 && (
+              <p>Hasil yang tercatat dari {["satu", "dua", "tiga"][impact.length - 1]} program unggulan.</p>
+            )}
           </div>
-          <Link className="btn btn-outline" href="/programs?isFeatured=true">
+          <Link className="btn btn-dark" href="/programs?isFeatured=true">
             Portofolio dampak
           </Link>
         </div>
-        {impactSummary.length ? (
-          <ul className="impact-list">
-            {impactSummary.slice(0, 6).map((m) => (
-              <li key={m.metricId}>
-                <div className="impact-figure">
-                  <p>
-                    <strong className="poster-type">{formatNumberId(m.value)}</strong> {m.unit}
-                  </p>
-                  <h3>{m.metricName}</h3>
-                  <details>
-                    <summary>
-                      Sumber data {m.year} <ChevronDown size={16} aria-hidden="true" />
-                    </summary>
-                    <Link href={`/programs/${m.programSlug}`}>{m.programTitle}</Link>
-                    <p>{m.dataSource}</p>
-                  </details>
-                </div>
-                <TileCount id={m.metricId} value={m.value} unit={m.unit} />
-              </li>
+        {impact.length ? (
+          <ul className="impact-bands">
+            {impact.map((p) => (
+              <ImpactBand key={p.contentId} program={p} />
             ))}
           </ul>
         ) : (
@@ -136,41 +124,42 @@ export default async function HomePage() {
       </section>
 
       <section className="home-section story-section" data-nav-tone="light">
-        <div className="section-line">
-          <h2>Kabar dari lapangan</h2>
-          <Link className="btn btn-outline" href="/news">
-            Semua berita
-          </Link>
-        </div>
-        {leadStory ? (
-          <div className="story-grid" data-single={otherStories.length === 0}>
-            <Link className="story-lead" href={`/news/${leadStory.slug}`}>
-              {leadStory.featuredImage && (
-                <img
-                  src={leadStory.featuredImage.url}
-                  alt={leadStory.featuredImage.alt}
-                  loading="lazy"
-                  width={leadStory.featuredImage.width}
-                  height={leadStory.featuredImage.height}
-                />
-              )}
-              <h3>{leadStory.title}</h3>
-              <time dateTime={leadStory.publishDate}>{formatDateId(leadStory.publishDate)}</time>
+        <div className="story-board">
+          <div className="story-intro">
+            <h2>Kabar dari lapangan</h2>
+            <p>Cerita terbaru relawan dan warga desa binaan.</p>
+            <Link className="btn btn-primary" href="/news">
+              Semua berita
             </Link>
-            {otherStories.length > 0 && (
-              <div className="story-rest">
-                {otherStories.map((n) => (
-                  <Link key={n.contentId} href={`/news/${n.slug}`}>
-                    <h3>{n.title}</h3>
-                    <time dateTime={n.publishDate}>{formatDateId(n.publishDate)}</time>
-                  </Link>
-                ))}
-              </div>
-            )}
+            <img src="/3d/kabar.webp" alt="" loading="lazy" width="1440" height="1240" />
           </div>
-        ) : (
-          <p>Belum ada berita yang diterbitkan.</p>
-        )}
+          {latestNews.length ? (
+            <div className="story-feed">
+              {latestNews.map((n) => (
+                <Link key={n.contentId} href={`/news/${n.slug}`}>
+                  {n.featuredImage && (
+                    <img
+                      src={n.featuredImage.url}
+                      alt={n.featuredImage.alt}
+                      loading="lazy"
+                      width={n.featuredImage.width}
+                      height={n.featuredImage.height}
+                    />
+                  )}
+                  <div>
+                    <h3>{n.title}</h3>
+                    <p>
+                      <b>{n.category}</b>
+                      <time dateTime={n.publishDate}>{formatDateId(n.publishDate)}</time>
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p>Belum ada berita yang diterbitkan.</p>
+          )}
+        </div>
       </section>
       <section className="home-section next-event" data-nav-tone="light">
         {upcomingAgenda && <CalendarSheet date={upcomingAgenda.eventDateTime} />}

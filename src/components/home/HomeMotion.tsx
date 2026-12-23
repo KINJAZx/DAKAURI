@@ -76,17 +76,13 @@ export function HomeMotion({
         { "--tilt": "-66deg", stagger: 0.032, ease: "none", scrollTrigger: { ...strip } },
       );
 
-      // Roof tiles are laid row by row
-      for (const field of root.querySelectorAll<HTMLElement>(".tile-count svg")) {
-        gsap.fromTo(
-          field,
-          { clipPath: "inset(0 0 100% 0)" },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            ease: "none",
-            scrollTrigger: { trigger: field, start: "top 96%", end: "top 72%", scrub: 0.4 },
-          },
-        );
+      // Impact objects settle onto their band. Text and figures stay still
+      for (const art of root.querySelectorAll<HTMLElement>(".band-art")) {
+        gsap.from(art, {
+          y: 44,
+          ease: "none",
+          scrollTrigger: { trigger: art.parentElement, start: "top 98%", end: "top 62%", scrub: 0.5 },
+        });
       }
     },
     { scope, dependencies: [reduced], revertOnUpdate: true },

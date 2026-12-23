@@ -178,7 +178,7 @@ Home reads the existing Home and album services together on the server. The orig
 | Village | Show `profile.slogan` up to 40 characters. Place longer copy at the closing invitation and retain the SRS heading. “Lihat program” targets `#program`. “Jadi mitra” opens `/partnership`. Wide layouts offer “Lihat dampak”. | Show UKM DAKAURI UPJ when the profile is missing. Manual angles can use poster frames. |
 | Program unggulan | Up to three glass orbs and staggered cards share published target IDs. Focus shows the program title. Use a direct link to `/programs/[slug]`. | Omit unbound markers. List any remaining features as links. Show an empty message and keep the full catalog available. |
 | Cerita dari desa binaan | Nine overlapping frames follow scroll across a dark green stage. Keep “Buka dokumentasi” and its heading in front. Up to nine approved album covers appear in service order. | Fill remaining positions with decorative artwork. The gallery stays static with reduced motion. |
-| Dampak program | Show up to six separate verified figures. Keep unit, year and name visible. “Sumber data” opens the source and link to the program. | Preserve the anchor and empty message. Never add unlike measures. |
+| Dampak program | Show up to three featured programs with up to three verified figures each. Keep unit, year and name visible. “Sumber data” opens the source of each figure, and the program name links to its page. | Link to the program for further figures. Use the permitted cover, or no picture, without a matching 3D object. Preserve the anchor and empty message. Never add unlike measures. |
 | Kabar dari lapangan | Show up to three newest published stories, date, category and permitted image. | Text links work without images. Preserve the empty state. |
 | Agenda terdekat | Show upcoming title, time in WIB, venue and division. “Lihat agenda” opens `/agendas`. | Keep access to the archive without a future event. |
 | Ikut ambil bagian | Show the longer slogan or vision, recruitment information and contact actions. Preserve the official footer contacts, social links and officer login. | Omit unavailable channels. |
@@ -274,18 +274,19 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 
 | Element | Built rule |
 | --- | --- |
-| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the two dark Home stages below. |
+| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the three dark Home stages below. |
 | Heading type | Bricolage Grotesque 800 at 75% width through `posterFont.ts`, for every `h1` to `h4`, big figures and the wordmark. |
 | Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
 | Pattern | `genteng` in `public.css`, two flat colours, on the footer roof. |
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
 | Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. |
-| Impact | `TileCount` draws one roof tile per recorded unit. Above 800 tiles each stands for 10, 100 or more and the scale is printed. The figure, year and source stay in text. |
+| Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
+| Kabar dari lapangan | A leaf title panel with the megaphone beside one dark lead story and two white cards, all with 28 px corners. Text sets the height and pictures fill it. |
 | Agenda | `CalendarSheet` shows a tear-off date. It is hidden from assistive technology because the full date follows in text. |
 | Navbar | Still frameless. It moves away while scrolling down and returns on upward scroll or keyboard focus, so links no longer cover page text. |
 | Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
-| Motion | Hero scroll, diagonal strip and roof tiles laid row by row. The repeated card and section entrances were removed. Reduced motion stays static. |
+| Motion | Hero scroll, diagonal strip and impact objects settling onto their band. The repeated card and section entrances were removed. Reduced motion stays static. |
 
 ### Typography
 
@@ -313,6 +314,8 @@ Place it through `BrandLogo.tsx` with the matching `surface`. Never put it in a 
 
 ### Responsive layouts
 
+Impact bands use one row from 1001 px, a picture beside stacked text from 600 px, and a compact card with the object in the corner below that. The news board stacks at the same widths.
+
 | Screen | Program unggulan | Hero |
 | --- | --- | --- |
 | Landscape, 600 px and wider, 560 px and taller | Three columns on a gentle stair, one screen high | Headline below the village |
@@ -324,4 +327,4 @@ The swipe rows clip anything that leaves them. Keep the spare room set by `--roo
 
 Keep links and buttons at least 24 px high, form text at 16 px, and names wrapped instead of cut off.
 
-Outside the two dark Home stages, avoid arrow icons on ordinary links, numbered markers for unordered content and one card style for every section.
+Outside the three dark Home stages, avoid arrow icons on ordinary links, numbered markers for unordered content and one card style for every section.

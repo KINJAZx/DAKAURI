@@ -43,7 +43,7 @@ Visitors open `About Us` to read the profile, history, vision, mission, 5 core v
 
 Tentang kami opens with the village and a link to the history. Show the five values, division list and period picker on the reading surface. Keep the initials fallback for missing portraits.
 
-Use the requested [green and white palette](../architecture/dakauri-colors.html). Flat colour fields connect the terraces and impact figures. Programs and the gallery use a dark glass stage. Keep articles and forms on white. Confirm the final colors with BKAL UPJ under Q2.
+Use the requested [green and white palette](../architecture/dakauri-colors.html). Flat colour fields carry the terraces and news. Programs, the gallery and impact figures use dark glass stages. Keep articles and forms on white. Confirm the final colors with BKAL UPJ under Q2.
 
 Open Beranda on a floating village reflected in water. Show the slogan, organization, “Lihat program” and “Jadi mitra” before any motion. “Lihat dampak” jumps to the results. Keep Tentang Kami and all destinations accessible across desktop and compact menus.
 

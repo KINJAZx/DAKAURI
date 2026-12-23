@@ -22,6 +22,22 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
 
+### Impact bands and news board, 2026-12-24
+
+| Check | Result |
+| --- | --- |
+| Section height at 1366 x 768 | Dampak program 1.01 screens with 9 figures, before 2.59 with 6. Kabar dari lapangan 1.00, before 1.26 |
+| Section height at 390 x 844 | Dampak program 1.98 screens, before 2.22. Kabar dari lapangan 1.43, before 1.24, because all stories now have a picture |
+| Text and overflow, both sections at 12 sizes from 320 to 2560 px | No text outside its card or under the 3D object, no sideways scroll |
+| One or two items, no pictures, long names, a 7-digit figure, at 3 sizes | No cut-off text. Checked by changing the rendered page, not CMS data |
+| Text contrast at 1366, 820 and 390 px | 4.87:1 or higher |
+| Keyboard, scroll motion, reduced motion, no JavaScript | Sources open with Enter, objects settle, and all 9 figures are in the server HTML |
+| Typecheck, lint, build, Vitest | Passed, 19 of 19 tests, 4 new for `ImpactBand` |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile on Home, three runs | 100 in all categories, LCP 1.7 s, CLS 0, 991 KB |
+
+Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
+
 ### Typography, 2026-12-23
 
 | Check | Result |
