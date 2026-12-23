@@ -12,3 +12,22 @@ export function CalendarSheet({ date }: { date: string | Date }) {
     </div>
   );
 }
+
+/** Rice terrace edge between two chapters. The space above the first ridge stays clear, so the surface
+    above shows through. The last fill must match the surface below. */
+const ridges = [
+  "M0 48C200 18 440 6 690 34C930 62 1200 62 1440 20",
+  "M0 82C200 44 430 26 690 62C940 98 1210 92 1440 44",
+  "M0 116C210 70 440 54 700 92C960 132 1180 128 1440 66",
+  "M0 150C250 96 470 82 760 118C1010 150 1200 168 1440 96",
+];
+
+export function TerraceEdge({ fills }: { fills: string[] }) {
+  return (
+    <svg className="terrace-edge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      {fills.map((fill, i) => (
+        <path key={fill} fill={fill} d={`${ridges[i]}V160H0Z`} />
+      ))}
+    </svg>
+  );
+}

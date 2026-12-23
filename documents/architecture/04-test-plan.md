@@ -1,6 +1,6 @@
 # Architecture 04. Acceptance tests and release decisions
 
-Status: proposed · Last updated: 2026-12-23
+Status: proposed · Last updated: 2026-12-24
 
 Source: SRS tables 3.8 to 3.10 and 3.21 to 3.22, section 3.9, and the FR-11 proposal. See [TRD verification](../trd/README.md) for the December 22 baseline. The local Home build is documented below. Release sign-off remains pending.
 
@@ -21,6 +21,23 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-09 | FR-09, integration | Verify New, details, filters and counts. Move to In Progress, resolve and reopen. Reject skipped transitions and stale writes. Add and redact a note. Force a failed history insert and verify rollback. Test anonymization in every state, including a 13-month record. Reopening returns 409. |
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
+
+### News and agenda board, 2026-12-24
+
+This replaces the Kabar dari lapangan results in the next table.
+
+| Check | Result |
+| --- | --- |
+| Height of news and agenda together, without the top curve | 1.37 screens at 1366 x 768, before 1.69. 1.11 at 820 x 1180, before 1.29. 2.08 at 390 x 844, before 2.23 |
+| 14 sizes from 320 to 2560 px | No text outside its card or under the calendar, no sideways scroll |
+| No news, one or two stories, no pictures, long texts and no agenda, at 1366, 820 and 390 px | No cut-off text. Checked by changing the rendered page, not CMS data |
+| Menu on 7 public pages, 4 at 1366 px and 4 at 390 px | Clear at the top, hides on downward scroll, returns on a solid background. Text contrast 15.0:1 |
+| Keyboard, scroll motion, no JavaScript | Focus is visible in reading order, the calendar settles from 44 px, and the stories and agenda are in the server HTML |
+| Typecheck, lint, build, Vitest | Passed, 23 of 23 tests, 4 new for the agenda |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile on Home, three runs | Performance 99, 97 and 98, other categories 100. LCP 1.7 to 1.8 s, CLS 0, 993 KB |
+
+Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
 
 ### Impact bands and news board, 2026-12-24
 

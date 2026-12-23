@@ -251,12 +251,23 @@
 .site-head {
   transition:
     color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s,
     translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0.28s;
 }
 .site-head[data-away="true"]:not(:focus-within) {
   translate: 0 -100%;
   visibility: hidden;
+}
+
+/* Clear at the top of a page. Once content scrolls beneath, a flat surface keeps the links readable */
+.site-head[data-solid="true"] {
+  background: #ffffff;
+  border-bottom: 1px solid #032d2221;
+}
+.site-head[data-solid="true"][data-tone="dark"] {
+  background: var(--forest);
+  border-bottom-color: #ffffff29;
 }
 
 /* Brand wordmark (left) */

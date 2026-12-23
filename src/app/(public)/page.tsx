@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getPublicHomeData, getPublicAlbumsData, recordAnonymousVisit } from "@/lib/services/publicData";
-import { formatDateId, formatDateTimeWib } from "@/lib/labels";
+import { formatDateId } from "@/lib/labels";
 import { HomeMotion, ProgramCard } from "@/components/home/HomeMotion";
+import { AgendaCard } from "@/components/home/AgendaCard";
 import { ImpactBand } from "@/components/home/ImpactBand";
-import { CalendarSheet } from "@/components/public/Motif";
+import { TerraceEdge } from "@/components/public/Motif";
 import { Landscape } from "@/components/home/Landscape";
 import "./home.css";
 
@@ -126,63 +127,45 @@ export default async function HomePage() {
             <p>Data dampak belum tersedia.</p>
           )}
         </section>
+        <TerraceEdge fills={["#087749", "#1d935a", "#8fd68a", "#ffffff"]} />
       </div>
 
       <section className="home-section story-section" data-nav-tone="light">
-        <div className="story-board">
-          <div className="story-intro">
-            <h2>Kabar dari lapangan</h2>
-            <p>Cerita terbaru relawan dan warga desa binaan.</p>
-            <Link className="btn btn-primary" href="/news">
-              Semua berita
-            </Link>
-            <img src="/3d/kabar.webp" alt="" loading="lazy" width="1440" height="1240" />
-          </div>
-          {latestNews.length ? (
-            <div className="story-feed">
-              {latestNews.map((n) => (
-                <Link key={n.contentId} href={`/news/${n.slug}`}>
-                  {n.featuredImage && (
-                    <img
-                      src={n.featuredImage.url}
-                      alt={n.featuredImage.alt}
-                      loading="lazy"
-                      width={n.featuredImage.width}
-                      height={n.featuredImage.height}
-                    />
-                  )}
-                  <div>
-                    <h3>{n.title}</h3>
-                    <p>
-                      <b>{n.category}</b>
-                      <time dateTime={n.publishDate}>{formatDateId(n.publishDate)}</time>
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <p>Belum ada berita yang diterbitkan.</p>
-          )}
-        </div>
-      </section>
-      <section className="home-section next-event" data-nav-tone="light">
-        {upcomingAgenda && <CalendarSheet date={upcomingAgenda.eventDateTime} />}
-        <div>
-          <h2>{upcomingAgenda ? "Agenda terdekat" : "Belum ada agenda mendatang"}</h2>
-          {upcomingAgenda && (
-            <>
-              <h3>{upcomingAgenda.title}</h3>
-              <p>{formatDateTimeWib(upcomingAgenda.eventDateTime)}</p>
-              <p>{upcomingAgenda.location}</p>
-              <p>{upcomingAgenda.divisionName}</p>
-            </>
-          )}
-          <Link className="btn btn-primary" href="/agendas">
-            Lihat agenda
+        <div className="section-line">
+          <h2>Kabar dari lapangan</h2>
+          <Link className="btn btn-outline" href="/news">
+            Semua berita
           </Link>
         </div>
+        <div className="story-board">
+          {latestNews.length === 0 && <p className="story-empty">Belum ada berita yang diterbitkan.</p>}
+          {latestNews.map((n, i) => (
+            <Link className="story-card" key={n.contentId} href={`/news/${n.slug}`}>
+              {n.featuredImage && (
+                <img
+                  src={n.featuredImage.url}
+                  alt={n.featuredImage.alt}
+                  loading="lazy"
+                  width={n.featuredImage.width}
+                  height={n.featuredImage.height}
+                />
+              )}
+              <div>
+                <h3>{n.title}</h3>
+                {i === 0 && n.excerpt && <p className="story-excerpt">{n.excerpt}</p>}
+                <p className="story-meta">
+                  <b>{n.category}</b>
+                  <time dateTime={n.publishDate}>{formatDateId(n.publishDate)}</time>
+                </p>
+              </div>
+            </Link>
+          ))}
+          <AgendaCard agenda={upcomingAgenda} />
+        </div>
       </section>
+      <div className="story-end">
+        <TerraceEdge fills={["#b9ef98"]} />
+      </div>
       <section className="home-section connect" data-nav-tone="light">
         <h2>Ikut ambil bagian</h2>
         <p>

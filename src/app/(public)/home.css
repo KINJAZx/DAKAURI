@@ -833,230 +833,329 @@
   }
 }
 
-/* Kabar dari lapangan: title panel, one lead story and two more */
-.daka-home .story-section {
-  padding-block: clamp(48px, 7svh, 104px);
-  background: var(--mist);
-  color: var(--forest);
+/* Rice terrace edge between two chapters */
+.terrace-edge {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 9vw, 180px);
 }
-.story-board {
-  --space: clamp(18px, 1.8vw, 36px);
-  display: grid;
-  grid-template-columns: minmax(0, 3.7fr) minmax(0, 8.3fr);
-  gap: var(--space);
-  min-height: clamp(560px, 86svh, 980px);
-}
-.story-intro {
+/* Overlaps the edge above it, because fractional heights can leave a hairline there */
+.daka-home :is(.story-section, .connect) {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  overflow: hidden;
-  padding: clamp(22px, 2.4vw, 48px);
-  border-radius: 28px;
-  background: var(--leaf);
+  margin-top: -2px;
 }
-.daka-home .story-intro h2 {
-  font-size: clamp(56px, min(6vw, 12svh), 128px);
-  line-height: 0.88;
-}
-.story-intro p {
-  max-width: 24ch;
-  margin: 16px 0 20px;
-  font-size: clamp(16px, 1.2vw, 21px);
-  line-height: 1.45;
-}
-.story-intro .btn {
-  z-index: 1;
-}
-.story-intro img {
-  position: absolute;
-  right: -13%;
-  bottom: -11%;
-  width: min(104%, 56svh);
-  height: auto;
-  rotate: -8deg;
-  pointer-events: none;
-}
-.story-feed {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: 1.36fr 1fr;
-  gap: var(--space);
-}
-.story-feed > a {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  overflow: hidden;
-  border-radius: 28px;
+.story-end {
   background: #fff;
 }
-.story-feed > a:first-child {
-  grid-column: 1 / -1;
-  background: var(--forest);
-  color: #fff;
+
+/* Kabar dari lapangan: one board with the news on the left and the next activity on the right */
+.daka-home .story-section {
+  --space: clamp(16px, 1.9vw, 40px);
+  padding-block: clamp(32px, 4vw, 76px) clamp(28px, 3vw, 60px);
+  background: #fff;
+  color: var(--forest);
 }
-.story-feed > a:first-child:has(img) {
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.05fr);
+.story-section .section-line {
+  margin-bottom: clamp(22px, 2.8vw, 52px);
 }
-.story-feed > a:nth-child(2):last-child {
-  grid-column: 1 / -1;
+.story-board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space);
 }
-.story-feed > a:only-child {
-  grid-row: 1 / -1;
+/* Cards in one row share the same picture height and text height */
+.story-card {
+  grid-column: span 4;
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--mist);
 }
-.story-feed > a:nth-child(n):not(:has(img)) {
-  grid-template-columns: 1fr;
-}
-/* The text sets the height, the picture fills it */
-.story-feed img {
+.story-card img {
   width: 100%;
-  height: 0;
-  min-height: 100%;
+  height: 100%;
+  aspect-ratio: 1.9;
   object-fit: cover;
 }
-.story-feed a > div {
+.story-card > div:only-child {
+  grid-row: 1 / -1;
+}
+.story-card > div {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(16px, 1.6vw, 34px);
+  gap: 14px;
+  padding: clamp(16px, 1.5vw, 32px);
 }
-.story-feed a:first-child > div {
-  padding: clamp(20px, 2.2vw, 46px);
+.story-card h3 {
+  font-size: clamp(21px, 1.75vw, 36px);
+  line-height: 1.02;
 }
-.story-feed h3 {
-  font-size: clamp(21px, 1.65vw, 34px);
-}
-.story-feed a:first-child h3 {
-  font-size: clamp(30px, 2.65vw, 54px);
-  line-height: 0.98;
-}
-.story-feed p {
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: auto;
   font-size: 15px;
   line-height: 1.4;
 }
-.story-feed b {
-  display: block;
+.story-meta b {
   color: var(--action);
   font-weight: 600;
 }
-.story-feed time {
+.story-meta time {
   color: var(--muted);
 }
-.story-feed a:first-child b {
-  color: var(--leaf);
-}
-.story-feed a:first-child time {
-  color: var(--mist);
-}
-.story-feed a:hover h3 {
+.story-card:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-@media (max-width: 1000px) {
-  .story-board {
-    grid-template-columns: 1fr;
-    min-height: 0;
+/* The lead story: the text sets the height, the picture fills it */
+.story-card:first-child {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  grid-template-rows: none;
+  background: var(--forest);
+  color: #fff;
+}
+.story-card:first-child:has(img) {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+.story-card:first-child img {
+  aspect-ratio: 1.5;
+}
+.story-card:first-child > div {
+  padding: clamp(20px, 2vw, 44px);
+}
+.story-card:first-child h3 {
+  font-size: clamp(28px, 2.45vw, 50px);
+  line-height: 0.98;
+}
+.story-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--mist);
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.5;
+}
+.story-card:first-child b {
+  color: var(--leaf);
+}
+.story-card:first-child time {
+  color: var(--mist);
+}
+/* Two stories: the second one takes the full row. */
+.story-card:nth-child(2):has(+ .agenda-card) {
+  grid-column: 1 / 9;
+}
+.story-card:nth-child(2):has(+ .agenda-card):has(img) {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: none;
+}
+.story-empty {
+  grid-column: 1 / 9;
+  font-size: 18px;
+}
+
+/* Agenda terdekat */
+.agenda-card {
+  grid-column: 9 / 13;
+  grid-row: 1 / 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2vw, 44px);
+  border-radius: 28px;
+  background: var(--leaf);
+}
+.daka-home .agenda-card h2 {
+  max-width: 55%;
+  font-size: clamp(34px, 3.25vw, 66px);
+  line-height: 0.92;
+  overflow-wrap: normal;
+}
+.agenda-art {
+  position: absolute;
+  top: clamp(-120px, -5.7vw, -56px);
+  right: -20px;
+  width: clamp(180px, 19vw, 370px);
+  height: auto;
+  pointer-events: none;
+}
+.agenda-date {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 1.2vw, 24px);
+  margin-top: auto;
+  padding-top: 36px;
+}
+.agenda-date b {
+  flex: none;
+  font-size: clamp(120px, 14.5vw, 290px);
+  line-height: 0.78;
+  overflow-wrap: normal;
+}
+.agenda-date p {
+  font-size: clamp(16px, 1.35vw, 25px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.agenda-date span {
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--forest);
+  color: #fff;
+  font-size: clamp(15px, 1.05vw, 19px);
+}
+.agenda-card h3 {
+  margin: 24px 0 18px;
+  font-size: clamp(24px, 1.95vw, 40px);
+  line-height: 1.02;
+}
+.agenda-card ul {
+  display: grid;
+  gap: 14px;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.4;
+}
+.agenda-card li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+}
+.agenda-card li svg {
+  width: 22px;
+  height: 22px;
+  color: var(--action);
+}
+.agenda-card .btn {
+  margin-top: 24px;
+}
+.agenda-card[data-empty="true"] .btn {
+  margin-top: auto;
+}
+.agenda-card[data-empty="true"] {
+  min-height: 340px;
+}
+@media (min-width: 1001px) {
+  .story-board:not(:has(> .story-card:nth-child(2))) .agenda-card {
+    grid-row: 1;
   }
-  .story-intro {
-    padding: 28px;
+  .agenda-date b {
+    font-size: clamp(120px, 14.8vw - 16px, 290px);
   }
-  .story-intro img {
-    right: -2%;
-    bottom: -16%;
-    width: 46%;
+  /* The button lines up with the lead story, the calendar gets the space beside it */
+  .story-section .section-line {
+    width: calc((100% - 11 * var(--space)) / 12 * 8 + 7 * var(--space));
   }
-  .story-feed {
-    grid-template-rows: none;
-  }
-  .story-feed > a:first-child:has(img) {
-    min-height: 300px;
-  }
-  .story-feed > a:not(:first-child) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-  .story-feed > a:not(:first-child, :has(img)) {
-    grid-template-rows: 1fr;
-  }
-  .story-feed > a:not(:first-child) img {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1.6;
+  .daka-home .story-section .section-line h2 {
+    font-size: min(7.4vw, 9.6vw - 36px, 132px);
   }
 }
-@media (max-width: 760px) {
-  .story-intro img {
-    width: 40%;
+@media (max-width: 1000px) {
+  .story-board {
+    grid-template-rows: none;
   }
-  .story-feed > a:first-child:has(img) {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  .story-card:nth-child(n) {
+    grid-column: span 6;
+  }
+  .story-card:first-child,
+  .story-card:nth-child(2):has(+ .agenda-card),
+  .story-empty {
+    grid-column: 1 / -1;
+  }
+  .story-board .agenda-card:nth-child(n) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 56px;
+    padding: 24px;
+  }
+  .daka-home .agenda-card h2 {
+    font-size: 44px;
+  }
+  .agenda-art {
+    top: -104px;
+    right: -10px;
+    width: 280px;
+  }
+  .agenda-date {
+    padding-top: 22px;
+  }
+  .agenda-date b {
+    font-size: 140px;
+  }
+  .agenda-card ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .agenda-card .btn {
+    align-self: flex-start;
+  }
+  .agenda-card[data-empty="true"] {
+    min-height: 0;
+  }
+  .agenda-card[data-empty="true"] .btn {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 720px) {
+  .story-card:first-child:nth-child(n):has(img) {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 599px) {
-  .daka-home .story-intro h2 {
-    font-size: clamp(50px, 15.4vw, 72px);
-  }
-  .story-intro {
-    min-height: 296px;
-    padding: 24px;
-  }
-  .story-intro p {
-    max-width: 20ch;
-  }
-  .story-intro img {
-    right: -8%;
-    bottom: -8%;
-    width: 58%;
-  }
-  .story-feed,
-  .story-feed > a:first-child:has(img) {
-    grid-template-columns: 1fr;
-  }
-  .story-feed > a:first-child img {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1.6;
-  }
-  .story-feed > a:not(:first-child):has(img) {
-    grid-template-columns: 36% 1fr;
+  .story-card:nth-child(n + 2) {
+    grid-column: 1 / -1;
+    grid-row: auto;
     grid-template-rows: none;
   }
-  .story-feed > a:not(:first-child) img {
-    height: 0;
-    min-height: 100%;
-    aspect-ratio: auto;
+  .story-card:nth-child(n + 2):nth-child(n):has(img) {
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
   }
-}
-
-/* Agenda */
-.next-event {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: clamp(32px, 6vw, 120px);
-  background: #fff;
-  color: var(--forest);
-}
-.next-event > div:last-child {
-  flex: 1 1 420px;
-}
-.next-event h3 {
-  margin: 22px 0 14px;
-  font-size: clamp(28px, 2.7vw, 50px);
-}
-.next-event .btn {
-  margin-top: 28px;
-}
-.next-event .calendar-sheet {
-  font-size: clamp(15px, 1.5vw, 24px);
-  rotate: -3deg;
+  .story-card:nth-child(n + 2) img {
+    height: auto;
+    aspect-ratio: 1.5;
+    border-radius: 18px;
+  }
+  .story-card:nth-child(n + 2):has(img) > div {
+    padding: 0;
+  }
+  .story-card:nth-child(n + 2) h3 {
+    font-size: 20px;
+  }
+  .daka-home .agenda-card h2 {
+    font-size: clamp(38px, 11.6vw, 50px);
+  }
+  .agenda-art {
+    top: -62px;
+    right: -14px;
+    width: clamp(150px, 52vw, 250px);
+  }
+  .agenda-date b {
+    font-size: clamp(104px, 33vw, 136px);
+  }
+  .agenda-card ul {
+    grid-template-columns: 1fr;
+  }
+  .agenda-card .btn {
+    align-self: stretch;
+  }
 }
 
 /* Closing */
-.connect {
+.daka-home .connect {
+  padding-top: clamp(28px, 3.4vw, 64px);
   background: var(--leaf);
   color: var(--forest);
 }

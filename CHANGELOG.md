@@ -4,6 +4,14 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### News and agenda share one board on ARYA (2026-12-24)
+
+- Kabar dari lapangan and Agenda terdekat are now one white board. A large date shows the next activity beside the news, with "Hari ini", "Besok" or the number of days left in WIB.
+- The megaphone panel is gone. It took 28% of the width for a title and a button, and the agenda section left its right half empty.
+- Rice terrace curves replace the straight colour cuts before and after the board.
+- The public menu gets a white or dark green background after scrolling, on every public page. Its links used to overlap page text on upward scroll. It stays clear at the top.
+- The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/kabar-dan-agenda.md) keeps the previews and the other option.
+
 ### Dampak program and Kabar dari lapangan redesigned on ARYA (2026-12-24)
 
 - Dampak program shows one glass band per featured program with its 3D object and three figures. All nine figures fit about one laptop screen, and PHP2D 2020 appears again. The roof tile count is gone because it compared unlike units.

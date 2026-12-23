@@ -76,8 +76,8 @@ export function HomeMotion({
         { "--tilt": "-66deg", stagger: 0.032, ease: "none", scrollTrigger: { ...strip } },
       );
 
-      // Impact objects settle onto their band. Text and figures stay still
-      for (const art of root.querySelectorAll<HTMLElement>(".band-art")) {
+      // Impact objects and the agenda calendar settle onto their card. Text and figures stay still
+      for (const art of root.querySelectorAll<HTMLElement>(".band-art, .agenda-art")) {
         gsap.from(art, {
           y: 44,
           ease: "none",

@@ -47,7 +47,9 @@ Use the requested [green and white palette](../architecture/dakauri-colors.html)
 
 Open Beranda on a floating village reflected in water. Show the slogan, organization, “Lihat program” and “Jadi mitra” before any motion. “Lihat dampak” jumps to the results. Keep Tentang Kami and all destinations accessible across desktop and compact menus.
 
-Home now presents a village, three featured program cards, a diagonal gallery, impact, news, agenda and participation links. Short CMS slogans appear as the heading. Longer copy appears in the closing section with the SRS slogan in the hero.
+Home now presents a village, three featured program cards, a diagonal gallery, impact, one board with news and the next agenda, and participation links. The agenda shows how many days are left in WIB.
+
+Short CMS slogans appear as the heading. Longer copy appears in the closing section with the SRS slogan in the hero.
 
 The [interactive study](../architecture/dakauri-3d.html) demonstrates manual rotation, the landscape transition and three program cards. Visitors can pause ambient motion and reach all content without rotating the scene.
 

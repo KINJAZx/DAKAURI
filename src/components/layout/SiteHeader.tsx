@@ -23,6 +23,7 @@ export function SiteHeader() {
   const [tone, setTone] = useState<"light" | "dark">("light");
   const [away, setAway] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
 
   const closeMenus = useCallback(() => {
     header.current?.querySelectorAll("details").forEach((menu) => {
@@ -44,6 +45,7 @@ export function SiteHeader() {
       if (!headEl || !root) return;
 
       const y = window.scrollY;
+      setSolid(y >= 80);
       if (y < 80) setAway(false);
       else if (Math.abs(y - lastY) > 6) setAway(y > lastY && !headEl.querySelector("details[open]"));
       if (Math.abs(y - lastY) > 6) lastY = y;
@@ -118,6 +120,7 @@ export function SiteHeader() {
       className="site-head"
       data-tone={tone}
       data-away={away}
+      data-solid={solid}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           header.current?.querySelector<HTMLElement>("details[open] summary")?.focus();

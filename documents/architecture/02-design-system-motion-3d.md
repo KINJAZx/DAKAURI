@@ -164,7 +164,8 @@ Space related labels by 8 px and actions by 12 px. Use flat architectural button
 
 ## 3. Public navigation and controls
 
-- Keep “Lewati ke konten utama” and all eight primary destinations. The fixed public header has no background bar and no navigation rectangle on desktop or inner routes. It pairs a linked wordmark, open typographic navigation and separate Bergabung and Kemitraan actions.
+- Keep “Lewati ke konten utama” and all eight primary destinations. The fixed public header is clear at the top of a page. After 80 px of scrolling it gets a flat white or forest background that follows `data-nav-tone`. It has no navigation rectangle.
+  It pairs a linked wordmark, open typographic navigation and separate Bergabung and Kemitraan actions.
 - The header detects `[data-nav-tone="light" | "dark"]` bands behind its vertical midpoint via passive scroll and resize probes. Over light bands the brand, links, actions and mobile trigger render in forest green; over dark bands they switch automatically to white.
 - Publikasi groups Dokumentasi, Berita and Agenda in a solid white dropdown panel. At 1050 px and below, an icon-only two-bar `=` disclosure trigger (no visible "Menu" text, 44 x 44 px target) opens the full navigation panel. Escape restores focus to the summary.
 - Replace glass-bubble capsules with crisp 10 px architectural buttons (`.btn-primary`, `.btn-light`, `.btn-outline`, `.btn-dark`, `.btn-subtle`). Keep focus visible, 44 px touch areas and solid reading surfaces.
@@ -270,7 +271,7 @@ Respect server publication and consent checks in HTML, response data, media and 
 
 ## 9. Village print poster direction
 
-The stakeholder asked on 2026-12-23 for a distinctive graphic design without generic generated styling. The pages keep the Blender village, green and white palette, frameless navbar, 10 px buttons and landscape to impact order. Visual approval by BKAL UPJ remains pending.
+The stakeholder asked on 2026-12-23 for a distinctive graphic design without generic generated styling. The pages keep the Blender village, green and white palette, navbar without a frame, 10 px buttons and landscape to impact order. Visual approval by BKAL UPJ remains pending.
 
 | Element | Built rule |
 | --- | --- |
@@ -282,11 +283,12 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
 | Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |
 | Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
-| Kabar dari lapangan | A leaf title panel with the megaphone beside one dark lead story and two white cards, all with 28 px corners. Text sets the height and pictures fill it. |
-| Agenda | `CalendarSheet` shows a tear-off date. It is hidden from assistive technology because the full date follows in text. |
-| Navbar | Still frameless. It moves away while scrolling down and returns on upward scroll or keyboard focus, so links no longer cover page text. |
+| Kabar dari lapangan | One white board with the news on the left and the agenda on the right. A dark lead story with an excerpt sits above two mist cards. With one or two stories the cards widen to fill the row. |
+| Agenda | On Home, `AgendaCard` is a leaf card with a large date, the days left in WIB, and icons for time, place and division. `/3d/agenda.webp` rises above its corner. `/agendas` keeps the tear-off `CalendarSheet`. The large date is hidden from assistive technology because the full date follows in text. |
+| Chapter edges on Home | `TerraceEdge` draws rice terrace curves from the dark stages into the white board, and from the board into Ikut ambil bagian. |
+| Navbar | Clear at the top of every public page, then a flat white or forest surface once content scrolls beneath it. It moves away while scrolling down and returns on upward scroll or keyboard focus. |
 | Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
-| Motion | Hero scroll, diagonal strip and impact objects settling onto their band. The repeated card and section entrances were removed. Reduced motion stays static. |
+| Motion | Hero scroll, diagonal strip, and the impact objects and agenda calendar settling onto their card. The repeated card and section entrances were removed. Reduced motion stays static. |
 
 ### Typography
 
@@ -316,7 +318,9 @@ Place it through `BrandLogo.tsx` with the matching `surface`. Never put it in a 
 
 Impact bands use one row from 1001 px, a picture beside stacked text from 600 px, and a compact card with the object in the corner below that.
 
-The object, name and figures scale with the width of the band, so they keep their proportions between those sizes. On phones the object shrinks while the sources are open. The news board stacks at the same widths.
+The object, name and figures scale with the width of the band, so they keep their proportions between those sizes. On phones the object shrinks while the sources are open.
+
+The news board uses 12 columns from 1001 px: the lead story takes 8, two stories take 4 each and the agenda card takes 4 across both rows. From 600 px the agenda moves below the news at full width. Below that everything stacks.
 
 | Screen | Program unggulan | Hero |
 | --- | --- | --- |
