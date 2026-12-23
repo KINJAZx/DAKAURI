@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "@/lib/loadEnv";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { db, pgClient } from "@/db";
 import { admin, passwordResetToken } from "@/db/schema";

@@ -131,6 +131,7 @@ export function ProgramFilters({ divisions, years }: Props) {
         <button className="btn btn-primary" type="submit">
           Terapkan filter
         </button>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- shown only without JavaScript */}
         <a className="btn btn-subtle" href="/programs#isi">
           Atur ulang filter
         </a>

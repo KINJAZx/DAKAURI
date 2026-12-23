@@ -14,6 +14,12 @@ Source: PRD-01 to PRD-05, SRS tables 3.8 to 3.10, section 3.9. Procedures below 
 
 Server-only settings include database URL, storage location and credentials, mail credentials and recipients, trusted public origin, scheduler secret and separate session and rate-limit secrets. Keep local values in ignored environment files. Keep production secrets in the host vault.
 
+The production server checks its settings at startup (`src/instrumentation.ts`). Every page answers 500, with the reason in the server log, without `DATABASE_URL`, `APP_ORIGIN` and three secrets of at least 32 characters, or with the sample values. It warns when mail is in console mode or `TRUST_PROXY` is off.
+
+`MAIL_PROVIDER` accepts `smtp`, `resend` or `console`. Console mode prints the message locally and fails in production, so an invitation is never reported as sent when it was not. SMTP with a password requires TLS.
+
+Migrate, seed, bootstrap and test commands read `.env.local`, then `.env`. Real environment variables win. The seed stops in production and on a remote database.
+
 Before the first local secret, ignore all real environment files, backups, uploads and logs. Commit a placeholder-only example with the scaffold. Never expose secrets to public bundles, analytics, screenshots or Git. Rotate on access changes. Test that the old credentials fail.
 
 1. Record the release revision, approved change and rollback owner. Verify a restorable encrypted database and media backup. Review migration SQL on staging and separate destructive cleanup from rollout.
@@ -70,7 +76,11 @@ This baseline avoids serving stale consent or drafts on a first visit. Measure t
 
 ## Inbox, maintenance and observability
 
-Use the trusted proxy's normalized client address only when the proxy replaces forwarded headers. Otherwise use the direct peer. Hash the address with a server secret. Count up to five committed distinct submissions per IP per rolling hour, excluding the left boundary.
+Count visitors by the address the trusted proxy appends to `X-Forwarded-For`. Set `TRUST_PROXY=true` behind a reverse proxy and `TRUST_PROXY_HOPS` to the number of proxies. Entries further left come from the visitor and are ignored.
+
+Without a trusted proxy the app cannot identify visitors. They share one ceiling of 100 form submissions and 100 recovery requests per rolling hour. This replaces the earlier rule that treated everyone as one address with a limit of five.
+
+Hash the address with a server secret. Count up to five committed distinct submissions per IP per rolling hour, excluding the left boundary.
 
 Serialize per subject, sum unexpired event buckets and record the accepted hit atomically. Discard expired counters. Return 429 with a retry time when full or 503 when counting is unavailable. Keep messages out of analytics, logs, notification bodies and URLs.
 

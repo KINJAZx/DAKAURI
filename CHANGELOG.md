@@ -4,6 +4,18 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Release safety fixes (2026-12-23)
+
+- Added SMTP delivery through `nodemailer`. Unknown providers, and console mode in production, now fail instead of reporting a message as sent. Console mode prints the invite or reset link locally.
+- Production refuses to serve pages with missing, sample or short secrets. Removed the fallback values that were readable in the source.
+- Stopped signed-out requests to `/admin` from receiving dashboard figures alongside the redirect.
+- Visitors no longer share one five-message limit when `TRUST_PROXY` is off. Behind a proxy the app uses the address the proxy wrote, set by `TRUST_PROXY_HOPS`, and ignores typed ones.
+- Sample accounts get random or environment passwords. The seed refuses production and remote databases. Tests no longer contain a password.
+- Duplicate names, records in use, missing references and impossible dates now return clear 400 or 409 messages instead of 500. Simultaneous copies of one form submission all receive the same receipt.
+- Migrate, seed, bootstrap and test commands read `.env.local`. Removed the personal database fallback.
+- Replaced the removed `next lint` with ESLint 9. Deleted `ImpactPrismShell`, `ImpactPrismCanvas` and four unused motion components.
+- Ran `npm run typecheck`, `npm run lint` (0 errors), `npm run test` (15 passed, 8 new) and `npm run build` on Linux with a temporary database. The build used system fonts because Google Fonts was unreachable there. Browser checks were not repeated.
+
 ### Adaptive frameless navbar and architectural button system on ARYA (2026-12-23)
 
 - Fixed vertical top clipping and section seam on the Home diagonal showcase filmstrip (`.program-section`, `.showcase`, `.film-stage`) so rotated cards stay fully visible without hard horizontal cutoff across wide viewports.

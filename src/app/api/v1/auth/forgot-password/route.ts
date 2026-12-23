@@ -6,7 +6,7 @@ import { admin, passwordResetToken } from "@/db/schema";
 import { RESET_TOKEN_TTL_MS } from "@/lib/auth/session";
 import { sendAccountActionLink } from "@/lib/email/mailer";
 import {
-  getClientIp,
+  getRateLimitSubject,
   jsonError,
   jsonOk,
   verifyTrustedOrigin,
@@ -46,13 +46,13 @@ export async function POST(req: NextRequest) {
   }
 
   const now = new Date();
-  const clientIp = getClientIp(req);
+  const { subjectIp, limit } = getRateLimitSubject(req, 5);
 
   try {
     const rl = await checkRollingRateLimit({
       scope: "auth_forgot_password",
-      subjectIp: clientIp,
-      limit: 5,
+      subjectIp,
+      limit,
       windowMs: 60 * 60 * 1000,
       now,
       consume: true,

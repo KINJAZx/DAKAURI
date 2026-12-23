@@ -17,7 +17,14 @@ const httpsUrlSchema = z
 
 const dateYmdSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal harus YYYY-MM-DD.");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal harus YYYY-MM-DD.")
+  .refine(
+    (s) => {
+      const d = new Date(`${s}T00:00:00Z`);
+      return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
+    },
+    { message: "Tanggal tidak ada di kalender." }
+  );
 
 const slugSchema = z
   .string()

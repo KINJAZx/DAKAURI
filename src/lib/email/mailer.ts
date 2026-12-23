@@ -1,5 +1,6 @@
 import crypto from "crypto";
-import { getAppOrigin } from "@/lib/env";
+import nodemailer from "nodemailer";
+import { getAppOrigin, isProduction } from "@/lib/env";
 
 export interface OutboundEmail {
   to: string;
@@ -9,7 +10,45 @@ export interface OutboundEmail {
   correlationId: string;
 }
 
+const MAIL_TIMEOUT_MS = 5000;
+
+function getMailFrom(): string {
+  return process.env.MAIL_FROM ?? "DAKAURI UPJ <noreply@example.invalid>";
+}
+
 type MailSink = (mail: OutboundEmail) => Promise<void>;
+
+async function sendViaSmtp(mail: OutboundEmail): Promise<void> {
+  const host = process.env.SMTP_HOST?.trim();
+  if (!host) throw new Error("SMTP_HOST belum dikonfigurasi.");
+  const port = Number(process.env.SMTP_PORT || "587");
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("SMTP_PORT tidak valid.");
+  }
+  const user = process.env.SMTP_USER?.trim();
+
+  const transport = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    // Refuse to send a password over an unencrypted connection
+    requireTLS: port !== 465 && Boolean(user),
+    auth: user ? { user, pass: process.env.SMTP_PASS ?? "" } : undefined,
+    connectionTimeout: MAIL_TIMEOUT_MS,
+    greetingTimeout: MAIL_TIMEOUT_MS,
+    socketTimeout: MAIL_TIMEOUT_MS,
+  });
+  try {
+    await transport.sendMail({
+      from: getMailFrom(),
+      to: mail.to,
+      subject: mail.subject,
+      text: mail.text,
+    });
+  } finally {
+    transport.close();
+  }
+}
 
 let testMailHook: MailSink | null = null;
 
@@ -28,7 +67,7 @@ export async function sendTransactionalEmail(
     return { delivered: true, correlationId };
   }
 
-  const provider = (process.env.MAIL_PROVIDER ?? "console").toLowerCase();
+  const provider = (process.env.MAIL_PROVIDER ?? "console").trim().toLowerCase();
 
   if (provider === "resend") {
     const apiKey = process.env.RESEND_API_KEY;
@@ -36,7 +75,7 @@ export async function sendTransactionalEmail(
       throw new Error("RESEND_API_KEY belum dikonfigurasi.");
     }
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
+    const timer = setTimeout(() => controller.abort(), MAIL_TIMEOUT_MS);
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -45,7 +84,7 @@ export async function sendTransactionalEmail(
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: process.env.MAIL_FROM ?? "DAKAURI UPJ <noreply@example.invalid>",
+          from: getMailFrom(),
           to: [payload.to],
           subject: payload.subject,
           text: payload.text,
@@ -61,18 +100,24 @@ export async function sendTransactionalEmail(
     }
   }
 
-  // Default dev console sink — never log secrets or message bodies in production
-  if (process.env.NODE_ENV !== "production") {
-    console.info(
-      JSON.stringify({
-        event: "mail_dev_sink",
-        kind: payload.kind,
-        subject: payload.subject,
-        correlationId,
-        timestamp: new Date().toISOString(),
-      })
-    );
+  if (provider === "smtp") {
+    await sendViaSmtp(payload);
+    return { delivered: true, correlationId };
   }
+
+  if (provider !== "console") {
+    throw new Error(`MAIL_PROVIDER "${provider}" tidak dikenal.`);
+  }
+
+  // Nothing leaves the server in console mode, so production must not report success
+  if (isProduction()) {
+    throw new Error("MAIL_PROVIDER=console tidak mengirim email di produksi.");
+  }
+
+  // Local development only: print the message so the invite or reset link can be opened
+  console.info(
+    `[email dev, tidak dikirim] ${payload.subject}\nKepada: ${payload.to}\n${payload.text}\n`
+  );
   return { delivered: true, correlationId };
 }
 

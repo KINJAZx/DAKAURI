@@ -2,7 +2,7 @@
 
 Draf untuk latihan serah terima · 22 Desember 2026
 
-Panduan ini mengikuti rancangan CMS. Aplikasi belum tersedia. Tim pengembang dan pengurus perlu mencocokkan nama tombol dengan aplikasi saat pengujian. Catat hasil latihan di [rencana uji](architecture/04-test-plan.md).
+Panduan ini mengikuti CMS yang sudah dibangun di `/admin`. Versi daring belum tersedia. Tim pengembang dan pengurus perlu mencocokkan nama tombol dengan aplikasi saat pengujian. Catat hasil latihan di [rencana uji](architecture/04-test-plan.md).
 
 ## Masuk pertama kali
 

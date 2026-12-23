@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
@@ -10,12 +11,14 @@ import {
   program,
 } from "@/db/schema";
 import { resolveAdminSession } from "@/lib/auth/session";
-import { ArrowRight, BarChart3, FilePlus2, Inbox, ShieldCheck } from "lucide-react";
+import { ArrowRight, BarChart3, FilePlus2, ShieldCheck } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  // The layout renders in parallel with this page, so its redirect does not protect the data below.
   const session = await resolveAdminSession({ touch: false });
+  if (!session) redirect("/admin/login");
 
   const [progCount, newsCount, albumCount, mediaCount, inboxStats, visitRows] =
     await Promise.all([
@@ -48,7 +51,7 @@ export default async function AdminDashboardPage() {
         <div>
           <h1 className="font-display text-3xl font-extrabold text-canopy">Dasbor Pengurus</h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Selamat datang, <strong>{session?.admin.name}</strong> ({session?.admin.role}). Kelola seluruh konten publik UKM DAKAURI tanpa menyentuh kode.
+            Selamat datang, <strong>{session.admin.name}</strong> ({session.admin.role}). Kelola seluruh konten publik UKM DAKAURI tanpa menyentuh kode.
           </p>
         </div>
         <Link

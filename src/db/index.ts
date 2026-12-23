@@ -3,7 +3,7 @@ import postgres from "postgres";
 import * as schema from "./schema";
 
 const connectionString =
-  process.env.DATABASE_URL ?? "postgresql://ariardianto@localhost:5432/dakauri_web";
+  process.env.DATABASE_URL ?? "postgresql://localhost:5432/dakauri_web";
 
 const globalForDb = globalThis as unknown as {
   __dakauriPgClient?: ReturnType<typeof postgres>;

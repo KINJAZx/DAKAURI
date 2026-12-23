@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
+import { getPgErrorCode, PG_UNIQUE_VIOLATION } from "@/db/errors";
 import {
   agenda,
   album,
@@ -277,23 +278,32 @@ export async function validateNewsForPublication(
   }
 }
 
-function mapPgError(err: unknown): never {
-  const pgErr = err as { code?: string; constraint?: string };
-  if (pgErr?.code === "23505") {
+function mapPgError(err: unknown, operation: "write" | "delete"): never {
+  const code = getPgErrorCode(err);
+  if (code === PG_UNIQUE_VIOLATION) {
     throw new CmsError(
       409,
       "CONFLICT",
       "Data duplikat terdeteksi (mis. slug, nama, atau pasangan unik sudah dipakai)."
     );
   }
-  if (pgErr?.code === "23503") {
+  // 23503 foreign key, 23001 restrict (reported by newer PostgreSQL versions on delete)
+  if (code === "23503" || code === "23001") {
+    if (operation === "delete") {
+      throw new CmsError(
+        409,
+        "DEPENDENCY_CONFLICT",
+        "Data tidak dapat dihapus karena masih digunakan oleh data lain."
+      );
+    }
     throw new CmsError(
-      409,
-      "DEPENDENCY_CONFLICT",
-      "Data tidak dapat dihapus atau diubah karena masih digunakan oleh entitas lain."
+      400,
+      "VALIDATION_ERROR",
+      "Data terkait yang dipilih (mis. divisi, periode, program, atau album) tidak ditemukan. Muat ulang halaman."
     );
   }
-  if (pgErr?.code === "23514") {
+  // 23514 check constraint, 22xxx invalid or out-of-range value
+  if (code === "23514" || code?.startsWith("22")) {
     throw new CmsError(400, "VALIDATION_ERROR", "Data melanggar batasan validasi basis data.");
   }
   throw err;
@@ -749,7 +759,7 @@ export async function createCmsItem(type: CmsType, rawBody: unknown, adminId: nu
     });
   } catch (err) {
     if (err instanceof CmsError) throw err;
-    mapPgError(err);
+    mapPgError(err, "write");
   }
 }
 
@@ -1255,7 +1265,7 @@ export async function updateCmsItem(type: CmsType, id: number, rawBody: unknown,
     });
   } catch (err) {
     if (err instanceof CmsError) throw err;
-    mapPgError(err);
+    mapPgError(err, "write");
   }
 }
 
@@ -1396,7 +1406,7 @@ export async function deleteCmsItem(
     });
   } catch (err) {
     if (err instanceof CmsError) throw err;
-    mapPgError(err);
+    mapPgError(err, "delete");
   }
 }
 

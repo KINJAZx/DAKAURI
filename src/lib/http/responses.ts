@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ZodError } from "zod";
-import { getAppOrigin, isTrustProxyEnabled } from "@/lib/env";
+import { getAppOrigin, getTrustProxyHops, isTrustProxyEnabled } from "@/lib/env";
 
 export const NO_STORE_HEADERS: Record<string, string> = {
   "Cache-Control": "private, no-store, max-age=0",
@@ -72,20 +72,36 @@ export function zodToFieldErrors(err: ZodError): Record<string, string> {
   return fields;
 }
 
-export function getClientIp(req: NextRequest): string {
+/**
+ * Returns the visitor address, or null when it cannot be established safely.
+ * Each trusted proxy appends the address it saw, so count from the right: entries further left
+ * can be typed by the visitor and must not be believed.
+ */
+export function getClientIp(req: NextRequest): string | null {
   if (isTrustProxyEnabled()) {
-    const xff = req.headers.get("x-forwarded-for");
-    if (xff) {
-      const first = xff.split(",")[0]?.trim();
-      if (first) return first;
-    }
-    const realIp = req.headers.get("x-real-ip")?.trim();
-    if (realIp) return realIp;
+    const chain = (req.headers.get("x-forwarded-for") ?? "")
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    return chain[chain.length - getTrustProxyHops()] ?? null;
   }
-  const testIp =
-    process.env.NODE_ENV === "test" ? req.headers.get("x-test-client-ip")?.trim() : undefined;
-  if (testIp) return testIp;
-  return "127.0.0.1";
+  if (process.env.NODE_ENV === "test") {
+    return req.headers.get("x-test-client-ip")?.trim() || null;
+  }
+  return null;
+}
+
+/** Shared ceiling for visitors whose address is unknown, so one person cannot block everybody. */
+const UNIDENTIFIED_LIMIT_FACTOR = 20;
+
+export function getRateLimitSubject(
+  req: NextRequest,
+  limitPerIp: number
+): { subjectIp: string; limit: number; identified: boolean } {
+  const ip = getClientIp(req);
+  return ip
+    ? { subjectIp: ip, limit: limitPerIp, identified: true }
+    : { subjectIp: "unidentified", limit: limitPerIp * UNIDENTIFIED_LIMIT_FACTOR, identified: false };
 }
 
 export function verifyTrustedOrigin(req: NextRequest): boolean {

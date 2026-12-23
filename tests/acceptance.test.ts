@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "@/lib/loadEnv";
 import crypto from "crypto";
 import { describe, it, expect, afterAll, beforeAll } from "vitest";
 import { NextRequest } from "next/server";
@@ -7,14 +7,10 @@ import { eq, inArray } from "drizzle-orm";
 import { db, pgClient } from "@/db";
 import {
   admin,
-  album,
   inboxMessage,
   mediaAsset,
   news,
-  photo,
-  program,
   rateLimitBucket,
-  statusHistory,
 } from "@/db/schema";
 import { GET as getHome } from "@/app/api/v1/public/home/route";
 import { GET as getOrg } from "@/app/api/v1/public/organization/route";
@@ -50,7 +46,6 @@ import {
   validatePdfBuffer,
 } from "@/lib/media/pipeline";
 import {
-  CmsError,
   createCmsItem,
   deleteCmsItem,
   setEditorialPublishStatus,
@@ -100,6 +95,7 @@ const SEED_EMAILS = ["superadmin@dakauri.example.invalid", "editor@dakauri.examp
 let originalHashes: Array<{ adminId: number; passwordHash: string | null }> = [];
 
 beforeAll(async () => {
+  process.env.TRUST_PROXY = "false"; // Use the x-test-client-ip header whatever .env.local says
   originalHashes = await db
     .select({ adminId: admin.adminId, passwordHash: admin.passwordHash })
     .from(admin)

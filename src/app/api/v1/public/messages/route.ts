@@ -2,11 +2,12 @@ import { NextRequest } from "next/server";
 import { eq } from "drizzle-orm";
 import { ZodError } from "zod";
 import { db } from "@/db";
+import { getPgErrorCode, PG_UNIQUE_VIOLATION } from "@/db/errors";
 import { inboxMessage, siteSettings, statusHistory } from "@/db/schema";
 import { computeInboxExpiresAt } from "@/jobs/anonymizeMessages";
 import { notifyInboxSubmission } from "@/lib/email/mailer";
 import {
-  getClientIp,
+  getRateLimitSubject,
   jsonCreated,
   jsonError,
   zodToFieldErrors,
@@ -74,7 +75,7 @@ export async function POST(req: NextRequest) {
 
   const submissionKeyHash = hashSubmissionKey(rawKey);
   const payloadHash = sha256Hex(JSON.stringify(sanitized));
-  const clientIp = getClientIp(req);
+  const { subjectIp, limit, identified } = getRateLimitSubject(req, MAX_SUBMISSIONS_PER_HOUR);
   const now = new Date();
 
   let outcome:
@@ -111,8 +112,8 @@ export async function POST(req: NextRequest) {
       // Check and reserve rolling 1-hour IP rate limit atomically inside same transaction
       const rl = await checkRollingRateLimit({
         scope: "public_messages",
-        subjectIp: clientIp,
-        limit: MAX_SUBMISSIONS_PER_HOUR,
+        subjectIp,
+        limit,
         windowMs: ONE_HOUR_MS,
         now,
         consume: true,
@@ -165,8 +166,7 @@ export async function POST(req: NextRequest) {
         "Layanan pembatas laju sementara tidak tersedia. Data Anda tetap aman di formulir, silakan coba lagi."
       );
     }
-    const pgErr = err as { code?: string };
-    if (pgErr?.code === "23505") {
+    if (getPgErrorCode(err) === PG_UNIQUE_VIOLATION) {
       // Concurrent replay race: look up committed row
       const [existing] = await db
         .select({
@@ -214,7 +214,9 @@ export async function POST(req: NextRequest) {
     return jsonError(
       429,
       "RATE_LIMIT_EXCEEDED",
-      "Batas 5 pengiriman per jam dari alamat jaringan Anda telah tercapai. Silakan coba lagi nanti.",
+      identified
+        ? `Batas ${MAX_SUBMISSIONS_PER_HOUR} pengiriman per jam dari alamat jaringan Anda telah tercapai. Silakan coba lagi nanti.`
+        : "Formulir sedang menerima terlalu banyak pesan. Silakan coba lagi nanti.",
       undefined,
       { "Retry-After": String(outcome.retryAfterSeconds) }
     );

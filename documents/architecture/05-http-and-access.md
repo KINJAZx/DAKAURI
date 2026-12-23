@@ -8,6 +8,8 @@ Source: SRS tables 3.8 to 3.10 and 3.15 to 3.20, TRD-01 to TRD-05. These are imp
 
 Paths use `/api/v1`. Exchange JSON in camelCase except for byte uploads and downloads. Validate input on the server, reject unknown write fields, trim text, validate typed enums, and reject blank required values. Use the TRD field lists and the [catalog](01-system-and-database.md) for types.
 
+Database conflicts return 409: `CONFLICT` for duplicates and `DEPENDENCY_CONFLICT` for deleting a record in use. A missing reference or impossible date returns 400.
+
 Return 200 for reads and updates, 201 for creates, 204 for deletion and logout. Return `{"error":{"code":"VALIDATION_ERROR","fields":{"email":"Alamat email tidak valid."}}}` on invalid email. Use stable codes, Indonesian field messages and no internals in errors.
 
 | HTTP | Use |

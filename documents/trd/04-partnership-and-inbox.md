@@ -70,7 +70,7 @@ Errors:
 | `VALIDATION_ERROR`    | 400  | Invalid email format, missing required field, or `dataConsent != true`. |
 | `INVALID_PDF_TYPE`    | 400  | Uploaded company profile magic bytes are not `%PDF-`.                   |
 | `PDF_TOO_LARGE`       | 413  | Uploaded company profile PDF exceeds 10 MB.                             |
-| `RATE_LIMIT_EXCEEDED` | 429  | More than 5 submissions from the same IP within 1 hour.                 |
+| `RATE_LIMIT_EXCEEDED` | 429  | More than 5 submissions from the same IP within 1 hour, or 100 in total when visitors cannot be identified. |
 | `MESSAGE_NOT_FOUND`   | 404  | Target `messageId` does not exist.                                      |
 | `MESSAGE_ANONYMIZED`  | 409  | Attempt to modify or reopen an already `Anonymized` message.            |
 
@@ -102,6 +102,7 @@ Ran 2026-12-23 on ARYA. See [public browser evidence](../architecture/04-test-pl
 Ran (2026-12-22): `npm run typecheck`, `npm run test` (TC-07, TC-09 passed), `npm run build`, and SSR/PDF smoke checks (`/partnership`, `/api/v1/public/company-profile`).
 
 - Unit and Integration: Ran (`tests/acceptance.test.ts` passed: invalid email `400`, honeypot `400`, email failure isolation `201`, idempotent replay, 6th request `429`, skipped transition `409`, note redaction `204`, 13-month anonymization, reopen `409`).
+- Ran (2026-12-23): `tests/regression.test.ts` covers simultaneous identical submissions, unknown and spoofed addresses, and SMTP delivery to a local test server. No real mail provider was used.
 - Manual: Pending. Mobile `wa.me` link and browser form focus checks remain pending.
 
 ## 9. Open items

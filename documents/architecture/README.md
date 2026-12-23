@@ -100,7 +100,7 @@ src/
     ui/                    # Accessible base primitives (buttons, modals, forms, badges)
     layout/                # Navbar, Footer, Grid containers, SkipLink
     motion/                # SmoothScrollProvider (Lenis+GSAP), Reveal, Stagger, ReducedMotionGuard
-    three/                 # HeroVillageShell and Canvas, ImpactPrismShell and Canvas, ThreeErrorBoundary
+    three/                 # HeroVillageShell and Canvas, Section3DShell and Canvas, ThreeErrorBoundary
     admin/                 # No-code CMS forms, rich-text editor, media uploader, delete confirm modal
   db/
     index.ts               # Drizzle PostgreSQL client (serverless-safe pooling)

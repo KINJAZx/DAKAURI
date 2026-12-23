@@ -103,6 +103,7 @@ Design review (2026-12-23), read in docs. The checks below cover the earlier bui
 Ran (2026-12-22): `npm run typecheck`, `npm run test` (TC-10 passed), `npm run build`, and HTTP redirect check (`/admin` -> `307`, `/admin/login` -> `200`).
 
 - Unit and Integration: Ran (`tests/acceptance.test.ts` passed: Editor gets `403` on `/accounts`, last active SuperAdmin deactivation returns `409`, 5 failed logins lock with `423`).
+- Ran (2026-12-23): `tests/regression.test.ts` covers duplicate, in-use and missing-reference errors and production settings. The signed-out `/admin` response no longer carries dashboard figures.
 - Manual: Pending. Backup restore drill (RTO <= 24 h) and < 10 min new-officer publishing rehearsal (TC-08) remain pending.
 
 ## 9. Open items

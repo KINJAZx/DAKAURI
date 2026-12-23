@@ -23,18 +23,20 @@ Prerequisites: Node.js 22+ (verified on `v26.13.0`), PostgreSQL 14+ (verified on
 # 1. Create local database and environment file
 createdb dakauri_web
 cp .env.example .env.local
-# Update DATABASE_URL and secrets in .env.local
+# Update DATABASE_URL and secrets in .env.local. Migrate, seed, bootstrap and tests read this file.
+# Generate each secret with: openssl rand -hex 32
 
 # 2. Install dependencies, migrate PostgreSQL, and seed synthetic dev data
 npm install
 npm run db:migrate
-npm run db:seed
+npm run db:seed   # prints random passwords for the two sample accounts once
 
 # 3. Start local dev server
 npm run dev
 
-# 4. Run typecheck, acceptance integration tests (TC-01..TC-10), and production build
+# 4. Run typecheck, lint, integration tests (needs the seeded database), and production build
 npm run typecheck
+npm run lint
 npm run test
 npm run build
 npm run start
@@ -45,6 +47,15 @@ For production first-admin setup without seeding passwords, run the one-time ope
 ```bash
 npm run admin:bootstrap -- "Nama Ketua" "ketua@example.invalid"
 ```
+
+In development the invitation link appears in the terminal (`MAIL_PROVIDER="console"`). Production needs `smtp` or `resend`.
+
+## Before going live
+
+- Set `DATABASE_URL`, `APP_ORIGIN` and three random secrets. With missing or sample values every page answers 500 and the server log names the setting.
+- Set `MAIL_PROVIDER` to `smtp` or `resend`, and `TRUST_PROXY="true"` behind a reverse proxy. See [operations](documents/architecture/06-operations.md).
+- Create the first admin with `admin:bootstrap`. The seed refuses production and remote databases.
+- Choose a host with a persistent disk. Photos and PDFs live in `PRIVATE_STORAGE_DIR`, which serverless hosts such as Vercel do not keep.
 
 ## Ownership and Security
 

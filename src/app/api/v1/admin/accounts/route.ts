@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { asc, eq } from "drizzle-orm";
 import { ZodError } from "zod";
 import { db } from "@/db";
+import { getPgErrorCode, PG_UNIQUE_VIOLATION } from "@/db/errors";
 import { admin, passwordResetToken } from "@/db/schema";
 import {
   recordCmsAudit,
@@ -126,8 +127,7 @@ export async function POST(req: NextRequest) {
     createdAccount = txRes.inserted;
     rawToken = txRes.tok;
   } catch (err) {
-    const pgErr = err as { code?: string };
-    if (pgErr?.code === "23505") {
+    if (getPgErrorCode(err) === PG_UNIQUE_VIOLATION) {
       return jsonError(409, "DUPLICATE_EMAIL", "Alamat email pengurus sudah terdaftar.");
     }
     return jsonError(500, "INTERNAL_ERROR", "Gagal membuat undangan akun.");
