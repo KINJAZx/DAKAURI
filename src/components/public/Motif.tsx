@@ -44,7 +44,7 @@ export function CalendarSheet({ date }: { date: string | Date }) {
   return (
     <div className="calendar-sheet" aria-hidden="true">
       <span>{part({ month: "long" })}</span>
-      <b>{part({ day: "numeric" })}</b>
+      <b className="poster-type">{part({ day: "numeric" })}</b>
       <span>{part({ weekday: "long" })}</span>
     </div>
   );

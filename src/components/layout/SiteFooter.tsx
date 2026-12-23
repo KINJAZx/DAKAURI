@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, ExternalLink, Lock } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { getPublicSettingsData } from "@/lib/services/publicData";
 
 export async function SiteFooter() {
@@ -10,6 +11,7 @@ export async function SiteFooter() {
       <div className="footer-roof genteng" aria-hidden="true" />
       <div className="grid gap-12 px-(--edge) py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="md:col-span-2 lg:col-span-5">
+          <BrandLogo surface="dark" className="mb-6 h-28 w-auto" />
           <p className="poster-type text-5xl lg:text-6xl">Dari Kami Untuk Negeri</p>
           <p className="mt-5 text-sm text-ground/80">UKM DAKAURI, Universitas Pembangunan Jaya</p>
 

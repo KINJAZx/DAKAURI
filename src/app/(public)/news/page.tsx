@@ -68,7 +68,7 @@ export default async function NewsListPage({
                   <span className="font-semibold text-emerald">{story.category}</span>
                   <time dateTime={story.publishDate}>{formatDateId(story.publishDate)}</time>
                 </div>
-                <h2 className="mt-2 font-display text-lg font-bold text-canopy">
+                <h2 className="mt-2 title-card text-canopy">
                   <Link href={`/news/${story.slug}`} className="hover:text-emerald">
                     {story.title}
                   </Link>

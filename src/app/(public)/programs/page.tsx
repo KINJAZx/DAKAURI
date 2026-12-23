@@ -73,7 +73,7 @@ export default async function ProgramsPage({
           role="status"
           className="mt-10 rounded-2xl border border-canopy/12 bg-surface/60 p-10 text-center"
         >
-          <p className="font-display text-lg font-bold text-canopy">Tidak ada program yang cocok</p>
+          <p className="poster-type text-2xl text-canopy">Tidak ada program yang cocok</p>
           <p className="mt-2 text-sm text-ink-muted">
             Coba ubah kombinasi filter divisi, tahun, atau status pelaksanaan.
           </p>
@@ -122,7 +122,7 @@ export default async function ProgramsPage({
                   )}
                 </div>
 
-                <h2 className="mt-3 font-display text-lg font-bold text-canopy">
+                <h2 className="mt-3 title-card text-canopy">
                   <Link href={`/programs/${item.slug}`} className="hover:text-emerald">
                     {item.title}
                   </Link>

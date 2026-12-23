@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -64,7 +65,8 @@ export function AdminShell({
     <div className="flex h-full flex-col justify-between">
       <div>
         <div className="flex items-center justify-between border-b border-ground/12 px-5 py-4">
-          <div>
+          <BrandLogo surface="dark" className="mr-3 h-11 w-auto shrink-0" />
+          <div className="min-w-0 flex-1">
             <p className="font-display text-base font-bold text-ground">CMS UKM DAKAURI</p>
             <p className="text-xs text-ground/75">
               {admin.name} · {admin.role}
@@ -215,7 +217,10 @@ export function AdminShell({
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
-          <span className="font-display text-sm font-bold text-canopy">CMS UKM DAKAURI</span>
+          <span className="flex items-center gap-2 font-display text-sm font-bold text-canopy">
+            <BrandLogo className="h-8 w-auto" />
+            CMS UKM DAKAURI
+          </span>
           <span className="text-xs font-semibold text-emerald">{admin.role}</span>
         </header>
 

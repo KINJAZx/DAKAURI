@@ -52,7 +52,7 @@ export default async function AlbumDetailPage({ params }: { params: Promise<{ id
                 <time dateTime={albumData.activityDate}>{formatDateId(albumData.activityDate)}</time>
                 <span className="tabular-nums-strict">{albumData.photos.length} foto berizin</span>
               </p>
-              <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-canopy sm:text-4xl">
+              <h1 className="mt-2 text-3xl text-canopy sm:text-4xl">
                 {albumData.activityName}
               </h1>
             </div>

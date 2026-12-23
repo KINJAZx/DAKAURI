@@ -154,12 +154,12 @@ export function PartnershipForm() {
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-2xl font-bold text-canopy">Pesan Anda Diterima</h2>
+            <h2 className="title-section text-canopy">Pesan Anda Diterima</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink">
               Terima kasih telah menghubungi UKM DAKAURI UPJ. Pesan Anda sudah tersimpan pada kotak masuk
               pengurus dengan nomor tanda terima:
             </p>
-            <p className="mt-3 inline-block rounded-xl bg-canopy px-4 py-2 font-display text-lg font-bold text-ground tabular-nums-strict">
+            <p className="mt-3 inline-block rounded-xl bg-canopy px-4 py-2 text-lg font-bold text-ground tabular-nums-strict">
               {receipt.confirmationId}
             </p>
             <div className="mt-6">
@@ -184,7 +184,7 @@ export function PartnershipForm() {
       noValidate
       className="rounded-3xl border border-canopy/12 bg-ground p-6 sm:p-8"
     >
-      <h2 className="font-display text-2xl font-bold text-canopy">Formulir Kemitraan &amp; Masukan</h2>
+      <h2 className="title-section text-canopy">Formulir Kemitraan &amp; Masukan</h2>
       <p className="mt-2 text-sm text-ink-muted">
         Isi formulir di bawah ini untuk pengajuan sponsorship, CSR, kolaborasi, media, atau kritik dan
         saran.

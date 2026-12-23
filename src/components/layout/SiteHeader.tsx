@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 const primary = [
   ["/", "Beranda"],
@@ -124,11 +125,11 @@ export function SiteHeader() {
         }
       }}
     >
-      <Link className="daka-brand" href="/" aria-label="UKM DAKAURI, Beranda" onClick={closeMenus}>
-        <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
-          <path d="M2 19Q18 18 22 4v22Q5 36 2 19M2 25Q15 34 46 18Q43 42 24 44Q7 41 2 25" />
-          <path className="brand-accent" d="M26 24V5Q32 14 46 14Z" />
-        </svg>
+      <Link className="daka-brand poster-type" href="/" aria-label="UKM DAKAURI, Beranda" onClick={closeMenus}>
+        <span className="brand-emblem">
+          <BrandLogo />
+          <BrandLogo surface="dark" />
+        </span>
         DAKAURI
       </Link>
 

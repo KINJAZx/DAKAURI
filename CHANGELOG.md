@@ -4,6 +4,23 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### One heading font and one body font on ARYA (2026-12-23)
+
+- Every public heading, big figure and the wordmark now uses narrow Bricolage Grotesque. Every description, label, menu and button uses Plus Jakarta Sans. Program unggulan, Cerita dari desa binaan, card titles and the 404 page used other styles before.
+- Added three fixed heading sizes for inner pages, so card titles stay smaller than section titles.
+
+### Program art cut off on phones, fixed on ARYA (2026-12-23)
+
+- The swipe row on Home clipped the top of the 3D art when a card was tilted or lifted. The row now has spare room above and below, and the lift is gentler on phones.
+
+### DAKAURI emblem across the site on ARYA (2026-12-23)
+
+- Redrew the stakeholder's 204 x 192 px emblem as a sharp vector without a background, traced from the original edges and colours.
+- Added it to the navbar, footer, 404 page, CMS sidebar and CMS sign-in pages through `BrandLogo.tsx`, replacing the temporary mark.
+- Added a version with lighter blues and greens for dark surfaces, where the original navy would disappear.
+- Replaced the browser tab icon with the transparent emblem in SVG and ICO. The iOS home screen icon keeps a white ground because iOS fills transparent icons with black.
+- Added a 1487 x 2048 px transparent PNG in `public/brand` for documents and social media.
+
 ### Restored Home stages and responsive layouts on ARYA (2026-12-23)
 
 - Restored the glass program cards and the diagonal gallery on Home after stakeholder feedback, replacing the flat poster versions. Both now fit one screen.

@@ -59,7 +59,7 @@ export default async function DocumentationPage() {
                     <Calendar className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
                     <time dateTime={alb.activityDate}>{formatDateId(alb.activityDate)}</time>
                   </p>
-                  <h2 className="mt-2 font-display text-lg font-bold text-canopy group-hover:text-emerald">
+                  <h2 className="mt-2 title-card text-canopy group-hover:text-emerald">
                     {alb.activityName}
                   </h2>
                   {alb.program && (

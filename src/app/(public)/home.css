@@ -162,14 +162,10 @@
   --stage: #011e19;
 }
 :is(.program-section, .showcase) :is(h2, h3) {
-  font-family: var(--font-jakarta), sans-serif;
-  font-weight: 500;
-  font-stretch: normal;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  line-height: 0.94;
 }
 .daka-home :is(.program-section, .showcase) h2 {
-  font-size: clamp(30px, min(9.4vw, 8.6svh), 36px);
+  font-size: clamp(40px, min(13vw, 9svh), 56px);
 }
 .program-section {
   display: flex;
@@ -184,7 +180,7 @@
 }
 .program-section .section-line {
   align-items: center;
-  margin-bottom: clamp(20px, 3.4svh, 44px);
+  margin-bottom: clamp(24px, 4.4svh, 52px);
 }
 .program-deck {
   --step: clamp(12px, 3svh, 34px);
@@ -276,11 +272,8 @@
   font-size: clamp(14px, 1vw, 17px);
 }
 .card-copy h3 {
-  /* Two lines are always reserved, so the three cards stay level */
-  min-height: 2.3em;
-  margin: 5px 0 clamp(10px, 1.8svh, 22px);
-  font-size: clamp(21px, min(2.1vw, 3.7svh), 44px);
-  line-height: 1.15;
+  margin: 7px 0 clamp(12px, 2svh, 24px);
+  font-size: clamp(26px, min(2.7vw, 4.7svh), 58px);
 }
 .program-face > span {
   display: flex;
@@ -297,7 +290,7 @@
 }
 @media (min-width: 600px) {
   .daka-home :is(.program-section, .showcase) h2 {
-    font-size: clamp(34px, min(6.4vw, 8.6svh), 92px);
+    font-size: clamp(40px, min(7.4vw, 10svh), 124px);
   }
 }
 /* Every shape below fits the heading and the cards into one screen */
@@ -346,12 +339,12 @@
     flex: 1 1 auto;
     grid-auto-columns: min(80vw, 360px);
     height: 0;
-    min-height: 350px;
-    max-height: 560px;
-    margin-top: 10px;
+    min-height: calc(350px + var(--room));
+    max-height: calc(560px + var(--room));
+    margin-top: calc(16px - var(--room-top));
   }
   .card-copy h3 {
-    font-size: clamp(21px, 6.4vw, 28px);
+    font-size: clamp(27px, 8.4vw, 36px);
   }
 }
 /* 4. Phones on their side: a swipe row of wide cards */
@@ -373,19 +366,35 @@
   .program-deck:nth-child(n) {
     flex: none;
     grid-auto-columns: minmax(min(400px, 80vw), 1fr);
-    height: clamp(210px, calc(100svh - 118px), 360px);
+    height: calc(clamp(200px, 100svh - 124px, 360px) + var(--room));
     min-height: 0;
-    margin-top: 0;
+    max-height: none;
+    margin-top: calc(6px - var(--room-top));
   }
 }
 @media (max-width: 599px), (max-height: 559px) and (orientation: landscape) {
+  /* A swipe row clips whatever leaves it, so it carries spare room for the lifted art and shadow.
+     Negative margins hand that room back, and the layout does not move */
+  .program-deck {
+    --room-top: 72px;
+    --room-bottom: 48px;
+    --room: calc(var(--room-top) + var(--room-bottom));
+  }
+  .program-section :is(h2, .btn) {
+    position: relative;
+    z-index: 1;
+  }
+  .daka-home[data-still="false"] .program-slot:is(:hover, :focus-visible) img {
+    transform: translateZ(56px) translateY(-3%) scale(1.02);
+  }
   .program-deck:nth-child(n) {
     grid-template-columns: none;
     grid-auto-flow: column;
     margin-inline: calc(-1 * var(--edge));
-    padding: 6px var(--edge) 12px;
+    margin-bottom: calc(12px - var(--room-bottom));
+    padding: var(--room-top) var(--edge) var(--room-bottom);
     scroll-padding-inline: var(--edge);
-    overflow-x: auto;
+    overflow: auto hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -423,8 +432,7 @@
     align-self: end;
   }
   .card-copy h3 {
-    min-height: 0;
-    font-size: clamp(20px, min(3.9vw, 6svh), 42px);
+    font-size: clamp(26px, min(5vw, 7.6svh), 54px);
   }
 }
 .home-row {
@@ -495,8 +503,7 @@
   left: 7%;
   top: 5%;
   color: #fff;
-  font-size: calc(var(--frame) * 0.055);
-  font-weight: 800;
+  font-size: calc(var(--frame) * 0.07);
 }
 .film-frame img {
   position: absolute;
@@ -604,15 +611,14 @@
   font-weight: 600;
 }
 .impact-figure strong {
-  font: 800 clamp(84px, 10.4vw, 190px) / 0.78 var(--font-poster);
-  font-stretch: 75%;
+  font-size: clamp(84px, 10.4vw, 190px);
+  line-height: 0.78;
   margin-right: 0.06em;
   color: var(--action);
 }
 .impact-figure h3 {
   margin-top: 18px;
-  font: 600 clamp(19px, 1.5vw, 27px) / 1.25 var(--font-jakarta);
-  letter-spacing: -0.01em;
+  font-size: clamp(25px, 2vw, 38px);
 }
 .impact-figure details {
   margin-top: 4px;
@@ -699,8 +705,7 @@
 }
 .next-event h3 {
   margin: 22px 0 14px;
-  font: 600 clamp(21px, 1.9vw, 34px) / 1.25 var(--font-jakarta);
-  letter-spacing: -0.015em;
+  font-size: clamp(28px, 2.7vw, 50px);
 }
 .next-event .btn {
   margin-top: 28px;

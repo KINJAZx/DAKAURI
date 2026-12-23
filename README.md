@@ -1,3 +1,5 @@
+<img src="public/brand/dakauri-logo.svg" alt="Logo UKM DAKAURI" width="110">
+
 # UKM DAKAURI UPJ
 
 Public website and officer-managed no-code CMS for UKM DAKAURI Universitas Pembangunan Jaya (Next.js 16, React 19, Tailwind CSS v4, PostgreSQL + Drizzle ORM, Motion + GSAP + Lenis, and progressive React Three Fiber 3D).

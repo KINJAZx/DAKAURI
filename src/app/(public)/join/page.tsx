@@ -47,7 +47,7 @@ export default async function JoinPage() {
         {isOpen && "formUrl" in rec && rec.formUrl ? (
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="max-w-xl">
-              <h2 className="font-display text-2xl font-bold text-ground">Pendaftaran Sedang Dibuka</h2>
+              <h2 className="title-section text-ground">Pendaftaran Sedang Dibuka</h2>
               <p className="mt-2 text-sm leading-relaxed text-ground/82">
                 Pendaftaran diarahkan melalui formulir eksternal resmi agar data pelamar tidak disimpan
                 di server situs publik ini.
@@ -67,7 +67,7 @@ export default async function JoinPage() {
           <div className="flex items-start gap-4">
             <ShieldAlert className="mt-1 h-6 w-6 shrink-0 text-timber" aria-hidden="true" />
             <div>
-              <h2 className="font-display text-xl font-bold text-ground">
+              <h2 className="title-card text-ground">
                 Pendaftaran Saat Ini Ditutup
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ground/82">
@@ -89,7 +89,7 @@ export default async function JoinPage() {
         <section className="depth-card rounded-2xl border border-canopy/12 bg-ground p-6">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-5 w-5 text-emerald" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-canopy">Persyaratan</h2>
+            <h2 className="title-card text-canopy">Persyaratan</h2>
           </div>
           {reqLines.length === 0 ? (
             <p className="mt-4 text-sm text-ink-muted">Informasi persyaratan belum tersedia.</p>
@@ -108,7 +108,7 @@ export default async function JoinPage() {
         <section className="depth-card rounded-2xl border border-canopy/12 bg-surface/65 p-6">
           <div className="flex items-center gap-2">
             <ListChecks className="h-5 w-5 text-emerald" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-canopy">Alur Seleksi</h2>
+            <h2 className="title-card text-canopy">Alur Seleksi</h2>
           </div>
           {flowLines.length === 0 ? (
             <p className="mt-4 text-sm text-ink-muted">Informasi alur seleksi belum tersedia.</p>

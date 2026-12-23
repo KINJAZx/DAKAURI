@@ -74,7 +74,7 @@ export default async function HomePage() {
               const motifs = ["air", "buku", "desa", "usaha"];
               return (
                 <div key={i} className={`film-frame film-${i}`}>
-                  <span>DAKAURI</span>
+                  <span className="poster-type">DAKAURI</span>
                   {cover ? (
                     <img className="film-photo" src={cover.url} alt="" loading="lazy" width="840" height="700" />
                   ) : i % 2 === 0 ? (
@@ -115,7 +115,7 @@ export default async function HomePage() {
               <li key={m.metricId}>
                 <div className="impact-figure">
                   <p>
-                    <strong>{formatNumberId(m.value)}</strong> {m.unit}
+                    <strong className="poster-type">{formatNumberId(m.value)}</strong> {m.unit}
                   </p>
                   <h3>{m.metricName}</h3>
                   <details>

@@ -40,7 +40,7 @@ export default async function PartnershipPage() {
         <div className="min-w-0 space-y-5 lg:col-span-5">
           {/* Company Profile PDF Download Card */}
           <section className="depth-card rounded-3xl bg-canopy p-6 text-ground">
-            <h2 className="font-display text-xl font-bold text-ground">Profil Organisasi (PDF)</h2>
+            <h2 className="title-card text-ground">Profil Organisasi (PDF)</h2>
             <p className="mt-2 text-sm leading-relaxed text-ground/80">
               Unduh ringkasan profil resmi, rekam jejak program, dan skema dukungan kemitraan UKM DAKAURI
               UPJ.
@@ -62,7 +62,7 @@ export default async function PartnershipPage() {
 
           {/* Direct Channels */}
           <section className="depth-card rounded-3xl border border-canopy/12 bg-surface/65 p-6">
-            <h2 className="font-display text-xl font-bold text-canopy">Kanal Resmi</h2>
+            <h2 className="title-card text-canopy">Kanal Resmi</h2>
 
             <div className="mt-4 space-y-4 text-sm">
               {settings.whatsappUrl && (

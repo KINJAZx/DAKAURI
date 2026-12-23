@@ -66,7 +66,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
               )}
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-canopy sm:text-5xl">
+            <h1 className="mt-4 text-3xl text-canopy sm:text-5xl">
               {item.title}
             </h1>
 
@@ -99,20 +99,20 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="depth-card rounded-2xl border border-canopy/12 bg-ground p-6 md:col-span-2">
-          <h2 className="font-display text-xl font-bold text-canopy">Ringkasan Program</h2>
+          <h2 className="title-card text-canopy">Ringkasan Program</h2>
           <p className="mt-3 leading-relaxed text-ink-muted">{item.description}</p>
         </div>
 
         {item.problemStatement && (
           <div className="depth-card rounded-2xl border border-canopy/12 bg-surface/65 p-6">
-            <h2 className="font-display text-lg font-bold text-canopy">Latar Belakang Masalah</h2>
+            <h2 className="title-card text-canopy">Latar Belakang Masalah</h2>
             <p className="mt-3 text-sm leading-relaxed text-ink">{item.problemStatement}</p>
           </div>
         )}
 
         {item.activities && (
           <div className="depth-card rounded-2xl border border-canopy/12 bg-surface/65 p-6">
-            <h2 className="font-display text-lg font-bold text-canopy">Rangkaian Kegiatan</h2>
+            <h2 className="title-card text-canopy">Rangkaian Kegiatan</h2>
             <p className="mt-3 text-sm leading-relaxed text-ink">{item.activities}</p>
           </div>
         )}
@@ -121,7 +121,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
       {/* Impact Metrics with Data Sources */}
       {item.impactMetrics.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-bold text-canopy">Metrik Dampak Terverifikasi</h2>
+          <h2 className="title-section text-canopy">Metrik Dampak Terverifikasi</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {item.impactMetrics.map((m) => (
               <div
@@ -129,11 +129,11 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                 className="depth-card flex flex-col justify-between rounded-2xl border border-canopy/12 bg-surface/60 p-5"
               >
                 <div>
-                  <p className="tabular-nums-strict font-display text-3xl font-bold text-canopy">
+                  <p className="poster-type text-5xl text-canopy">
                     {formatNumberId(m.value)}{" "}
-                    <span className="text-sm font-medium text-ink-muted">{m.unit}</span>
+                    <span className="font-sans text-sm font-medium tracking-normal text-ink-muted [font-stretch:100%]">{m.unit}</span>
                   </p>
-                  <p className="mt-2 font-display text-sm font-bold text-ink">{m.metricName}</p>
+                  <p className="mt-2 text-sm font-semibold text-ink">{m.metricName}</p>
                 </div>
                 <p className="mt-4 border-t border-canopy/10 pt-3 text-xs text-ink-muted">
                   Sumber data {m.year}: {m.dataSource}
@@ -147,7 +147,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
       {/* Progress Notes (newest first) */}
       {item.progressNotes.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-bold text-canopy">Catatan Progres</h2>
+          <h2 className="title-section text-canopy">Catatan Progres</h2>
           <ol className="mt-5 space-y-4 border-l-2 border-emerald/35 pl-5">
             {item.progressNotes.map((note) => (
               <li
@@ -169,7 +169,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
         <section className="mt-12">
           <div className="flex items-center gap-2">
             <Images className="h-5 w-5 text-emerald" aria-hidden="true" />
-            <h2 className="font-display text-2xl font-bold text-canopy">Album Dokumentasi Terkait</h2>
+            <h2 className="title-section text-canopy">Album Dokumentasi Terkait</h2>
           </div>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {item.albums.map((alb) => (
@@ -189,7 +189,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                   />
                 </div>
                 <div className="p-4">
-                  <h3 className="font-display text-base font-bold text-canopy group-hover:text-emerald">
+                  <h3 className="title-item text-canopy group-hover:text-emerald">
                     {alb.activityName}
                   </h3>
                   <p className="mt-1 text-xs text-ink-muted">

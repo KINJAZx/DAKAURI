@@ -22,6 +22,39 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
 
+### Typography, 2026-12-23
+
+| Check | Result |
+| --- | --- |
+| Font of every text on 12 public URLs at 1280 px | All headings in Bricolage Grotesque 800 at 75% width. All other text in Plus Jakarta Sans, except figures, slogans and the wordmark, which use the heading font |
+| Typecheck, lint, build, Vitest | Passed, 15 of 15 tests |
+| axe-core on 10 URLs, layout audit at 10 sizes | 0 violations, no overflow or cut-off text |
+| Program art at 12 sizes | Not cut. Closest art is 5 px below the heading at 1366 x 768 |
+| Gallery title contrast at 3 sizes | 6.40:1 or higher |
+| Lighthouse mobile performance, Home, five runs | 85, 87, 83, 97 and 96. The first three ran while the computer was heavily loaded |
+
+### Program art on phones, 2026-12-23
+
+Headless Chrome measured the three program cards with the pointer at five positions on 12 screen sizes, from 320 x 568 to 1366 x 768.
+
+Before the fix the roof was cut by up to 3 px at 320 x 568. After it, no art is cut and the closest art stays 23 px below the heading on phones.
+
+axe-core found 0 violations on 10 URLs, and Vitest passed 15 of 15. Real phones remain pending.
+
+### DAKAURI emblem, 2026-12-23
+
+Claude Code checked a local production build on port 3200 with headless Chrome.
+
+| Check | Result |
+| --- | --- |
+| Typecheck, lint, build, Vitest | Passed, 15 of 15 tests |
+| Transparency | Corner alpha 0 in the PNG, no ground shape in either SVG or the tab icon |
+| Placement | Viewed on Home, About, footer, 404 and CMS sign-in. The CMS sidebar was viewed as a markup copy, not in a signed-in session |
+| axe-core on 10 URLs at 360 and 1440 px, layout audit at 10 sizes | 0 violations, no overflow |
+| Lighthouse mobile performance, Home, four runs | 94, 97, 95 and 99. Transfer 910,524 bytes |
+
+Safari tab icon, iOS home screen icon and BKAL UPJ logo approval remain pending.
+
 ### Responsive layouts and restored Home stages, 2026-12-23
 
 Claude Code ran these checks on macOS against a local production build on port 3200 with headless Chrome. Device sizes were emulated.

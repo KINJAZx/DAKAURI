@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, Loader2, ArrowLeft } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
+import { Loader2, ArrowLeft } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -48,9 +49,7 @@ export default function AdminLoginPage() {
         </Link>
 
         <div className="mt-5 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-canopy text-ground">
-            <Lock className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <BrandLogo className="h-16 w-auto" />
           <div>
             <h1 className="font-display text-2xl font-bold text-canopy">Masuk Pengurus</h1>
             <p className="text-xs text-ink-muted">Panel CMS UKM DAKAURI UPJ</p>

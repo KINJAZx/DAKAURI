@@ -65,12 +65,12 @@ export default async function AboutPage({
       {profile && (
         <section className="mt-14 grid gap-6 lg:grid-cols-12">
           <div className="depth-card rounded-3xl bg-canopy p-8 text-ground lg:col-span-5">
-            <h2 className="font-display text-2xl font-bold text-ground">Visi</h2>
+            <h2 className="title-section text-ground">Visi</h2>
             <p className="mt-4 text-base leading-relaxed text-ground/88">{profile.vision}</p>
           </div>
 
           <div className="depth-card rounded-3xl border border-canopy/12 bg-surface/70 p-8 lg:col-span-7">
-            <h2 className="font-display text-2xl font-bold text-canopy">Misi</h2>
+            <h2 className="title-section text-canopy">Misi</h2>
             <ul className="mt-4 space-y-3">
               {profile.mission.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
@@ -82,7 +82,7 @@ export default async function AboutPage({
           </div>
 
           <div className="mt-8 lg:col-span-12">
-            <h2 className="font-display text-2xl font-bold text-canopy">Lima Nilai Inti</h2>
+            <h2 className="title-section text-canopy">Lima Nilai Inti</h2>
             <ul className="value-list poster-type mt-5">
               {profile.values.map((val) => (
                 <li key={val}>{val}</li>
@@ -94,7 +94,7 @@ export default async function AboutPage({
 
       {/* Divisions */}
       <section className="mt-16">
-        <h2 className="font-display text-2xl font-bold text-canopy sm:text-3xl">Divisi</h2>
+        <h2 className="title-section text-canopy">Divisi</h2>
 
         {divisions.length === 0 ? (
           <p className="mt-4 text-sm text-ink-muted">Belum ada data divisi yang tersedia.</p>
@@ -105,7 +105,7 @@ export default async function AboutPage({
                 key={div.divisionId}
                 className="depth-card rounded-2xl border border-canopy/12 bg-ground p-6"
               >
-                <h3 className="font-display text-lg font-bold text-canopy">{div.name}</h3>
+                <h3 className="title-card text-canopy">{div.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{div.description}</p>
               </article>
             ))}
@@ -117,7 +117,7 @@ export default async function AboutPage({
       <section id="struktur-pengurus" className="mt-16 border-t border-canopy/10 pt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold text-canopy sm:text-3xl">
+            <h2 className="title-section text-canopy">
                 Struktur Pengurus
               </h2>
             <p className="mt-2 text-sm text-ink-muted">
@@ -187,14 +187,14 @@ export default async function AboutPage({
                   />
                 ) : (
                   <div
-                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-surface font-display text-lg font-bold text-canopy"
+                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-surface poster-type text-2xl text-canopy"
                     aria-hidden="true"
                   >
                     {getInitials(off.name)}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <h3 className="break-words font-display text-base font-bold text-ink">{off.name}</h3>
+                  <h3 className="break-words title-item text-ink">{off.name}</h3>
                   <p className="text-sm font-medium text-emerald">{off.position}</p>
                   <p className="mt-0.5 break-words text-xs text-ink-muted">{off.divisionName}</p>
                 </div>

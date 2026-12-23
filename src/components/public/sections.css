@@ -10,12 +10,6 @@
   overflow-wrap: anywhere;
   color: var(--forest);
 }
-.public-page h3 {
-  font-family: var(--font-jakarta), sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-}
 [data-dakauri-public] .public-page h1 {
   font-size: clamp(64px, 9.6vw, 176px);
   line-height: 0.84;
@@ -236,18 +230,21 @@
   gap: 5%;
   padding-block: 30px;
 }
+/* Heading sizes on inner pages: a section, a card in it, a small entry such as a person */
 .history h2,
-.page-content h2.text-2xl {
+.title-section {
   font-size: clamp(38px, 4.4vw, 76px);
-  line-height: 0.92;
+}
+.title-card {
+  font-size: clamp(26px, 2.1vw, 38px);
+  line-height: 1;
+}
+.title-item {
+  font-size: clamp(21px, 1.6vw, 28px);
 }
 .history p {
   font-size: clamp(16px, 1.28vw, 21px);
   margin: 0;
-}
-.page-content article h2 {
-  font-size: clamp(27px, 2.3vw, 40px);
-  line-height: 0.98;
 }
 .join-status {
   display: inline-block;
@@ -294,9 +291,6 @@
   }
   .depth-card :is(h2, p, figcaption, svg) {
     color: white;
-  }
-  .depth-card h2 {
-    font-size: clamp(28px, 2.7vw, 48px);
   }
   .depth-card:focus-within {
     outline: 3px solid white;

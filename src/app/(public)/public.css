@@ -12,16 +12,25 @@
   text-rendering: optimizeLegibility;
 }
 
-/* Poster type: Bricolage Grotesque at its narrowest width */
-:where([data-dakauri-public]) :where(.daka-home, .public-page, footer) :where(h1, h2),
-:where(.daka-home h3),
-.poster-type {
+/* Two typefaces for the whole public site.
+   Headings, big figures and the wordmark: Bricolage Grotesque 800 at its narrowest width.
+   Everything else: Plus Jakarta Sans. Set sizes elsewhere, never another family or weight */
+[data-dakauri-public] {
+  font-family: var(--font-jakarta), sans-serif;
+}
+[data-dakauri-public] :is(h1, h2, h3, h4),
+[data-dakauri-public] .poster-type {
   font-family: var(--font-poster), var(--font-bricolage), sans-serif;
   font-weight: 800;
   font-stretch: 75%;
-  line-height: 0.88;
   letter-spacing: 0.002em;
   text-wrap: balance;
+}
+:where([data-dakauri-public]) :where(h1, h2, .poster-type) {
+  line-height: 0.92;
+}
+:where([data-dakauri-public]) :where(h3, h4) {
+  line-height: 1.02;
 }
 
 /* Roof tile pattern on the footer edge */
@@ -45,8 +54,8 @@
 }
 .calendar-sheet b {
   display: block;
-  font: 800 7.4em / 0.9 var(--font-poster), sans-serif;
-  font-stretch: 75%;
+  font-size: 7.4em;
+  line-height: 0.9;
 }
 
 /* Top emerald optical route transition progress */
@@ -258,10 +267,8 @@
   gap: 9px;
   min-height: 44px;
   color: currentColor;
-  font:
-    750 clamp(22px, 1.85vw, 30px) / 1 var(--font-bricolage),
-    sans-serif;
-  letter-spacing: -0.045em;
+  font-size: clamp(26px, 2.1vw, 34px);
+  line-height: 1;
   text-decoration: none;
   transition:
     color 0.24s ease,
@@ -270,15 +277,23 @@
 .daka-brand:hover {
   opacity: 0.86;
 }
-.daka-brand svg {
-  width: 1.32em;
-  height: 1.32em;
-  color: var(--action);
-  transition: color 0.24s ease;
+/* Both emblem versions are stacked, so the tone change fades without a reload */
+.brand-emblem {
+  display: grid;
+  flex: none;
 }
-.daka-brand .brand-accent {
-  fill: #72bc48;
-  transition: fill 0.24s ease;
+.brand-emblem img {
+  grid-area: 1 / 1;
+  width: auto;
+  height: clamp(40px, 1.9em, 54px);
+  transition: opacity 0.24s ease;
+}
+.brand-emblem img:last-child,
+.site-head[data-tone="dark"] .brand-emblem img:first-child {
+  opacity: 0;
+}
+.site-head[data-tone="dark"] .brand-emblem img:last-child {
+  opacity: 1;
 }
 
 /* Frameless center typographic nav (ZERO rectangle, ZERO box, ZERO shadow) */
@@ -384,13 +399,6 @@
 .site-head[data-tone="dark"] .daka-nav > a,
 .site-head[data-tone="dark"] .daka-nav > details > summary {
   text-shadow: 0 1px 12px #021a1366;
-}
-.site-head[data-tone="dark"] .daka-brand svg {
-  color: #ffffff;
-  filter: drop-shadow(0 1px 8px #021a1366);
-}
-.site-head[data-tone="dark"] .daka-brand .brand-accent {
-  fill: var(--leaf);
 }
 .site-head[data-tone="dark"] .btn-nav-secondary {
   color: #ffffff;

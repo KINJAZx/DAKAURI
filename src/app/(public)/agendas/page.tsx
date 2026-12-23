@@ -85,7 +85,7 @@ export default async function AgendasPage({
                 <span className="inline-block rounded-md bg-surface px-2.5 py-1 text-xs font-semibold text-emerald">
                   {item.divisionName}
                 </span>
-                <h2 className="mt-2 font-display text-xl font-bold text-canopy">{item.title}</h2>
+                <h2 className="mt-2 title-card text-canopy">{item.title}</h2>
                 <div className="mt-2 flex flex-wrap gap-4 text-sm text-ink-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-4 w-4 text-timber" aria-hidden="true" />

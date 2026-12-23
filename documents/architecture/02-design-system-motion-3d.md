@@ -275,16 +275,41 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Element | Built rule |
 | --- | --- |
 | Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the two dark Home stages below. |
-| Display type | Bricolage Grotesque 800 at 75% width through `--font-poster`, loaded in the public layout. Plus Jakarta Sans stays for body and controls. The CMS keeps the root fonts. |
+| Heading type | Bricolage Grotesque 800 at 75% width through `posterFont.ts`, for every `h1` to `h4`, big figures and the wordmark. |
+| Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
 | Pattern | `genteng` in `public.css`, two flat colours, on the footer roof. |
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
-| Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred Plus Jakarta Sans title, restored on stakeholder request. |
+| Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. |
 | Impact | `TileCount` draws one roof tile per recorded unit. Above 800 tiles each stands for 10, 100 or more and the scale is printed. The figure, year and source stay in text. |
 | Agenda | `CalendarSheet` shows a tear-off date. It is hidden from assistive technology because the full date follows in text. |
 | Navbar | Still frameless. It moves away while scrolling down and returns on upward scroll or keyboard focus, so links no longer cover page text. |
 | Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
 | Motion | Hero scroll, diagonal strip and roof tiles laid row by row. The repeated card and section entrances were removed. Reduced motion stays static. |
+
+### Typography
+
+`public.css` sets both families in one place. Page styles set sizes only, never another family, weight or width. Use `.poster-type` for heading text that is not a heading element.
+
+| Level on inner pages | Class | Size |
+| --- | --- | --- |
+| Section | `title-section` | 38 to 76 px |
+| Card | `title-card` | 26 to 38 px |
+| Person or small entry | `title-item` | 21 to 28 px |
+
+The CMS keeps its own theme with the same two families.
+
+### Emblem
+
+| File | Use |
+| --- | --- |
+| `public/brand/dakauri-logo.svg` | Light surfaces |
+| `public/brand/dakauri-logo-dark.svg` | Dark surfaces, with lighter blues and greens |
+| `public/brand/dakauri-logo.png` | Documents and social media, not loaded by the site |
+| `src/app/icon.svg`, `favicon.ico` | Browser tab, transparent. The SVG follows the browser's light or dark theme |
+| `src/app/apple-icon.png` | iOS home screen, white ground |
+
+Place it through `BrandLogo.tsx` with the matching `surface`. Never put it in a box. The vector is a redraw of a small source image, so replace it if the organization supplies its original vector file. BKAL UPJ approval of the logo remains pending.
 
 ### Responsive layouts
 
@@ -294,6 +319,8 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Upright, 600 px and wider | Three stacked wide cards, picture beside text | Headline below the village |
 | Up to 599 px wide | Swipe row with the next card in sight, button below | Compact art on screens up to 700 px high |
 | Landscape, up to 559 px high | Swipe row of wide cards | Headline on its own hill beside the village |
+
+The swipe rows clip anything that leaves them. Keep the spare room set by `--room-top` and `--room-bottom` in `home.css`, so tilted cards and lifted art stay whole.
 
 Keep links and buttons at least 24 px high, form text at 16 px, and names wrapped instead of cut off.
 
