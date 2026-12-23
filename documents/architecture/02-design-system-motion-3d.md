@@ -182,7 +182,7 @@ Home reads the existing Home and album services together on the server. The orig
 | Dampak program | Show up to three featured programs with up to three verified figures each. Keep unit, year and name visible. “Sumber data” opens the source of each figure, and the program name links to its page. | Link to the program for further figures. Use the permitted cover, or no picture, without a matching 3D object. Preserve the anchor and empty message. Never add unlike measures. |
 | Kabar dari lapangan | Show up to three newest published stories, date, category and permitted image. | Text links work without images. Preserve the empty state. |
 | Agenda terdekat | Show upcoming title, time in WIB, venue and division. “Lihat agenda” opens `/agendas`. | Keep access to the archive without a future event. |
-| Ikut ambil bagian | Show the longer slogan or vision, recruitment information and contact actions. Preserve the official footer contacts, social links and officer login. | Omit unavailable channels. |
+| Ikut ambil bagian | Show the longer slogan or vision, recruitment information and contact actions. Preserve the official footer contacts and social links. Officers open `/admin/login` directly, because the public footer has no link to it. | Omit unavailable channels. |
 
 ## 5. Page families
 
@@ -196,7 +196,9 @@ Cards rise 34 px and settle from a 5.5 degree tilt between the bottom and 68% of
 
 Selecting another public page starts at its heading. Preserve local anchors, filter state and history restoration. Switching the officer period loads the selected server page at the structure heading.
 
-The public 404 uses a static village, status heading and return link. The shared footer uses flat colours. WhatsApp is its one button, and email and social channels are aligned rows. Retain existing destinations and analytics.
+The public 404 uses a static village, status heading and return link.
+
+The shared footer uses flat colours. It shows the email but no WhatsApp button, which stays on Partnership. Instagram and LinkedIn show only their logo, here and on Partnership, through `SocialLinks.tsx`. Retain existing destinations and analytics.
 
 Carry the same navigation, type, color pairs, spacing and action hierarchy to all public routes. Use a shallow horizon on section openers. Remove the immersive camera on detail, form and administration screens so tasks stay in view.
 
@@ -280,6 +282,7 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
 | Footer | `FooterView.tsx` ends every public page at the Home village. It stands in front of a `TerraceEdge` beside the slogan. Below are the secretariat, all eight destinations with the current page in leaf, and the contacts from CMS settings. Without contacts it links to `/partnership`. |
+| Social links | 48 px pine squares with a white logo. The platform and account name are the accessible name and tooltip. A platform without a logo in `SocialLinks.tsx` shows its name. |
 | Page endings | `--footer-edge` in `public.css` sets the height of the footer curve. `.page-content` and Home `.connect` add it to their bottom padding, so the curve covers empty space in the page colour. |
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
 | Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |

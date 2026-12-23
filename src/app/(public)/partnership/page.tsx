@@ -1,7 +1,8 @@
 import { PublicPage } from "@/components/public/PublicPage";
 import type { Metadata } from "next";
-import { Download, ExternalLink, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Download, Mail, MapPin, MessageCircle } from "lucide-react";
 import { PartnershipForm } from "@/components/public/PartnershipForm";
+import { SocialLinks } from "@/components/public/SocialLinks";
 import { getPublicSettingsData, recordAnonymousVisit } from "@/lib/services/publicData";
 
 export const dynamic = "force-dynamic";
@@ -96,23 +97,9 @@ export default async function PartnershipPage() {
               {settings.socialMediaLinks.length > 0 && (
                 <div className="border-t border-canopy/10 pt-4">
                   <p className="text-xs font-semibold text-canopy">Media Sosial</p>
-                  <ul className="mt-2.5 flex flex-wrap gap-2">
-                    {settings.socialMediaLinks.map((s, idx) => (
-                      <li key={idx}>
-                        <a
-                          href={s.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-subtle"
-                        >
-                          <span>
-                            {s.platform}: {s.label}
-                          </span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-2.5">
+                    <SocialLinks links={settings.socialMediaLinks} />
+                  </div>
                 </div>
               )}
             </div>

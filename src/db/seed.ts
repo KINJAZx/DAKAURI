@@ -924,16 +924,16 @@ async function seed() {
       whatsappNumber: "6281200000000",
       messageTemplate:
         "Halo Pengurus UKM DAKAURI UPJ, saya ingin berdiskusi mengenai peluang kemitraan/kolaborasi.",
-      officialEmail: "humas@dakauri.example.invalid",
+      officialEmail: "ukm.dakauri@upj.ac.id",
       socialMediaLinks: [
         {
           platform: "Instagram",
-          label: "@dakauri.upj (Contoh)",
-          url: "https://instagram.com/dakauri.upj",
+          label: "@dakauri.upj",
+          url: "https://www.instagram.com/dakauri.upj/",
         },
         {
           platform: "LinkedIn",
-          label: "UKM DAKAURI UPJ (Contoh)",
+          label: "UKM DAKAURI UPJ",
           url: "https://linkedin.com/company/dakauri-upj",
         },
       ],

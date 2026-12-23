@@ -4,11 +4,20 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Footer contacts on ARYA (2026-12-24)
+
+- Instagram and LinkedIn show only their logo in the footer and on Partnership. Screen readers still hear the platform and account name.
+- The "(Contoh)" label is gone from both links, and Instagram opens the official account. The LinkedIn address still needs confirmation.
+- The WhatsApp button is gone from the footer. Partnership still offers WhatsApp, as FR-07 requires.
+- The "Panel Pengurus" link is gone from the footer. Officers open `/admin/login` directly.
+- The official email is now `ukm.dakauri@upj.ac.id`.
+- Existing databases keep their old values. Update them under site settings in the CMS.
+
 ### Footer returns to the village on ARYA (2026-12-24)
 
 - Every public page now ends at the 3D village from the Home opening, beside the slogan. Rice terrace curves replace the roof tile pattern.
 - The footer menu lists all eight destinations and marks the current page. Beranda and Kemitraan were missing.
-- WhatsApp is the only button. Email and social links are aligned rows. Footer links are at least 44 px high, up from 32 px.
+- Footer links are at least 44 px high, up from 32 px.
 - Without any contact channel in the settings, the footer links to the partnership form.
 - The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/footer.md) keeps the previews and the other option.
 

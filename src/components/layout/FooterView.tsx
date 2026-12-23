@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { ExternalLink, Lock, Mail, MessageCircle } from "lucide-react";
+import { Mail } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { FooterNav } from "@/components/layout/FooterNav";
 import { TerraceEdge } from "@/components/public/Motif";
+import { SocialLinks } from "@/components/public/SocialLinks";
 import type { getPublicSettingsData } from "@/lib/services/publicData";
 
 export type FooterSettings = Pick<
   Awaited<ReturnType<typeof getPublicSettingsData>>,
-  "officialEmail" | "whatsappUrl" | "socialMediaLinks" | "secretariatAddress"
+  "officialEmail" | "socialMediaLinks" | "secretariatAddress"
 >;
 
 /** Every page ends back at the village from the Home opening. */
 export function FooterView({ settings }: { settings: FooterSettings }) {
-  const { officialEmail, whatsappUrl, socialMediaLinks, secretariatAddress } = settings;
-  const hasContact = Boolean(officialEmail || whatsappUrl || socialMediaLinks.length);
+  const { officialEmail, socialMediaLinks, secretariatAddress } = settings;
+  const hasContact = Boolean(officialEmail || socialMediaLinks.length);
 
   return (
     <footer className="site-foot" data-nav-tone="dark">
@@ -54,26 +55,9 @@ export function FooterView({ settings }: { settings: FooterSettings }) {
                 <span>{officialEmail}</span>
               </a>
             )}
-            {whatsappUrl && (
-              <a className="btn foot-chat" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                Hubungi via WhatsApp
-              </a>
-            )}
-            {socialMediaLinks.length > 0 && (
-              <ul>
-                {socialMediaLinks.map((soc, i) => (
-                  <li key={`${soc.platform}-${i}`}>
-                    <a className="foot-social" href={soc.url} target="_blank" rel="noopener noreferrer">
-                      <b>{soc.platform}</b> <span>{soc.label}</span>
-                      <ExternalLink aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <SocialLinks links={socialMediaLinks} />
             {!hasContact && (
-              <Link className="btn foot-chat" href="/partnership">
+              <Link className="btn foot-form" href="/partnership">
                 Isi formulir kemitraan
               </Link>
             )}
@@ -82,10 +66,6 @@ export function FooterView({ settings }: { settings: FooterSettings }) {
 
         <div className="foot-end">
           <p>© {new Date().getFullYear()} UKM DAKAURI Universitas Pembangunan Jaya. Hak cipta dilindungi.</p>
-          <Link href="/admin/login">
-            <Lock aria-hidden="true" />
-            Panel Pengurus
-          </Link>
         </div>
       </div>
     </footer>

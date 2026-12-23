@@ -7,27 +7,39 @@ import { isCurrentPath } from "@/components/layout/siteLinks";
 const render = (settings: Partial<FooterSettings> = {}) =>
   renderToStaticMarkup(
     createElement(FooterView, {
-      settings: { officialEmail: null, whatsappUrl: null, socialMediaLinks: [], secretariatAddress: null, ...settings },
+      settings: { officialEmail: null, socialMediaLinks: [], secretariatAddress: null, ...settings },
     })
   );
 
 describe("FooterView", () => {
-  it("links to all eight destinations and the officer login", () => {
+  it("links to all eight destinations, without the officer login", () => {
     const html = render();
-    for (const href of ["/", "/about", "/programs", "/documentation", "/news", "/agendas", "/join", "/partnership", "/admin/login"])
+    for (const href of ["/", "/about", "/programs", "/documentation", "/news", "/agendas", "/join", "/partnership"])
       expect(html).toContain(`href="${href}"`);
+    expect(html).not.toContain("/admin");
   });
 
   it("shows the contact channels from settings (INT-04)", () => {
     const html = render({
       officialEmail: "humas@example.invalid",
-      whatsappUrl: "https://wa.me/6281200000000",
       socialMediaLinks: [{ platform: "Instagram", label: "@contoh", url: "https://example.invalid/ig" }],
       secretariatAddress: "Gedung Contoh",
     } as Partial<FooterSettings>);
-    for (const text of ["mailto:humas@example.invalid", "https://wa.me/6281200000000", "https://example.invalid/ig", "@contoh", "Gedung Contoh"])
+    for (const text of ["mailto:humas@example.invalid", "https://example.invalid/ig", "@contoh", "Gedung Contoh"])
       expect(html).toContain(text);
     expect(html).not.toContain("Isi formulir kemitraan");
+  });
+
+  it("shows a logo for known platforms and the name for others", () => {
+    const html = render({
+      socialMediaLinks: [
+        { platform: "LinkedIn", label: "DAKAURI", url: "https://example.invalid/li" },
+        { platform: "Mastodon", label: "@contoh", url: "https://example.invalid/ma" },
+      ],
+    });
+    expect(html).toContain('aria-label="LinkedIn: DAKAURI"');
+    expect(html).not.toContain(">LinkedIn");
+    expect(html).toContain(">Mastodon</a>");
   });
 
   it("points to the partnership form when no channel is set", () => {

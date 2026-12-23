@@ -29,8 +29,9 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | Home at 15 sizes from 320 to 2560 px | No text cut, split or under the village, no sideways scroll. Links are at least 44 px high |
 | 10 other public URLs at 1366, 820 and 390 px | Same result. The curve stays 40 px or more below the page content and the menu marks the right page |
 | No contacts, or five social links with long texts, at 4 sizes | No cut-off text. Checked by changing the rendered page, not CMS data |
-| Height including the curve | 1.01 screens at 1366 x 768, before 0.77. 0.66 at 820 x 1180, before 0.74. 1.51 at 390 x 844, before 1.50 |
-| Keyboard and no JavaScript | Focus is visible on all 13 links in reading order. All links are in the server HTML |
+| Height including the curve, with social logos | 0.99 screens at 1366 x 768, before 0.77. 0.65 at 820 x 1180, before 0.74. 1.38 at 390 x 844, before 1.50 |
+| Social logos on Home at 11 sizes and Partnership at 3 | 48 x 48 px, named for assistive technology, and Instagram opens `https://www.instagram.com/dakauri.upj/`. axe-core and all 28 Vitest tests passed again |
+| Keyboard and no JavaScript | Focus was visible on all 13 links in reading order, before the WhatsApp button and officer link were removed. All links are in the server HTML |
 | Public menu after sharing its link list, 7 pages | Same behaviour as in the next table |
 | Typecheck, lint, build, Vitest | Passed, 27 of 27 tests, 4 new for the footer |
 | axe-core on 10 URLs at 360 and 1440 px | 0 violations |

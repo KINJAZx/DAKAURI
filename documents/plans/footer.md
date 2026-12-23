@@ -4,6 +4,8 @@ Status: pilihan 1 dipilih pemilik web dan sudah dibuat di `ARYA`, 2026-12-24. Pe
 
 Hasil uji ada di [Architecture 04](../architecture/04-test-plan.md). Bagian 2 mencatat keadaan sebelum perubahan. Tinggi di bagian 3 berasal dari pratinjau. Prompt di bagian 5 ditulis untuk pilihan 2.
 
+Setelah itu pemilik web meminta logo media sosial tanpa teks, serta menghapus tombol WhatsApp dan tautan Panel Pengurus dari footer.
+
 Isi dokumen: pratinjau, masalah sekarang, konsep, sistem desain, master prompt siap pakai, lalu rencana pengerjaan.
 
 ## 1. Pratinjau
