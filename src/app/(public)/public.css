@@ -227,10 +227,11 @@
 }
 
 /* ==========================================================================
-   Frameless, Background-less, Surface-Adaptive Public Navbar
+   Frameless public navbar without a background. It stays at the top of the page,
+   because a transparent menu that follows the scroll covers page text
    ========================================================================== */
 .site-head {
-  position: fixed;
+  position: absolute;
   inset: 0 0 auto;
   z-index: 45;
   display: grid;
@@ -238,40 +239,12 @@
   align-items: center;
   gap: 16px;
   padding: 20px var(--edge);
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
   color: var(--forest);
   pointer-events: none;
-  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .site-head > * {
   pointer-events: auto;
 }
-/* Steps aside while reading so links never sit on top of page text */
-.site-head {
-  transition:
-    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.24s,
-    translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.28s;
-}
-.site-head[data-away="true"]:not(:focus-within) {
-  translate: 0 -100%;
-  visibility: hidden;
-}
-
-/* Clear at the top of a page. Once content scrolls beneath, a flat surface keeps the links readable */
-.site-head[data-solid="true"] {
-  background: #ffffff;
-  border-bottom: 1px solid #032d2221;
-}
-.site-head[data-solid="true"][data-tone="dark"] {
-  background: var(--forest);
-  border-bottom-color: #ffffff29;
-}
-
 /* Brand wordmark (left) */
 .daka-brand {
   justify-self: start;
@@ -290,23 +263,10 @@
 .daka-brand:hover {
   opacity: 0.86;
 }
-/* Both emblem versions are stacked, so the tone change fades without a reload */
-.brand-emblem {
-  display: grid;
+.daka-brand img {
   flex: none;
-}
-.brand-emblem img {
-  grid-area: 1 / 1;
   width: auto;
   height: clamp(40px, 1.9em, 54px);
-  transition: opacity 0.24s ease;
-}
-.brand-emblem img:last-child,
-.site-head[data-tone="dark"] .brand-emblem img:first-child {
-  opacity: 0;
-}
-.site-head[data-tone="dark"] .brand-emblem img:last-child {
-  opacity: 1;
 }
 
 /* Frameless center typographic nav (ZERO rectangle, ZERO box, ZERO shadow) */
@@ -404,38 +364,6 @@
   border-color: var(--pine);
 }
 
-/* Adaptive Dark-Surface Tone: automatically flips everything to crisp WHITE */
-.site-head[data-tone="dark"] {
-  color: #ffffff;
-}
-.site-head[data-tone="dark"] .daka-brand,
-.site-head[data-tone="dark"] .daka-nav > a,
-.site-head[data-tone="dark"] .daka-nav > details > summary {
-  text-shadow: 0 1px 12px #021a1366;
-}
-.site-head[data-tone="dark"] .btn-nav-secondary {
-  color: #ffffff;
-  border-color: #ffffff78;
-  background: #ffffff0a;
-}
-.site-head[data-tone="dark"] .btn-nav-secondary:hover {
-  background: #ffffff1f;
-  border-color: #ffffff;
-}
-.site-head[data-tone="dark"] .btn-nav-primary {
-  background: #ffffff;
-  color: var(--forest);
-  border-color: #ffffff;
-}
-.site-head[data-tone="dark"] .btn-nav-primary:hover {
-  background: var(--mist);
-  border-color: var(--mist);
-}
-.site-head[data-tone="dark"] :is(a, button, summary):focus-visible {
-  outline-color: var(--leaf);
-  box-shadow: 0 0 0 5px #032d22e6;
-}
-
 /* Floating crisp editorial dropdown panel (Publikasi & Phone menu) */
 .daka-panel {
   position: absolute;
@@ -528,9 +456,6 @@
   background: currentColor;
   transform-origin: center;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.site-head[data-tone="dark"] .daka-burger .bar {
-  box-shadow: 0 1px 8px #021a1375;
 }
 .daka-small[open] .daka-burger .bar:first-child {
   transform: translateY(4.5px) rotate(45deg);
@@ -759,7 +684,6 @@
   }
   .btn,
   .btn svg,
-  .site-head,
   .daka-nav > a::after,
   .daka-nav > details > summary::after,
   .daka-burger .bar {

@@ -10,10 +10,7 @@ import { isCurrentPath, primary, publication } from "@/components/layout/siteLin
 export function SiteHeader() {
   const path = usePathname();
   const header = useRef<HTMLElement>(null);
-  const [tone, setTone] = useState<"light" | "dark">("light");
-  const [away, setAway] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
 
   const closeMenus = useCallback(() => {
     header.current?.querySelectorAll("details").forEach((menu) => {
@@ -25,71 +22,14 @@ export function SiteHeader() {
   useEffect(() => {
     closeMenus();
 
-    let rafId = 0;
-    let lastY = window.scrollY;
-
-    const measureTone = () => {
-      rafId = 0;
-      const headEl = header.current;
-      const root = document.querySelector("[data-dakauri-public]");
-      if (!headEl || !root) return;
-
-      const y = window.scrollY;
-      setSolid(y >= 80);
-      if (y < 80) setAway(false);
-      else if (Math.abs(y - lastY) > 6) setAway(y > lastY && !headEl.querySelector("details[open]"));
-      if (Math.abs(y - lastY) > 6) lastY = y;
-
-      const probeY = headEl.offsetHeight * 0.52;
-      const zones = root.querySelectorAll<HTMLElement>("[data-nav-tone]");
-
-      let detected: "light" | "dark" = "light";
-      for (const zone of zones) {
-        const rect = zone.getBoundingClientRect();
-        if (rect.height <= 0) continue;
-        if (rect.top <= probeY && rect.bottom > probeY) {
-          const val = zone.dataset.navTone;
-          if (val === "dark" || val === "light") {
-            detected = val;
-          }
-          // On Home hero, switch to white once the dark ground arrives behind the navbar
-          if (zone.classList.contains("home-hero") && rect.height > 0) {
-            const scrolledRatio = -rect.top / rect.height;
-            if (scrolledRatio >= 0.58) {
-              detected = "dark";
-            }
-          }
-        }
-      }
-
-      setTone((prev) => (prev === detected ? prev : detected));
-    };
-
-    const scheduleMeasure = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(measureTone);
-    };
-
     const handleOutside = (event: Event) => {
       if (!header.current?.contains(event.target as Node)) closeMenus();
     };
 
-    // Measure immediately and again after route transition / layout settles
-    measureTone();
-    const t1 = window.setTimeout(measureTone, 140);
-    const t2 = window.setTimeout(measureTone, 520);
-
-    window.addEventListener("scroll", scheduleMeasure, { passive: true });
-    window.addEventListener("resize", scheduleMeasure, { passive: true });
     document.addEventListener("pointerdown", handleOutside);
     document.addEventListener("focusin", handleOutside);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.removeEventListener("scroll", scheduleMeasure);
-      window.removeEventListener("resize", scheduleMeasure);
       document.removeEventListener("pointerdown", handleOutside);
       document.removeEventListener("focusin", handleOutside);
     };
@@ -107,9 +47,6 @@ export function SiteHeader() {
     <header
       ref={header}
       className="site-head"
-      data-tone={tone}
-      data-away={away}
-      data-solid={solid}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           header.current?.querySelector<HTMLElement>("details[open] summary")?.focus();
@@ -118,10 +55,7 @@ export function SiteHeader() {
       }}
     >
       <Link className="daka-brand poster-type" href="/" aria-label="UKM DAKAURI, Beranda" onClick={closeMenus}>
-        <span className="brand-emblem">
-          <BrandLogo />
-          <BrandLogo surface="dark" />
-        </span>
+        <BrandLogo />
         DAKAURI
       </Link>
 

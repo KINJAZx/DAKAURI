@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { resetCard, tiltCard } from "@/components/public/cardTilt";
 import { programArt } from "@/components/public/programArt";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -90,7 +91,7 @@ export function HomeMotion({
 
   return (
     <div className="daka-home" ref={scope} data-still={reduced}>
-      <section className="home-hero" data-nav-tone="light" aria-label="Beranda">
+      <section className="home-hero" aria-label="Beranda">
         {landscape}
         <HeroVillageShell reduced={reduced} />
         {intro}
@@ -115,19 +116,11 @@ export function ProgramCard({
   const [angle, setAngle] = useState(0);
   const [label, ...name] = title.split(": ");
   function tilt(event: PointerEvent<HTMLAnchorElement>) {
-    const link = event.currentTarget;
-    if (event.pointerType !== "mouse" || link.closest('[data-still="true"]')) return;
-    const box = link.getBoundingClientRect();
-    const x = (2 * (event.clientX - box.left)) / box.width - 1;
-    const y = (2 * (event.clientY - box.top)) / box.height - 1;
-    link.style.setProperty("--rx", -y * 8.5 + "deg");
-    link.style.setProperty("--ry", x * 12.5 + "deg");
-    link.style.setProperty("--mx", (x + 1) * 50 + "%");
-    link.style.setProperty("--my", (y + 1) * 50 + "%");
-    if (model) setAngle(Math.round(x * 2));
+    const x = tiltCard(event);
+    if (model && x !== null) setAngle(Math.round(x * 2));
   }
   function reset(link: HTMLAnchorElement) {
-    for (const key of ["--rx", "--ry", "--mx", "--my"]) link.style.removeProperty(key);
+    resetCard(link);
     setAngle(0);
   }
   return (

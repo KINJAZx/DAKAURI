@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { whenReadyFor3D } from "./whenReadyFor3D";
 import { ThreeErrorBoundary } from "./ThreeErrorBoundary";
+import { objectImage } from "@/components/public/objectImage";
 import type { Section3DArt } from "./Section3DCanvas";
 
 const LiveModel = dynamic(() => import("./Section3DCanvas"), { ssr: false });
@@ -179,6 +180,8 @@ export function Section3DShell({
           height={1240}
           fetchPriority="high"
           draggable={false}
+          srcSet={art === "desa" ? objectImage(art).srcSet : undefined}
+          sizes="(max-width: 800px) 84vw, 45vw"
           src={`/3d/${art}.webp`}
         />
         {live && (

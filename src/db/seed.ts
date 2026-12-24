@@ -107,6 +107,21 @@ async function createSeedWebp(
   return { sizeBytes: buf.length, width: 1920, height: 1280 };
 }
 
+/** A neutral silhouette, so sample officers never look like a real person. */
+async function createSeedPortrait(storageKey: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1000" viewBox="0 0 86 100">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f9d77"/><stop offset="1" stop-color="#0a4a39"/></linearGradient></defs>
+    <rect width="86" height="100" fill="url(#g)"/>
+    <circle cx="43" cy="43" r="16.5" fill="#e8faf1"/>
+    <path d="M10 100C10 78 24 66 43 66S76 78 76 100Z" fill="#cfe9dc"/>
+  </svg>`;
+  const buf = await sharp(Buffer.from(svg)).webp({ quality: 90 }).toBuffer();
+  const dest = resolvePrivateStoragePath(storageKey);
+  await fs.mkdir(path.dirname(dest), { recursive: true });
+  await fs.writeFile(dest, buf);
+  return { sizeBytes: buf.length, width: 860, height: 1000 };
+}
+
 async function createSeedPdf(storageKey: string): Promise<number> {
   const pdfContent = `%PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
@@ -230,7 +245,9 @@ async function seed() {
       .from(mediaAsset)
       .where(eq(mediaAsset.storageKey, key))
       .limit(1);
-    const meta = await createSeedWebp(key, title, subtitle, bg, accent);
+    const meta = key.startsWith("img/seed-officer")
+      ? await createSeedPortrait(key)
+      : await createSeedWebp(key, title, subtitle, bg, accent);
     if (existing) {
       await db
         .update(mediaAsset)
@@ -385,25 +402,31 @@ async function seed() {
       .returning();
     return created;
   }
-  const divInti = await ensureDivision(
-    "Pengurus Inti (BPH)",
-    "Mengarahkan strategi organisasi, tata kelola kemitraan, dan kesinambungan antar periode kepengurusan.",
+  // The brackets hold the short name that Tentang kami shows in large type
+  const divBph = await ensureDivision(
+    "Badan Pengurus Harian (BPH)",
+    "Mengarahkan strategi organisasi, tata kelola dan kesinambungan antarperiode.",
     1
   );
-  const divPengmas = await ensureDivision(
-    "Pengabdian & Pemberdayaan Desa",
-    "Merancang survei lapangan, perencanaan teknis pembangunan fasilitas warga, dan pelaksanaan program DAMBADES.",
+  const divKwu = await ensureDivision(
+    "Kewirausahaan (KWU)",
+    "Mengelola usaha dan penggalangan dana untuk kegiatan DAKAURI.",
     2
   );
-  const divEdukasi = await ensureDivision(
-    "Edukasi & Pemberdayaan Sosial",
-    "Mengelola kurikulum literasi, kelas kreatif anak, serta pelatihan keterampilan warga desa binaan.",
+  const divSosmas = await ensureDivision(
+    "Sosial Masyarakat (Sosmas)",
+    "Merancang dan menjalankan program pengabdian bersama warga desa.",
     3
   );
-  const divMedkom = await ensureDivision(
-    "Media, Dokumentasi & Kemitraan",
-    "Mendokumentasikan rekam jejak lapangan secara etis, menerbitkan kabar kegiatan, dan membangun jejaring sponsor.",
+  const divPsdm = await ensureDivision(
+    "Pengembangan Sumber Daya Mahasiswa (PSDM)",
+    "Merekrut, melatih dan menjaga kekompakan anggota.",
     4
+  );
+  const divKominfo = await ensureDivision(
+    "Komunikasi dan Informasi (Kominfo)",
+    "Mengelola media, dokumentasi dan kabar kegiatan.",
+    5
   );
 
   // 6. Officers across both periods (with explicit photoConsent = true and false!)
@@ -412,7 +435,7 @@ async function seed() {
     await db.insert(officer).values([
       {
         periodId: periodCurr.periodId,
-        divisionId: divInti.divisionId,
+        divisionId: divBph.divisionId,
         name: "Raka Pratama (Contoh)",
         position: "Ketua Umum",
         photoId: assetOfficerConsented.assetId,
@@ -422,7 +445,7 @@ async function seed() {
       },
       {
         periodId: periodCurr.periodId,
-        divisionId: divInti.divisionId,
+        divisionId: divBph.divisionId,
         name: "Nadia Kusuma (Contoh)",
         position: "Sekretaris Umum",
         photoId: assetOfficerDenied.assetId,
@@ -432,19 +455,19 @@ async function seed() {
       },
       {
         periodId: periodCurr.periodId,
-        divisionId: divPengmas.divisionId,
+        divisionId: divSosmas.divisionId,
         name: "Dimas Saputra (Contoh)",
-        position: "Kepala Divisi Pengabdian Desa",
+        position: "Kepala Divisi Sosmas",
         photoId: assetOfficerConsented.assetId,
-        photoAlt: "Potret Dimas Saputra, Kepala Divisi Pengabdian Desa",
+        photoAlt: "Potret Dimas Saputra, Kepala Divisi Sosmas",
         photoConsent: true,
         updatedByAdminId: adminId,
       },
       {
         periodId: periodCurr.periodId,
-        divisionId: divEdukasi.divisionId,
+        divisionId: divPsdm.divisionId,
         name: "Siti Rahmawati (Contoh)",
-        position: "Kepala Divisi Edukasi",
+        position: "Kepala Divisi PSDM",
         photoId: null,
         photoAlt: null,
         photoConsent: false,
@@ -452,17 +475,17 @@ async function seed() {
       },
       {
         periodId: periodCurr.periodId,
-        divisionId: divMedkom.divisionId,
+        divisionId: divKominfo.divisionId,
         name: "Fajar Hidayat (Contoh)",
-        position: "Kepala Divisi Media & Kemitraan",
+        position: "Kepala Divisi Kominfo",
         photoId: assetOfficerConsented.assetId,
-        photoAlt: "Potret Fajar Hidayat, Kepala Divisi Media dan Kemitraan",
+        photoAlt: "Potret Fajar Hidayat, Kepala Divisi Kominfo",
         photoConsent: true,
         updatedByAdminId: adminId,
       },
       {
         periodId: periodPrev.periodId,
-        divisionId: divInti.divisionId,
+        divisionId: divBph.divisionId,
         name: "Bima Mahendra (Contoh)",
         position: "Ketua Umum 2024/2025",
         photoId: assetOfficerConsented.assetId,
@@ -472,7 +495,7 @@ async function seed() {
       },
       {
         periodId: periodPrev.periodId,
-        divisionId: divPengmas.divisionId,
+        divisionId: divSosmas.divisionId,
         name: "Laras Wulandari (Contoh)",
         position: "Koordinator DAMBADES 2024",
         photoId: null,
@@ -480,6 +503,22 @@ async function seed() {
         photoConsent: false,
         updatedByAdminId: adminId,
       },
+      // Placeholders until the officers enter real names and portraits in the CMS
+      ...[
+        { div: divKwu, positions: ["Kepala Divisi KWU", "Wakil Kepala Divisi", "Anggota", "Anggota"] },
+        { div: divSosmas, positions: ["Wakil Kepala Divisi", "Anggota", "Anggota"] },
+        { div: divPsdm, positions: ["Wakil Kepala Divisi", "Anggota", "Anggota"] },
+        { div: divKominfo, positions: ["Wakil Kepala Divisi", "Anggota", "Anggota"] },
+      ].flatMap(({ div, positions }) =>
+        positions.map((position) => ({
+          periodId: periodCurr.periodId,
+          divisionId: div.divisionId,
+          name: "Nama Pengurus (Contoh)",
+          position,
+          photoConsent: false,
+          updatedByAdminId: adminId,
+        }))
+      ),
     ]);
   }
 
@@ -497,7 +536,7 @@ async function seed() {
           title: "PHP2D 2020: Pemberdayaan Kampung Surupan",
           slug: "php2d-2020-kampung-surupan",
           publishStatus: "Published",
-          divisionId: divPengmas.divisionId,
+          divisionId: divSosmas.divisionId,
           year: 2020,
           location: "Kampung Surupan, Desa Sukaresmi, Cianjur",
           startDate: "2020-08-10",
@@ -518,7 +557,7 @@ async function seed() {
           title: "DAMBADES 2024: Renovasi Ruang Belajar Madrasah",
           slug: "dambades-2024-renovasi-madrasah",
           publishStatus: "Published",
-          divisionId: divPengmas.divisionId,
+          divisionId: divSosmas.divisionId,
           year: 2024,
           location: "Desa Binaan Banten (Contoh Lokasi)",
           startDate: "2024-06-15",
@@ -539,7 +578,7 @@ async function seed() {
           title: "DAMBADES 2025: Paviliun Literasi & Sanitasi Desa",
           slug: "dambades-2025-paviliun-literasi",
           publishStatus: "Published",
-          divisionId: divPengmas.divisionId,
+          divisionId: divSosmas.divisionId,
           year: 2025,
           location: "Desa Binaan Jawa Barat (Contoh Lokasi)",
           startDate: "2025-05-01",
@@ -560,7 +599,7 @@ async function seed() {
           title: "Kelas Literasi Akhir Pekan 2025",
           slug: "kelas-literasi-akhir-pekan-2025",
           publishStatus: "Published",
-          divisionId: divEdukasi.divisionId,
+          divisionId: divSosmas.divisionId,
           year: 2025,
           location: "Tangerang Selatan & Sekitarnya",
           startDate: "2025-03-08",
@@ -579,7 +618,7 @@ async function seed() {
           title: "Survei Pemetaan Desa Mitra 2026",
           slug: "survei-pemetaan-desa-mitra-2026",
           publishStatus: "Published",
-          divisionId: divPengmas.divisionId,
+          divisionId: divSosmas.divisionId,
           year: 2026,
           location: "Kabupaten Lebak & Bogor (Kandidat)",
           startDate: "2026-02-01",
@@ -598,7 +637,7 @@ async function seed() {
           title: "Rancangan Draf Program Internal (Belum Terbit)",
           slug: "draf-program-internal-2026",
           publishStatus: "Draft",
-          divisionId: divMedkom.divisionId,
+          divisionId: divKominfo.divisionId,
           year: 2026,
           location: "Kampus UPJ Bintaro",
           startDate: "2026-07-01",
@@ -848,7 +887,7 @@ async function seed() {
         title: "Sosialisasi & Pengenalan Relawan DAMBADES 2026",
         slug: "sosialisasi-relawan-dambades-2026",
         publishStatus: "Published",
-        divisionId: divPengmas.divisionId,
+        divisionId: divSosmas.divisionId,
         eventDateTime: plus7,
         location: "Auditorium Universitas Pembangunan Jaya, Bintaro",
         link: "https://example.invalid/daftar-sosialisasi",
@@ -858,7 +897,7 @@ async function seed() {
         title: "Lokakarya Dokumentasi Etis & Pelindungan Data Warga",
         slug: "lokakarya-dokumentasi-etis-2026",
         publishStatus: "Published",
-        divisionId: divMedkom.divisionId,
+        divisionId: divKominfo.divisionId,
         eventDateTime: plus21,
         location: "Ruang Studio B302, Kampus UPJ",
         link: null,
@@ -868,7 +907,7 @@ async function seed() {
         title: "Pameran Foto & Refleksi Lapangan DAMBADES 2025",
         slug: "pameran-foto-refleksi-dambades-2025",
         publishStatus: "Published",
-        divisionId: divMedkom.divisionId,
+        divisionId: divKominfo.divisionId,
         eventDateTime: minus10,
         location: "Plaza Utama Universitas Pembangunan Jaya",
         link: null,
@@ -878,7 +917,7 @@ async function seed() {
         title: "Rapat Kerja Tahunan UKM DAKAURI 2025/2026",
         slug: "rapat-kerja-tahunan-2025-2026",
         publishStatus: "Published",
-        divisionId: divInti.divisionId,
+        divisionId: divBph.divisionId,
         eventDateTime: minus45,
         location: "Kampus UPJ Bintaro",
         link: null,

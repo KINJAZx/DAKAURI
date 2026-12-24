@@ -41,7 +41,7 @@ Visitors open `About Us` to read the profile, history, vision, mission, 5 core v
 
 [Public design](../architecture/02-design-system-motion-3d.md) built on `ARYA` (2026-12-23). Visual approval is pending.
 
-Tentang kami opens with the village and a link to the history. Show the five values, division list and period picker on the reading surface. Keep the initials fallback for missing portraits.
+Tentang kami opens with the village and a link to the history. Show the five values as cards and up to three featured programs beside the history. List the officers inside their division for the chosen period. Show a silhouette when a portrait or its consent is missing.
 
 Use the requested [green and white palette](../architecture/dakauri-colors.html). Flat colour fields carry the terraces and news. Programs, the gallery and impact figures use dark glass stages. Keep articles and forms on white. Confirm the final colors with BKAL UPJ under Q2.
 

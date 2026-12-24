@@ -204,7 +204,7 @@ Carry the same navigation, type, color pairs, spacing and action hierarchy to al
 
 | Route | Reading order and composition | Interaction and fallback |
 | --- | --- | --- |
-| `/about` | White profile surface, history, vision, mission, five values, divisions and Struktur Pengurus | Keep the period picker beside its heading. Stack on narrow screens. Show no portraits without consent. Explain an absent period. |
+| `/about` | Dark stage with history frames, vision and mission panes and five value cards, then a white surface with one glass band per division and its officers | Keep the period picker beside its heading. Stack on narrow screens. Show a silhouette without portrait consent. Explain an absent period or an empty division. |
 | `/programs` | Program, filters on white, featured work on forest green and the results list | Keep filters visible and announce no matches. Offer “Atur ulang filter”. Preserve URL selections when returning from detail. |
 | `/programs/[slug]` | Wide cover, title, location, year, status, problem, activities, sourced impact, progress and permitted albums | Keep a readable text column. Show Direncanakan, Berjalan or Selesai. Omit unavailable media. Return 404 for a private or missing program. |
 | `/documentation` and `/documentation/[id]` | Dark gallery, album covers, photo grid and keyboard lightbox | Show only permitted media with alt text. Suppress an album with no eligible photos. Support arrows, Escape and focus return. |
@@ -277,7 +277,7 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 
 | Element | Built rule |
 | --- | --- |
-| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the three dark Home stages below. Those three share one backdrop, `.stage-flow` in `home.css`: forest with a soft green glow that stays in view while they scroll over it. Keep the sections transparent, because separate backgrounds left dark breaks between them. |
+| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the three dark Home stages and Tentang kami below. They use one backdrop, `.stage-flow` in `stage.css`: forest with a soft green glow that stays in view while they scroll over it. Keep the sections transparent, because separate backgrounds left dark breaks between them. |
 | Heading type | Bricolage Grotesque 800 at 75% width through `posterFont.ts`, for every `h1` to `h4`, big figures and the wordmark. |
 | Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
 | Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
@@ -287,12 +287,15 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
 | Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |
 | Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
+| Tentang kami | Repeats the Home materials on stakeholder request: tilted year frames, two equal glass panes, five glass value cards on a stair and glass division bands on white. Shared rules live in `stage.css`, page rules in `about.css`. |
+| Divisions | `DivisionBand.tsx` reads the short name from the brackets in the division name, as in "Kewirausahaan (KWU)". It picks the object by that short name and uses the village for any other division. |
+| 3D object images | `objectImage.ts` offers a 720 px file beside the full render. After a new render, resize it to 720 px wide as `<name>-720.webp`, WebP quality 82. |
 | Kabar dari lapangan | One white board with the news on the left and the agenda on the right. A dark lead story with an excerpt sits above two mist cards. With one or two stories the cards widen to fill the row. |
 | Agenda | On Home, `AgendaCard` is a leaf card with a large date, the days left in WIB, and icons for time, place and division. `/3d/agenda.webp` rises above its corner. `/agendas` keeps the tear-off `CalendarSheet`. The large date is hidden from assistive technology because the full date follows in text. |
 | Chapter edges on Home | `TerraceEdge` draws rice terrace curves from the dark stages into the white board, and from the board into Ikut ambil bagian. |
-| Navbar | Clear at the top of every public page, then a flat white or forest surface once content scrolls beneath it. It moves away while scrolling down and returns on upward scroll or keyboard focus. |
+| Navbar | No background on any public page, on stakeholder request. It stays at the top of the page and scrolls away with it, because a transparent menu over the content covers text. The footer repeats all eight links. |
 | Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
-| Motion | Hero scroll, diagonal strip, and the impact objects and agenda calendar settling onto their card. The repeated card and section entrances were removed. Reduced motion stays static. |
+| Motion | Hero scroll, diagonal strip, and the impact objects, division objects and agenda calendar settling onto their card. Value cards rise onto their stair. The repeated card and section entrances were removed. Reduced motion stays static. |
 
 ### Typography
 

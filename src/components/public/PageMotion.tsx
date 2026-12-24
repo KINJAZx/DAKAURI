@@ -32,6 +32,25 @@ export function PageMotion({ children }: { children: ReactNode }) {
             .to(".stage-copy", { yPercent: -8 }, 0);
         }
 
+        // Tentang kami: the value cards rise onto their stair and each division object settles onto its card.
+        // Phones use a swipe row, which must not move vertically
+        const deck = el.querySelector(".value-deck");
+        if (deck && matchMedia("(min-width: 600px)").matches) {
+          gsap.from(el.querySelectorAll(".value-card"), {
+            y: 78,
+            stagger: 0.12,
+            ease: "none",
+            scrollTrigger: { trigger: deck, start: "top bottom", end: "top 38%", scrub: 0.55 },
+          });
+        }
+        for (const art of el.querySelectorAll<HTMLElement>(".division-art")) {
+          gsap.from(art, {
+            y: 44,
+            ease: "none",
+            scrollTrigger: { trigger: art.closest(".division-band"), start: "top 98%", end: "top 62%", scrub: 0.5 },
+          });
+        }
+
         const reset = () => {
           if (!stage) return;
           for (const key of ["--pitch", "--turn"]) stage.style.removeProperty(key);

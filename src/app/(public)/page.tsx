@@ -7,6 +7,7 @@ import { AgendaCard } from "@/components/home/AgendaCard";
 import { ImpactBand } from "@/components/home/ImpactBand";
 import { TerraceEdge } from "@/components/public/Motif";
 import { Landscape } from "@/components/home/Landscape";
+import "./stage.css";
 import "./home.css";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +47,7 @@ export default async function HomePage() {
     <HomeMotion intro={intro} landscape={<Landscape />}>
       {/* One backdrop stays in view while these three sections scroll over it */}
       <div className="stage-flow">
-        <section className="home-section program-section" id="program" data-nav-tone="dark">
+        <section className="home-section program-section" id="program">
           <div className="section-line">
             <h2>Program unggulan</h2>
             <Link className="btn btn-dark" href="/programs">
@@ -70,7 +71,7 @@ export default async function HomePage() {
           ))}
         </section>
 
-        <section className="showcase" aria-labelledby="gallery-title" data-nav-tone="dark">
+        <section className="showcase" aria-labelledby="gallery-title">
           <div className="film-stage">
             <div className="film-view" aria-hidden="true">
               <div className="filmstrip">
@@ -105,7 +106,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="home-section impact-section" id="dampak" data-nav-tone="dark">
+        <section className="home-section impact-section" id="dampak">
           <div className="section-line">
             <div>
               <h2>Dampak program</h2>
@@ -130,7 +131,7 @@ export default async function HomePage() {
         <TerraceEdge fills={["#087749", "#1d935a", "#8fd68a", "#ffffff"]} />
       </div>
 
-      <section className="home-section story-section" data-nav-tone="light">
+      <section className="home-section story-section">
         <div className="section-line">
           <h2>Kabar dari lapangan</h2>
           <Link className="btn btn-outline" href="/news">
@@ -166,7 +167,7 @@ export default async function HomePage() {
       <div className="story-end">
         <TerraceEdge fills={["#b9ef98"]} />
       </div>
-      <section className="home-section connect" data-nav-tone="light">
+      <section className="home-section connect">
         <h2>Ikut ambil bagian</h2>
         <p>
           {slogan && slogan !== headline

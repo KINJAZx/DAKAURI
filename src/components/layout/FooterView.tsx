@@ -17,7 +17,7 @@ export function FooterView({ settings }: { settings: FooterSettings }) {
   const hasContact = Boolean(officialEmail || socialMediaLinks.length);
 
   return (
-    <footer className="site-foot" data-nav-tone="dark">
+    <footer className="site-foot">
       <TerraceEdge fills={["#8fd68a", "#1d935a", "#087749", "#032d22"]} />
       <div className="foot-body">
         <div className="foot-top">

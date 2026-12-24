@@ -11,18 +11,22 @@ export function PublicPage({
   action,
   children,
   detail = false,
+  stage = false,
 }: {
   art: Section3DArt;
   intro: ReactNode;
   action?: string;
   children: ReactNode;
   detail?: boolean;
+  /** The content brings its own full-width dark stage, as on Tentang kami. */
+  stage?: boolean;
 }) {
+  const dark = stage || art === "kamera";
   return (
     <PageMotion>
-      <div className="public-page" data-art={art} data-detail={detail}>
-        <div className="page-stage" data-nav-tone="light">
-          <Landscape ground={art === "kamera" ? "#032d22" : "#ffffff"} />
+      <div className="public-page" data-art={art} data-detail={detail} data-stage={stage}>
+        <div className="page-stage">
+          <Landscape ground={dark ? "#032d22" : "#ffffff"} />
           <div className="stage-inner">
             <div className="stage-copy">
               {intro}
@@ -35,12 +39,7 @@ export function PublicPage({
             <Section3DShell art={art} detail={detail} />
           </div>
         </div>
-        <div
-          className="page-content"
-          id="isi"
-          tabIndex={-1}
-          data-nav-tone={art === "kamera" ? "dark" : "light"}
-        >
+        <div className="page-content" id="isi" tabIndex={-1}>
           {children}
         </div>
       </div>

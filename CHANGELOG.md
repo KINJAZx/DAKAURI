@@ -4,6 +4,21 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Navbar without a background on ARYA (2026-12-24)
+
+- The public navbar no longer gets a white or dark green background. It stays at the top of every page and no longer returns in the middle on upward scroll, where it would cover page text.
+
+### Tentang kami rebuilt with the Home cards on ARYA (2026-12-24)
+
+- Tentang kami now uses the glass cards, tilted frames and dark stage from Home. Text sizes follow one scale instead of jumping from very large to small.
+- History shows up to three featured programs by year. Each frame opens its program.
+- Officers appear inside their own division, with a portrait or a silhouette when consent is missing.
+- The sample divisions are now BPH, KWU, Sosmas, PSDM and Kominfo. The old education division became PSDM, and its program moved to Sosmas.
+- Existing databases keep their old division names. Rename them in the CMS and put the short name in brackets.
+- Added two 3D objects, a donation box for Sosmas and a potted plant for PSDM, and smaller object images for phones.
+- Sample officer portraits are now neutral silhouettes.
+- The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/tentang-kami.md) keeps the previews.
+
 ### Footer contacts on ARYA (2026-12-24)
 
 - Instagram and LinkedIn show only their logo in the footer and on Partnership. Screen readers still hear the platform and account name.

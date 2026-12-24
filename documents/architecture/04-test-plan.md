@@ -22,6 +22,37 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
 
+### Navbar without a background, 2026-12-24
+
+Ran on a local production build in headless Chrome on macOS. This replaces the scroll behaviour recorded in earlier navbar checks.
+
+| Check | Result |
+| --- | --- |
+| Nine public pages at 390, 820 and 1366 px, at the top and after scrolling down and up | No background, border or blur. The navbar leaves with the page and never covers content |
+| Publikasi menu, phone menu, Escape | Open and close as before |
+| Keyboard focus on the logo from the middle of a page | The page returns to the top, so the focused link is visible |
+| Type check, ESLint errors, Vitest | 0, 0 and 34 of 34 passed |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+
+### Tentang kami, 2026-12-24
+
+Ran on a local production build with sample data, in headless Chrome on macOS.
+
+| Check | Result |
+| --- | --- |
+| Type check, ESLint errors, Vitest | 0, 0 and 34 of 34 passed, with 6 new tests in `tests/about.test.ts` |
+| Layout from 320 to 2560 px at 12 sizes, and the 2024/2025 period at 3 | No horizontal overflow, no text outside its card or under an object |
+| Long names, 12 officers in one division, a 200-character value | Cards grow and nothing is cut off at 390, 820 and 1366 px |
+| Portrait without consent | Its media address is absent from the HTML |
+| Keyboard, reduced motion, no JavaScript | Frames, periods and the phone swipe row work by keyboard. All content shows in both other modes |
+| Unknown and invalid period | HTTP 404 for both |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile on `/about`, three runs | Performance 91, 96 and 92, other categories 100. LCP 1.8, 1.8 and 2.9 s, CLS 0, 587 KB. The median meets the 2.5 s target, the third run does not |
+| Lighthouse mobile on Home, one run | All categories 100, LCP 1.7 s, CLS 0, 971 KB |
+| Home, Bergabung and Dokumentasi against the previous build | Same layout. Computed styles differ only by text widths under 0.1 px |
+
+Before the smaller object images, `/about` had an LCP of 3.4 s. Safari, Firefox, real devices and screen readers remain pending.
+
 ### Footer, 2026-12-24
 
 | Check | Result |

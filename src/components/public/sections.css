@@ -224,14 +224,7 @@
 .page-content .program-filters {
   background: var(--mist);
 }
-.history {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 5%;
-  padding-block: 30px;
-}
 /* Heading sizes on inner pages: a section, a card in it, a small entry such as a person */
-.history h2,
 .title-section {
   font-size: clamp(38px, 4.4vw, 76px);
 }
@@ -241,10 +234,6 @@
 }
 .title-item {
   font-size: clamp(21px, 1.6vw, 28px);
-}
-.history p {
-  font-size: clamp(16px, 1.28vw, 21px);
-  margin: 0;
 }
 .join-status {
   display: inline-block;
@@ -325,11 +314,6 @@
   .public-page[data-detail="true"] .stage-orbit {
     width: min(74vw, 290px);
   }
-  .history {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-block: 8px;
-  }
   .public-page .btn {
     font-size: 0.875rem;
   }
@@ -384,15 +368,6 @@ html:has(.photo-dialog[open]) {
   }
 }
 
-/* Values are a set, not a sequence: large type, no numbers */
-.value-list {
-  display: grid;
-  gap: 0.28em;
-  margin-bottom: 12px;
-  padding: clamp(28px, 4.5vw, 76px);
-  background: var(--leaf);
-  font-size: clamp(34px, 5vw, 88px);
-}
 .agenda-row {
   display: flex;
   flex-wrap: wrap;
