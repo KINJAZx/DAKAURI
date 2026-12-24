@@ -131,6 +131,9 @@
   font-size: clamp(15px, 1.12vw, 21px);
   line-height: 1.4;
 }
+.seat-name p + p {
+  margin-top: 4px;
+}
 .crew-empty {
   padding: 6px clamp(20px, 2vw, 38px) clamp(24px, 2.2vw, 42px);
   background: #032d22;

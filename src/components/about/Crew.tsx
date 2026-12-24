@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { getPublicOrganizationData } from "@/lib/services/publicData";
-import { boardSeats, isBoard } from "@/lib/crew";
+import { boardSeats, isBoard, splitPosition } from "@/lib/crew";
 import { splitDivisionName } from "@/lib/divisionName";
 import { CrewMembers } from "./CrewMembers";
 import { CrewFigure, Ridge, TeamScene, type CrewPicture } from "./CrewScene";
@@ -20,7 +20,11 @@ function portrait(officers: Officer[]): CrewPicture | null {
   return null;
 }
 
-const nameList = new Intl.ListFormat("id-ID", { type: "conjunction" });
+/** "1. Name" when several numbered officers share a seat, otherwise the name alone. */
+function seatName(officer: Officer, shared: boolean) {
+  const { number } = splitPosition(officer.position);
+  return shared && number ? `${number}. ${officer.name}` : officer.name;
+}
 
 /** One wide stage for the daily board: a sun per position and one ridge in front of everybody. */
 function BoardStage({ division, officers, photos }: { division: Division; officers: Officer[]; photos: Team[] }) {
@@ -43,7 +47,10 @@ function BoardStage({ division, officers, photos }: { division: Division; office
               </div>
               <div className="seat-name">
                 <h4>{seat.title}</h4>
-                <p>{seat.officers.length > 0 ? nameList.format(seat.officers.map((o) => o.name)) : "Nama menyusul"}</p>
+                {seat.officers.map((o) => (
+                  <p key={o.officerId}>{seatName(o, seat.officers.length > 1)}</p>
+                ))}
+                {seat.officers.length === 0 && <p>Nama menyusul</p>}
               </div>
             </li>
           ))}

@@ -57,6 +57,31 @@ describe("Tentang kami (FR-02)", () => {
     expect(seats[2].officers).toHaveLength(0);
   });
 
+  it("joins numbered positions until one of them has its own photo", () => {
+    const people = [
+      { position: "Sekretaris 2" },
+      { position: "Sekretaris 1" },
+      { position: "Ketua Umum 2024/2025" },
+    ];
+    const shared = boardSeats(people, [{ position: "Sekretaris" }]);
+    expect(shared.map((s) => s.title)).toEqual(["Ketua Umum 2024/2025", "Sekretaris"]);
+    expect(shared[1].officers.map((o) => o.position)).toEqual(["Sekretaris 1", "Sekretaris 2"]);
+    expect(shared[1].team).not.toBeNull();
+
+    const alone = boardSeats(people, [{ position: "Sekretaris 2" }, { position: "sekretaris 1" }]);
+    expect(alone.map((s) => s.officers.length)).toEqual([1, 1, 1]);
+    expect(alone.map((s) => s.title)).toEqual(["Ketua Umum 2024/2025", "Sekretaris 1", "Sekretaris 2"]);
+  });
+
+  it("lists both names of a shared seat with their number", () => {
+    const html = render(
+      [bph],
+      [officer(2, { divisionId: 9, position: "Bendahara 2" }), officer(1, { divisionId: 9, position: "Bendahara 1" })],
+      [team({ divisionId: 9, position: "Bendahara" })]
+    );
+    expect(html).toContain("<h4>Bendahara</h4><p>1. Pengurus 1</p><p>2. Pengurus 2</p>");
+  });
+
   it("shows BPH as a stage and every other division as a poster", () => {
     const html = render(
       [bph, sosmas],

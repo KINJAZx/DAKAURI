@@ -359,12 +359,11 @@ async function seed() {
       history:
         "UKM DAKAURI (Dari Kami Untuk Negeri) lahir dari semangat mahasiswa Universitas Pembangunan Jaya untuk membawa ilmu lintas disiplin langsung ke tengah masyarakat desa. Berawal dari inisiatif sosial dan arsitektur kerakyatan, DAKAURI tumbuh menjadi wadah pengabdian berkelanjutan melalui program hibah nasional PHP2D 2020 hingga program tahunan Dakauri Membangun Desa (DAMBADES).",
       vision:
-        "Menjadi unit kegiatan mahasiswa pengabdian masyarakat yang berdampak terukur, transparan, dan berkelanjutan bagi pemberdayaan desa di Indonesia.",
+        "Menjadikan Dakauri sebagai organisasi yang bersifat edukatif, kritis dan dinamis serta sebagai wadah bagi mahasiswa dalam mengembangkan intelektualitas, kreativitas, dan produktivitas dengan menjunjung tinggi nilai-nilai mahasiswa serta kemanusiaan.",
       mission: [
-        "Merancang dan melaksanakan program pemberdayaan fisik maupun edukatif secara partisipatif bersama warga desa.",
-        "Mengukur dan mendokumentasikan setiap capaian dampak sosial dengan sumber data yang dapat dipertanggungjawabkan.",
-        "Membangun jejaring kemitraan terbuka dengan akademisi, mitra CSR, donatur, dan komunitas lokal.",
-        "Menumbuhkan kepemimpinan sosial mahasiswa UPJ yang menjunjung etika, empati, dan pelindungan data warga.",
+        "Mengoptimalkan peran serta fungsi mahasiswa melalui kegiatan-kegiatan yang akan diselenggarakan.",
+        "Menumbuhkembangkan jiwa sosial dan kedisiplinan mahasiswa dalam segala aspek kehidupan.",
+        "Menjalin dan menjaga hubungan baik dengan pihak internal ataupun eksternal.",
       ],
       values: [
         "Gotong Royong Partisipatif",

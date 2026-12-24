@@ -20,6 +20,10 @@ export const metadata: Metadata = {
 
 const patterns = ["year-rings", "year-rays", "year-dots"];
 
+/** Keeps words such as "nilai-nilai" on one line. */
+const keepWhole = (text: string) =>
+  text.split(/(\p{L}+-\p{L}+)/u).map((part, i) => (i % 2 ? <span key={i} className="whole">{part}</span> : part));
+
 export default async function AboutPage({
   searchParams,
 }: {
@@ -79,13 +83,17 @@ export default async function AboutPage({
             <div className="about-aim">
               <section className="glass-pane">
                 <h2>Visi</h2>
-                <p className="poster-type">{profile.vision}</p>
+                <p className="poster-type">
+                  <span>{keepWhole(profile.vision)}</span>
+                </p>
               </section>
               <section className="glass-pane">
                 <h2>Misi</h2>
                 <ul className="poster-type">
                   {profile.mission.map((item, i) => (
-                    <li key={i}>{item}</li>
+                    <li key={i}>
+                      <span>{keepWhole(item)}</span>
+                    </li>
                   ))}
                 </ul>
               </section>

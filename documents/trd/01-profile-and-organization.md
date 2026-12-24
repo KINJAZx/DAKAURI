@@ -35,7 +35,9 @@ Use the village render on About. Render the full profile in HTML so its visibili
 
 `getPublicMilestones` returns the three newest published featured programs, oldest first, for the history frames.
 
-`Crew.tsx` groups officers and team photos by `divisionId`. `boardSeats` in `src/lib/crew.ts` turns BPH officers and photos into one seat per position. People with the same position share a seat.
+`Crew.tsx` groups officers and team photos by `divisionId`. `boardSeats` in `src/lib/crew.ts` turns BPH officers and photos into one seat per position.
+
+People with the same position share a seat. So do numbered positions such as "Sekretaris 1" and "Sekretaris 2", until one of them has its own photo.
 
 Use one live village scene behind the controls and a matching poster. Follow the [3D study](../architecture/dakauri-3d.html) for camera changes and the reflection. Use the matching angle posters for reflection and fallback. The runtime still uses the progressive client boundary.
 

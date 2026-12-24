@@ -296,7 +296,7 @@ The stakeholder asked on 2026-12-23 for a distinctive graphic design without gen
 | Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
 | Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |
 | Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
-| Tentang kami | Repeats the Home materials on stakeholder request: tilted year frames, two equal glass panes, and five glass value cards on a stair. Shared rules live in `stage.css`, page rules in `about.css`. |
+| Tentang kami | Repeats the Home materials on stakeholder request: tilted year frames, two centred glass panes, and five glass value cards on a stair. Shared rules live in `stage.css`, page rules in `about.css`. |
 | Divisions | `Crew.tsx` shows officers cut out of their photo, standing in the hero landscape: a sun disc or giant name behind them, `TerraceEdge` ridges in front. Flat colour only, with no glass, gradients or 3D objects. |
 | Division names | The giant name comes from the brackets in the division name, as in "Kewirausahaan (KWU)". "BPH" gets the wide stage with one sun per position. Heads may cover only the lower part of a name. |
 | Officer photos | A photo that keeps its background fills the poster behind the ridge, and the name moves to the dark area. Without an approved photo the poster shows flat silhouettes. |

@@ -4,10 +4,17 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Visi and misi on ARAE (2026-12-24)
+
+- The profile now carries the vision and the three mission points supplied by the site owner. They replace the earlier draft in the seed and on Tentang kami.
+- Both texts are centred and use the same type size. The vision card is narrower, so neither card keeps a large empty area.
+- Existing databases keep their text. Update it in the CMS profile form.
+
 ### Divisi dan pengurus with team photos on ARAE (2026-12-24)
 
 - Officers now stand in the DAKAURI landscape, cut out of their photo background. They replace the five 3D objects and glass bands in this section.
 - BPH is one wide stage with a sun for each position. KWU, Sosmas, PSDM and Kominfo each have a poster with a giant name behind the team.
+- Numbered positions, such as Sekretaris 1 and 2, share one photo and list both names. A photo for one number gives that officer an own place.
 - Member portraits appear once they are uploaded. Phones show three first, then a button for the rest. Until then a closed list holds the names.
 - Officers add these photos in the CMS under "Foto Tim", with a live preview of size and position.
 - Added the `team_photo` table. Run `npm run db:migrate` before deploying this version.

@@ -10,19 +10,32 @@ function boardRank(position: string) {
   return [1, 0, 2, 3][found] ?? 4;
 }
 
-/** Officers who hold the same position share one seat, and so one photo. */
+/** "Sekretaris 2" is number 2 of "Sekretaris". Years such as 2024/2025 stay part of the title. */
+export function splitPosition(position: string) {
+  const [, title, number] = /^(.*\S)\s+(\d{1,2})$/.exec(position.trim()) ?? [];
+  return title ? { title, number: Number(number) } : { title: position.trim(), number: null };
+}
+
+/**
+ * Officers who hold the same position share one seat, and so one photo.
+ * Numbered positions also share a seat, until one of them gets a photo of its own.
+ */
 export function boardSeats<O extends { position: string }, T extends { position: string }>(officers: O[], photos: T[]) {
+  const placed = photos.filter((t) => t.position.trim());
+  const own = new Set(placed.map((t) => key(t.position)));
   const seats = new Map<string, { title: string; officers: O[]; team: T | null }>();
+  const seatOf = (title: string) => {
+    const seat = seats.get(key(title)) ?? { title, officers: [], team: null };
+    seats.set(key(title), seat);
+    return seat;
+  };
   for (const o of officers) {
-    const seat = seats.get(key(o.position));
-    if (seat) seat.officers.push(o);
-    else seats.set(key(o.position), { title: o.position.trim(), officers: [o], team: null });
+    seatOf(own.has(key(o.position)) ? o.position.trim() : splitPosition(o.position).title).officers.push(o);
   }
-  for (const t of photos) {
-    if (!t.position.trim()) continue;
-    const seat = seats.get(key(t.position));
-    if (seat) seat.team = t;
-    else seats.set(key(t.position), { title: t.position.trim(), officers: [], team: t });
-  }
-  return [...seats.values()].sort((a, b) => boardRank(a.title) - boardRank(b.title));
+  for (const t of placed) seatOf(t.position.trim()).team = t;
+  const number = (position: string) => splitPosition(position).number ?? 0;
+  for (const seat of seats.values()) seat.officers.sort((a, b) => number(a.position) - number(b.position));
+  return [...seats.values()].sort(
+    (a, b) => boardRank(a.title) - boardRank(b.title) || number(a.title) - number(b.title)
+  );
 }

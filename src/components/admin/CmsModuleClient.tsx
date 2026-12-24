@@ -198,7 +198,7 @@ function buildFieldDefs(type: CmsType, refs: RefData): FieldDef[] {
           label: "Jabatan (khusus BPH)",
           kind: "text",
           placeholder: "Sekretaris",
-          helper: "Tulis sama persis dengan jabatan di Daftar Pengurus. Kosongkan untuk foto bersama satu divisi.",
+          helper: "Tulis sama dengan jabatan di Daftar Pengurus. Untuk foto berdua, tulis tanpa nomor, misalnya Sekretaris. Kosongkan untuk foto bersama satu divisi.",
         },
         { name: "photoId", label: "Foto", kind: "select", required: true, options: imgOpts },
         {
