@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { NavigationProgressBar } from "@/components/motion/NavigationProgressBar";
+import { Assistant } from "@/components/assistant/Assistant";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { poster } from "@/app/posterFont";
@@ -18,6 +19,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           {children}
         </main>
         <SiteFooter />
+        <Assistant />
       </div>
     </SmoothScrollProvider>
   );

@@ -4,6 +4,17 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Chatbot Tanya Daka on ARAE (2026-12-24)
+
+- Every public page now has a chat button with the DAKAURI logo at the bottom right. It stays in place while the page scrolls. The CMS does not have it.
+- The panel opens with one large question and a list of five. They leave when the visitor presses one or sends a message.
+- Answers appear after a three-dot typing animation. Steps, dates, figures, contacts and programs each have their own layout.
+- Answers come from published CMS content and are matched in the browser. Messages are not sent or stored, and no paid AI is used.
+- Questions outside DAKAURI get a polite refusal and three topics to choose from.
+- Added `GET /api/v1/public/assistant`. It leaves out drafts, officer names, sample text and form links.
+- The Home hero buttons move left on laptops so the chat button does not cover them.
+- This is new scope outside the SRS (FR-12). Officers and BKAL UPJ still need to approve it. The [plan](documents/plans/chatbot.md) keeps the previews.
+
 ### Navbar without a background on ARYA (2026-12-24)
 
 - The public navbar no longer gets a white or dark green background. It stays at the top of every page and no longer returns in the middle on upward scroll, where it would cover page text.
@@ -17,6 +28,7 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 - Existing databases keep their old division names. Rename them in the CMS and put the short name in brackets.
 - Added two 3D objects, a donation box for Sosmas and a potted plant for PSDM, and smaller object images for phones.
 - Sample officer portraits are now neutral silhouettes.
+- The note about portrait consent under the divisions is gone. The consent rule itself is unchanged.
 - The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/tentang-kami.md) keeps the previews.
 
 ### Footer contacts on ARYA (2026-12-24)

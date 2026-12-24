@@ -1,0 +1,244 @@
+{
+  "about": {
+    "history": "UKM DAKAURI (Dari Kami Untuk Negeri) lahir dari semangat mahasiswa Universitas Pembangunan Jaya untuk membawa ilmu lintas disiplin langsung ke tengah masyarakat desa. Berawal dari inisiatif sosial dan arsitektur kerakyatan, DAKAURI tumbuh menjadi wadah pengabdian berkelanjutan melalui program hibah nasional PHP2D 2020 hingga program tahunan Dakauri Membangun Desa (DAMBADES).",
+    "vision": "Menjadi unit kegiatan mahasiswa pengabdian masyarakat yang berdampak terukur, transparan, dan berkelanjutan bagi pemberdayaan desa di Indonesia.",
+    "mission": [
+      "Merancang dan melaksanakan program pemberdayaan fisik maupun edukatif secara partisipatif bersama warga desa.",
+      "Mengukur dan mendokumentasikan setiap capaian dampak sosial dengan sumber data yang dapat dipertanggungjawabkan.",
+      "Membangun jejaring kemitraan terbuka dengan akademisi, mitra CSR, donatur, dan komunitas lokal.",
+      "Menumbuhkan kepemimpinan sosial mahasiswa UPJ yang menjunjung etika, empati, dan pelindungan data warga."
+    ],
+    "values": [
+      "Gotong Royong Partisipatif",
+      "Kejujuran & Akuntabilitas Data",
+      "Keberlanjutan Ruang & Ekosistem",
+      "Empati & Martabat Warga",
+      "Kolaborasi Lintas Disiplin"
+    ]
+  },
+  "divisions": [
+    {
+      "short": "BPH",
+      "full": "Badan Pengurus Harian",
+      "task": "Mengarahkan strategi organisasi, tata kelola dan kesinambungan antarperiode."
+    },
+    {
+      "short": "KWU",
+      "full": "Kewirausahaan",
+      "task": "Mengelola usaha dan penggalangan dana untuk kegiatan DAKAURI."
+    },
+    {
+      "short": "Sosmas",
+      "full": "Sosial Masyarakat",
+      "task": "Merancang dan menjalankan program pengabdian bersama warga desa."
+    },
+    {
+      "short": "PSDM",
+      "full": "Pengembangan Sumber Daya Mahasiswa",
+      "task": "Merekrut, melatih dan menjaga kekompakan anggota."
+    },
+    {
+      "short": "Kominfo",
+      "full": "Komunikasi dan Informasi",
+      "task": "Mengelola media, dokumentasi dan kabar kegiatan."
+    }
+  ],
+  "programs": [
+    {
+      "title": "Survei Pemetaan Desa Mitra 2026",
+      "slug": "survei-pemetaan-desa-mitra-2026",
+      "year": 2026,
+      "status": "Planned",
+      "location": "Kabupaten Lebak & Bogor (Kandidat)",
+      "summary": "Tahap identifikasi kebutuhan infrastruktur sosial dan kesediaan kolaborasi pemerintah desa untuk siklus DAMBADES 2026.",
+      "featured": false,
+      "metrics": []
+    },
+    {
+      "title": "Kelas Literasi Akhir Pekan 2025",
+      "slug": "kelas-literasi-akhir-pekan-2025",
+      "year": 2025,
+      "status": "In Progress",
+      "location": "Tangerang Selatan & Sekitarnya",
+      "summary": "Pendampingan membaca, bercerita, dan lokakarya seni ramah anak setiap akhir pekan bersama relawan mahasiswa UPJ.",
+      "featured": false,
+      "metrics": []
+    },
+    {
+      "title": "DAMBADES 2025: Paviliun Literasi & Sanitasi Desa",
+      "slug": "dambades-2025-paviliun-literasi",
+      "year": 2025,
+      "status": "In Progress",
+      "location": null,
+      "summary": "Pengembangan ruang baca komunitas modular dan fasilitas cuci tangan layak anak berbasis gotong royong mahasiswa dan warga desa.",
+      "featured": true,
+      "metrics": [
+        {
+          "name": "Koleksi Buku Bacaan Tersalurkan",
+          "value": "450",
+          "unit": "eksemplar"
+        },
+        {
+          "name": "Unit Sarana Sanitasi Layak Anak",
+          "value": "2",
+          "unit": "unit"
+        },
+        {
+          "name": "Relawan Lintas Prodi UPJ",
+          "value": "42",
+          "unit": "mahasiswa"
+        }
+      ]
+    },
+    {
+      "title": "DAMBADES 2024: Renovasi Ruang Belajar Madrasah",
+      "slug": "dambades-2024-renovasi-madrasah",
+      "year": 2024,
+      "status": "Completed",
+      "location": null,
+      "summary": "Program pengabdian tahunan Dakauri Membangun Desa 2024 yang berfokus pada perbaikan plafon ruang kelas madrasah dan kelas literasi kreatif.",
+      "featured": true,
+      "metrics": [
+        {
+          "name": "Ruang Kelas Madrasah Direnovasi",
+          "value": "3",
+          "unit": "ruang kelas"
+        },
+        {
+          "name": "Siswa Peserta Kelas Literasi",
+          "value": "95",
+          "unit": "anak"
+        },
+        {
+          "name": "Jam Kerja Bakti Kolaboratif",
+          "value": "640",
+          "unit": "jam-orang"
+        }
+      ]
+    },
+    {
+      "title": "PHP2D 2020: Pemberdayaan Kampung Surupan",
+      "slug": "php2d-2020-kampung-surupan",
+      "year": 2020,
+      "status": "Completed",
+      "location": "Kampung Surupan, Desa Sukaresmi, Cianjur",
+      "summary": "Program hibah Kemendikbudristek untuk menata fasilitas publik desa, edukasi lingkungan, dan penguatan kapasitas karang taruna lokal.",
+      "featured": true,
+      "metrics": [
+        {
+          "name": "Warga Penerima Manfaat Langsung",
+          "value": "180",
+          "unit": "jiwa"
+        },
+        {
+          "name": "Titik Fasilitas Publik Ditata",
+          "value": "4",
+          "unit": "titik"
+        },
+        {
+          "name": "Relawan Mahasiswa Terlibat",
+          "value": "28",
+          "unit": "mahasiswa"
+        }
+      ]
+    }
+  ],
+  "agendas": [
+    {
+      "title": "Sosialisasi & Pengenalan Relawan DAMBADES 2026",
+      "startsAt": "2026-12-29T14:47:43.859Z",
+      "location": "Auditorium Universitas Pembangunan Jaya, Bintaro"
+    },
+    {
+      "title": "Lokakarya Dokumentasi Etis & Pelindungan Data Warga",
+      "startsAt": "2027-01-12T14:47:43.859Z",
+      "location": "Ruang Studio B302, Kampus UPJ"
+    }
+  ],
+  "news": [
+    {
+      "title": "Paviliun Literasi DAMBADES 2025 Memasuki Tahap Penyelesaian Atap",
+      "slug": "kabar-lapangan-dakauri-edisi-10",
+      "date": "20 November 2026"
+    },
+    {
+      "title": "Kolaborasi Lintas Prodi UPJ dalam Lokakarya Sanitasi Ramah Anak",
+      "slug": "kabar-lapangan-dakauri-edisi-9",
+      "date": "19 November 2026"
+    },
+    {
+      "title": "Rekap Capaian Terverifikasi DAMBADES 2024 di Tiga Ruang Kelas Madrasah",
+      "slug": "kabar-lapangan-dakauri-edisi-8",
+      "date": "18 November 2026"
+    }
+  ],
+  "albums": [
+    {
+      "id": 8,
+      "title": "DAMBADES 2026, hari 6: lomba bersama warga",
+      "date": "2026-07-17",
+      "photos": 1
+    },
+    {
+      "id": 7,
+      "title": "DAMBADES 2026, hari 5: plester dinding dan malam bersama warga",
+      "date": "2026-07-16",
+      "photos": 2
+    },
+    {
+      "id": 6,
+      "title": "DAMBADES 2026, hari 4: gotong royong membangun",
+      "date": "2026-07-15",
+      "photos": 5
+    },
+    {
+      "id": 5,
+      "title": "DAMBADES 2026, hari 3: kelas biopori dan pasangan bata",
+      "date": "2026-07-14",
+      "photos": 6
+    },
+    {
+      "id": 4,
+      "title": "DAMBADES 2026, hari 2: mengukur lahan dan membuat kompos",
+      "date": "2026-07-13",
+      "photos": 7
+    },
+    {
+      "id": 3,
+      "title": "DAMBADES 2026, hari 1: keberangkatan dan malam pembukaan",
+      "date": "2026-07-12",
+      "photos": 3
+    }
+  ],
+  "recruitment": {
+    "open": true,
+    "period": "Open Recruitment Relawan & Pengurus Muda 2026/2027",
+    "requirements": [
+      "Mahasiswa aktif Universitas Pembangunan Jaya dari seluruh program studi (semester 1–6).",
+      "Memiliki komitmen mengikuti kegiatan lapangan dan rapat persiapan.",
+      "Bersedia mematuhi kode etik pengabdian dan pelindungan privasi warga desa."
+    ],
+    "steps": [
+      "Pengisian formulir pendaftaran eksternal.",
+      "Seleksi berkas dan ketertarikan divisi.",
+      "Wawancara ringan bersama pengurus inti.",
+      "Pengumuman dan orientasi lapangan."
+    ]
+  },
+  "contact": {
+    "email": "ukm.dakauri@upj.ac.id",
+    "address": "Gedung Kegiatan Mahasiswa, Universitas Pembangunan Jaya, Jl. Cendrawasih Raya Blok B7/P, Bintaro Jaya, Tangerang Selatan",
+    "socials": [
+      {
+        "platform": "Instagram",
+        "label": "@dakauri.upj",
+        "url": "https://www.instagram.com/dakauri.upj/"
+      },
+      {
+        "platform": "LinkedIn",
+        "label": "UKM DAKAURI UPJ",
+        "url": "https://linkedin.com/company/dakauri-upj"
+      }
+    ]
+  }
+}

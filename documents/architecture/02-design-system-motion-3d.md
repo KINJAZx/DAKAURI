@@ -170,6 +170,15 @@ Space related labels by 8 px and actions by 12 px. Use flat architectural button
 - Publikasi groups Dokumentasi, Berita and Agenda in a solid white dropdown panel. At 1050 px and below, an icon-only two-bar `=` disclosure trigger (no visible "Menu" text, 44 x 44 px target) opens the full navigation panel. Escape restores focus to the summary.
 - Replace glass-bubble capsules with crisp 10 px architectural buttons (`.btn-primary`, `.btn-light`, `.btn-outline`, `.btn-dark`, `.btn-subtle`). Keep focus visible, 44 px touch areas and solid reading surfaces.
 
+### Chatbot Tanya Daka
+
+- A white 64 px button (58 px on phones) with the emblem stays at the bottom right. Its name appears above it on hover or focus. It sits below the header, so an open phone menu covers it.
+- The panel is 412 px wide on laptops and a sheet from the bottom on phones. Its forest head has the terrace ridge and shrinks when a chat starts.
+- The first screen has one leaf-green card with the village and one white list of five questions. Each row aligns an object, a title and a note.
+- An answer is one white card, read top to bottom: status, short text, its data, one button. Agenda items reuse the tear-off calendar.
+- Motion answers an action only, except the three typing dots. It uses the Web Animations API and stops with reduced motion.
+- Surfaces are solid. No glass is used here.
+
 ## 4. Home storyboard and data
 
 Home reads the existing Home and album services together on the server. The original visit counter runs once. No duplicate browser request is needed.

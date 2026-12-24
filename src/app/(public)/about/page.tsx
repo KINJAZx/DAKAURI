@@ -131,7 +131,6 @@ export default async function AboutPage({
             ))}
           </ul>
         )}
-        <p className="crew-note">Potret hanya tampil dengan persetujuan pengurus.</p>
       </section>
     </PublicPage>
   );

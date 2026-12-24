@@ -120,6 +120,12 @@
   gap: 16px 32px;
   margin-top: clamp(20px, 3.2svh, 34px);
 }
+/* Leave the corner to the chat button */
+@media (min-width: 900px) {
+  .hero-foot {
+    padding-right: max(0px, 104px - var(--edge));
+  }
+}
 .hero-foot p {
   font-size: clamp(16px, 1.25vw, 21px);
 }

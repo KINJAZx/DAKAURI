@@ -64,7 +64,7 @@ SRS section 1.1 gives the slogan “Langkah Kecil untuk Membangun Negeri”. Cor
 
 ## 7. Requirements
 
-Priorities follow SRS tables 3.9 to 3.12. FR-11 is a separate proposal. Acceptance targets remain unmeasured.
+Priorities follow SRS tables 3.9 to 3.12. FR-11 and FR-12 are separate proposals. Acceptance targets remain unmeasured.
 
 ### Functional
 
@@ -72,6 +72,7 @@ Priorities follow SRS tables 3.9 to 3.12. FR-11 is a separate proposal. Acceptan
 | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | FR-01 | Show the slogan, sourced impact figures, up to three newest published stories and next agenda. About includes history, vision, mission, five values, divisions and management by period. | Must | With 0, 1, 2 or 5 published stories show 0, 1, 2 or 3 in newest-first order. Show an empty state without an agenda. Selecting a past period returns only its officers. A photo without consent is absent from every public response. |
 | FR-11 | Present smooth scroll-driven transitions and interactive 3D scenes reflecting DAKAURI's community-building work, starting in view for mouse visitors and on first touch on phones, with instant static fallback for reduced motion. | Should (proposed)   | TC-11 checks a stable hero before 3D, reversible motion, keyboard rotation links, automatic offscreen suspension and static reduced-motion fallback. |
+| FR-12 | Offer the chatbot Tanya Daka on every public page. It answers only from published DAKAURI content, refuses other topics politely and sends no message to a server. | Could (proposed) | At least 90% right and at most 2% wrong on 100 questions not used to write its vocabulary. Usable by keyboard and with reduced motion (TC-12). |
 
 ### Non-functional
 
@@ -113,6 +114,7 @@ Home page, interactive 3D hero and motion framework, About Us page, Divisions li
 | Model `Profile` as a single active object and `Period` as historical records. | Keeps past officer archives across yearly handovers.                | Overwriting one static HTML page each year.         |
 | Require an explicit `photoConsent` flag for each officer.                     | Limits exposure of officer photos per NFR-06.       | Showing all officer photos by default.              |
 | Mount 3D scene progressively after SSR hero with a static fallback.           | Targets low LCP and CLS with an accessible fallback.  | Blocking initial paint with a large 3D model bundle.|
+| Match chatbot questions with rules in the browser (FR-12). | Costs nothing to run (NFR-07), keeps messages private and cannot invent facts. | A paid AI model, which understands free wording better but adds a monthly cost and sends messages to a third party. |
 
 ## 12. Open questions and assumptions
 
@@ -122,3 +124,4 @@ Home page, interactive 3D hero and motion framework, About Us page, Divisions li
 | Q2 | Confirm visual identity guidelines and the official domain name. | assumed | Week 3 review | BKAL UPJ & Core Officers | open |
 | Q3 | Confirm the domain budget, renewal owner and campus approval. | assumed | Week 3 budget review | Chair, BKAL and adviser | open |
 | Q4 | File the brief and review the proposed Home composition, mobile menu, motion and static fallback separately from SRS v2.0. | assumed | Week 2 prototype review | Chair and Dev Team | open |
+| Q5 | Approve the chatbot as an addition to SRS v2.0. | The site owner chose option 1 on 2026-12-24. | Prototype review | Core Officers & BKAL UPJ | open |

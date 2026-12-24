@@ -22,6 +22,7 @@ Code review (2026-12-23). Home uses a server-rendered WebP village, progressive 
 | F2  | Serve organization profile, divisions, available periods, and officers filtered by `periodId`.                                  | FR-01          |
 | F3  | Remove `photo` from API responses when `photoConsent` is `false`.                                                               | FR-01, NFR-06  |
 | F4  | Mount progressive 3D hero scene (`@react-three/fiber` v9) and Lenis + GSAP + Motion transitions with Pause toggle and fallback. | FR-11          |
+| F5  | Answer questions about DAKAURI in a lazily loaded chat panel, from one public read of published content. | FR-12 (proposed) |
 | N1  | Render SSR pages with lazy WebP and dynamic client-only 3D to keep LCP <= 2.5 s, CLS <= 0.1, payload <= 2 MB.               | NFR-01         |
 | N2  | Output dynamic metadata, Open Graph tags, `sitemap.xml`, and `robots.txt` via Next.js Metadata API.                             | NFR-05         |
 | N3 | Provide Indonesian UI and messages, two latest stable versions of major browsers, 360 to 1920 px, keyboard access and reduced motion. | NFR-04 |
@@ -60,6 +61,17 @@ Key decisions:
 
 Home SSR and the public route share `getPublicHomeData` in `src/lib/services/publicData.ts`. Preserve the service order. The display limits for markers and figures apply in the view only.
 
+### Chatbot Tanya Daka
+
+`Assistant.tsx` adds the button to the public layout. The panel, its styles and its data load on the first press.
+
+`src/lib/assistant/` matches words, short forms and typing errors to twelve topics, a program or a division. It has three outcomes: answer, ask back or refuse.
+
+- An unknown word without "DAKAURI" in the question makes it ask back, so "nomor telepon PLN" never returns the DAKAURI contact.
+- It remembers the last program or topic for short follow-ups such as "di mana lokasinya?".
+- The chat stays while the visitor moves between pages. A reload or "Mulai dari awal" clears it.
+- Officer names are never answered. The reply links to `/about`, where portrait and period rules apply.
+
 ## 5. Interfaces
 
 Use the [HTTP contract and role matrix](../architecture/05-http-and-access.md) for envelopes, actions and permissions. The [catalog](../architecture/01-system-and-database.md) defines shared types, versions, locks and transaction boundaries.
@@ -72,6 +84,7 @@ Use the [HTTP contract and role matrix](../architecture/05-http-and-access.md) f
 | Table `officer` (owner: CMS)                                        | `officerId` (PK), `periodId` (FK), `divisionId` (FK), `name`, `position`, `photoId` and `photoAlt` (optional), `photoConsent` (BOOL, default false), `updatedAt`, `updatedByAdminId` (FK). |
 | `GET /api/v1/public/home` | Read current profile, published featuredPrograms by year then contentId descending, sourced impactSummary, latestNews ordered by publishDate and contentId descending, and the first future or current published agenda by eventDateTime then contentId. |
 | `GET /api/v1/public/organization?periodId={id}` (owner: Public API) | Defaults to active period when `periodId` is omitted. Returns `profile`, `divisions[]`, `availablePeriods[]`, `selectedPeriodId`, `officers[]` with consent filter.    |
+| `GET /api/v1/public/assistant` | No input. Returns `about`, `divisions[]`, `programs[]`, `agendas[]` (5), `news[]` (3), `albums[]` (6), `recruitment` and `contact`. Omits drafts, officers, sample text, form URL and WhatsApp number. |
 
 Errors:
 
@@ -88,6 +101,7 @@ Errors:
 | No active period | Use highest startYear then highest periodId and log a warning. If no period exists, return selectedPeriodId null and empty officers. |
 | WebGL unsupported or context lost           | Catch error in `ThreeErrorBoundary` and display the static village poster fallback.   |
 | `prefers-reduced-motion: reduce` active     | Disable Lenis smooth wheel, GSAP scrub, and R3F loop; show crisp static composition.      |
+| Chatbot data cannot load | Say so in the chat and offer the same question again. The next question retries the request. |
 
 ## 7. Security and privacy
 

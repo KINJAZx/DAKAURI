@@ -1,8 +1,9 @@
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DivisionBand, splitDivisionName } from "@/components/about/DivisionBand";
+import { DivisionBand } from "@/components/about/DivisionBand";
 import { ValueDeck } from "@/components/about/ValueDeck";
+import { splitDivisionName } from "@/lib/divisionName";
 import { getPublicMilestones } from "@/lib/services/publicData";
 
 type Props = ComponentProps<typeof DivisionBand>;

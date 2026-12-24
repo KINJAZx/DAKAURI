@@ -1,6 +1,6 @@
 import type { SocialMediaLink } from "@/db/schema/inbox";
 
-const logos: Record<string, React.ReactNode> = {
+export const socialLogos: Record<string, React.ReactNode> = {
   instagram: (
     <g fill="none" stroke="currentColor" strokeWidth="2">
       <rect x="2" y="2" width="20" height="20" rx="5.5" />
@@ -22,7 +22,7 @@ export function SocialLinks({ links }: { links: SocialMediaLink[] }) {
   return (
     <ul className="social-links">
       {links.map(({ platform, label, url }, i) => {
-        const logo = logos[platform.trim().toLowerCase()];
+        const logo = socialLogos[platform.trim().toLowerCase()];
         return (
           <li key={`${platform}-${i}`}>
             <a

@@ -31,6 +31,7 @@ GET requires no account. Only published, eligible content and explicitly public 
 | --- | --- | --- |
 | GET `/public/home` | `profile` or null, `impactSummary[]`, `featuredPrograms[]` (published, featured, year then contentId descending, permitted cover or null), `latestNews[]` with 0 to 3 items, `upcomingAgenda` object or null | TRD-01, TRD-02 |
 | GET `/public/organization` | Optional periodId. Return profile, divisions, availablePeriods, selectedPeriodId or null, and officers. Omit unapproved photo fields. | TRD-01 |
+| GET `/public/assistant` | No input. Return the published facts used by the chatbot, without officers, drafts, sample text or form links. The question never reaches the server. | TRD-01 |
 | GET `/public/programs` | Combine divisionId, year, status, isFeatured with AND. Return summaries ordered by year then contentId descending. | TRD-02 |
 | GET `/public/programs/:slug` | Published program, progressNotes, impactMetrics and eligible albums. Metric values are decimal strings. | TRD-02 |
 | GET `/public/albums` and `/public/albums/:id` | List name, date, cover, approved count and optional published program. Detail adds eligible photos. Hide empty albums in both routes. | TRD-03 |

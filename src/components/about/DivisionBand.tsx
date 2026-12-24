@@ -1,5 +1,6 @@
 import { objectImage } from "@/components/public/objectImage";
 import type { getPublicOrganizationData } from "@/lib/services/publicData";
+import { splitDivisionName } from "@/lib/divisionName";
 
 type Data = Extract<Awaited<ReturnType<typeof getPublicOrganizationData>>, { data: unknown }>["data"];
 
@@ -10,12 +11,6 @@ const objects: Record<string, string> = {
   psdm: "tunas",
   kominfo: "kamera",
 };
-
-/** "Kewirausahaan (KWU)" gives KWU and Kewirausahaan. A name without brackets stays whole. */
-export function splitDivisionName(name: string) {
-  const match = name.trim().match(/^(.+?)\s*\(([^()]{1,12})\)$/);
-  return match ? { short: match[2].trim(), full: match[1] } : { short: null, full: name.trim() };
-}
 
 /** One division: its 3D object, its work and a portrait of every officer in the chosen period. */
 export function DivisionBand({

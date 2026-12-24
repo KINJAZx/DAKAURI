@@ -21,6 +21,29 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-09 | FR-09, integration | Verify New, details, filters and counts. Move to In Progress, resolve and reopen. Reject skipped transitions and stale writes. Add and redact a note. Force a failed history insert and verify rollback. Test anonymization in every state, including a 13-month record. Reopening returns 409. |
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
 | TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
+| TC-12 | FR-12, automated and manual | Run the question bank. Ask outside topics, follow-ups and with recruitment closed. Check open, send, reset and close by keyboard, on phones and with reduced motion. Block the data request and retry. |
+
+### Chatbot Tanya Daka, 2026-12-24
+
+Ran on a local production build with sample data, in headless Chrome on macOS.
+
+| Check | Result |
+| --- | --- |
+| Type check, ESLint errors, Vitest | 0, 0 and 41 of 41 passed, with 7 new tests in `tests/assistant.test.ts` |
+| 100 new questions, first run | 90 right, 10 asked back or refused, 0 wrong. This met the target |
+| 40 new questions with outside topics that use DAKAURI words, first run | 29 right and 7 wrong. The rule for unknown words was tightened after this |
+| 40 further new questions, first run after that change | 37 right, 0 wrong. All 20 outside topics were caught |
+| Eight sizes from 320 x 568 to 2560 x 1440 | Panel stays on screen, no horizontal overflow, each question scrolls to the top |
+| axe-core on the first screen and on answers at those sizes | 0 violations |
+| Keyboard | Opens with Enter, closes with Escape, and focus returns to the button |
+| Opening, asking and answering at 1440 px | 60 frames per second, longest frame 17 ms |
+| Page change, wheel over the panel, failed data request | Chat stays, page does not scroll, and the chat offers a retry |
+| Payload at 1440 px | Home 1.97 MB of the 2 MB limit. Opening the panel adds 67 KB |
+| Lighthouse mobile on Home, one run | All categories 100, LCP 1.7 s, CLS 0, 1,246 KB |
+
+The same person wrote the vocabulary and the questions, so real visitors will score lower. Collect real questions before release.
+
+Safari, Firefox, real phones with an open keyboard and screen readers remain pending.
 
 ### Navbar without a background, 2026-12-24
 
