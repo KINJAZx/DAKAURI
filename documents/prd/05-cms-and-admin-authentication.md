@@ -40,6 +40,8 @@ Super Admins also open `Accounts` to create accounts, assign roles, and activate
 
 Officers keep their existing editor and administration screens. Publishing the profile, featured work, news or an agenda updates the corresponding public section. No additional scene editor, manual marker entry or access role is required.
 
+Officers add team photos under "Foto Tim". They choose the period, division and photo, then set the size and position with a live preview.
+
 ## 6. User stories
 
 - As an Editor, I want to save content as a draft and preview it so that I can check for errors before publishing.

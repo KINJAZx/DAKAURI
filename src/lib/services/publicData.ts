@@ -17,6 +17,7 @@ import {
   progressNote,
   recruitment,
   siteSettings,
+  teamPhoto,
 } from "@/db/schema";
 import { buildWhatsappUrl } from "@/lib/labels";
 
@@ -49,7 +50,7 @@ export async function recordAnonymousVisit(routeTemplate: string): Promise<void>
 
 /**
  * Checks whether an approved Image asset currently has AT LEAST ONE eligible public usage
- * (approved officer portrait, published program cover, published news image, or approved photo in published album).
+ * (approved officer portrait or team photo, published program cover, published news image, or approved photo in published album).
  */
 export async function getPubliclyServableImageAsset(assetId: number) {
   const [asset] = await db
@@ -79,6 +80,19 @@ export async function getPubliclyServableImageAsset(assetId: number) {
     )
     .limit(1);
   if (usedByOfficer) return asset;
+
+  const [usedByTeam] = await db
+    .select({ id: teamPhoto.teamPhotoId })
+    .from(teamPhoto)
+    .where(
+      and(
+        eq(teamPhoto.photoId, assetId),
+        eq(teamPhoto.photoConsent, true),
+        sql`length(trim(${teamPhoto.photoAlt})) > 0`
+      )
+    )
+    .limit(1);
+  if (usedByTeam) return asset;
 
   const [usedByProgram] = await db
     .select({ id: program.contentId })
@@ -425,6 +439,43 @@ export async function getPublicOrganizationData(requestedPeriodId?: number | nul
     };
   });
 
+  // The same consent rule for team photos, applied in SQL: a refused photo never reaches the page or the API
+  const teamRows =
+    selectedPeriodId !== null
+      ? await db
+          .select({
+            teamPhotoId: teamPhoto.teamPhotoId,
+            divisionId: teamPhoto.divisionId,
+            position: teamPhoto.position,
+            isCutout: teamPhoto.isCutout,
+            widthPct: teamPhoto.widthPct,
+            offsetX: teamPhoto.offsetX,
+            offsetY: teamPhoto.offsetY,
+            assetId: mediaAsset.assetId,
+            alt: teamPhoto.photoAlt,
+            width: mediaAsset.width,
+            height: mediaAsset.height,
+          })
+          .from(teamPhoto)
+          .innerJoin(mediaAsset, eq(teamPhoto.photoId, mediaAsset.assetId))
+          .where(
+            and(
+              eq(teamPhoto.periodId, selectedPeriodId),
+              eq(teamPhoto.photoConsent, true),
+              sql`length(trim(${teamPhoto.photoAlt})) > 0`,
+              eq(mediaAsset.kind, "Image"),
+              eq(mediaAsset.state, "Ready"),
+              eq(mediaAsset.publicationConsent, true)
+            )
+          )
+          .orderBy(asc(teamPhoto.teamPhotoId))
+      : [];
+  const teamPhotos = teamRows.flatMap(({ assetId, alt, width, height, ...place }) =>
+    width && height
+      ? [{ ...place, photo: { assetId, url: publicMediaUrl(assetId), alt: alt.trim(), width, height } }]
+      : []
+  );
+
   return {
     notFoundPeriod: false as const,
     data: {
@@ -442,6 +493,7 @@ export async function getPublicOrganizationData(requestedPeriodId?: number | nul
       availablePeriods: periodsRows,
       selectedPeriodId,
       officers,
+      teamPhotos,
     },
   };
 }

@@ -419,7 +419,7 @@ async function seed() {
     3
   );
   const divPsdm = await ensureDivision(
-    "Pengembangan Sumber Daya Mahasiswa (PSDM)",
+    "Pengembangan Sumber Daya Manusia (PSDM)",
     "Merekrut, melatih dan menjaga kekompakan anggota.",
     4
   );

@@ -17,6 +17,7 @@ import {
   progressNote,
   recruitment,
   siteSettings,
+  teamPhoto,
 } from "@/db/schema";
 import { recordCmsAudit } from "@/lib/auth/session";
 import { advisoryLockKey } from "@/lib/security/crypto";
@@ -36,6 +37,7 @@ import {
   progressNoteWriteSchema,
   recruitmentWriteSchema,
   siteSettingsWriteSchema,
+  teamPhotoWriteSchema,
 } from "@/lib/validation/schemas";
 
 export const CMS_TYPES = [
@@ -43,6 +45,7 @@ export const CMS_TYPES = [
   "periods",
   "divisions",
   "officers",
+  "team-photos",
   "programs",
   "progress-notes",
   "impact-metrics",
@@ -334,6 +337,13 @@ export async function listCmsItems(type: CmsType) {
           .from(officer)
           .orderBy(desc(officer.periodId), asc(officer.officerId)),
       };
+    case "team-photos":
+      return {
+        items: await db
+          .select()
+          .from(teamPhoto)
+          .orderBy(desc(teamPhoto.periodId), asc(teamPhoto.divisionId), asc(teamPhoto.teamPhotoId)),
+      };
     case "programs":
       return {
         items: await db
@@ -409,6 +419,10 @@ export async function getCmsItemById(type: CmsType, id: number) {
     }
     case "officers": {
       const [r] = await db.select().from(officer).where(eq(officer.officerId, id)).limit(1);
+      return r ?? null;
+    }
+    case "team-photos": {
+      const [r] = await db.select().from(teamPhoto).where(eq(teamPhoto.teamPhotoId, id)).limit(1);
       return r ?? null;
     }
     case "programs": {
@@ -535,6 +549,21 @@ export async function createCmsItem(type: CmsType, rawBody: unknown, adminId: nu
             action: "create",
             entityType: "officers",
             entityId: created.officerId,
+          });
+          return created;
+        }
+        case "team-photos": {
+          const parsed = teamPhotoWriteSchema.parse(rawBody);
+          await assertImageExists(tx, parsed.photoId);
+          const [created] = await tx
+            .insert(teamPhoto)
+            .values({ ...parsed, version: 1, updatedAt: now, updatedByAdminId: adminId })
+            .returning();
+          await recordCmsAudit(tx, {
+            adminId,
+            action: "create",
+            entityType: "team-photos",
+            entityId: created.teamPhotoId,
           });
           return created;
         }
@@ -1024,6 +1053,22 @@ export async function updateCmsItem(type: CmsType, id: number, rawBody: unknown,
           await recordCmsAudit(tx, { adminId, action: "update", entityType: "officers", entityId: id });
           return updated;
         }
+        case "team-photos": {
+          const { version, ...values } = teamPhotoWriteSchema.parse(rawBody);
+          const [existing] = await tx.select().from(teamPhoto).where(eq(teamPhoto.teamPhotoId, id)).for("update");
+          if (!existing) throw new CmsError(404, "NOT_FOUND", "Foto tim tidak ditemukan.");
+          if (version !== existing.version) {
+            throw new CmsError(409, "STALE_VERSION", "Data foto tim telah berubah. Muat ulang.");
+          }
+          await assertImageExists(tx, values.photoId);
+          const [updated] = await tx
+            .update(teamPhoto)
+            .set({ ...values, version: existing.version + 1, updatedAt: now, updatedByAdminId: adminId })
+            .where(eq(teamPhoto.teamPhotoId, id))
+            .returning();
+          await recordCmsAudit(tx, { adminId, action: "update", entityType: "team-photos", entityId: id });
+          return updated;
+        }
         case "programs": {
           const parsed = programWriteSchema.parse(rawBody);
           const [existing] = await tx.select().from(program).where(eq(program.contentId, id)).for("update");
@@ -1309,6 +1354,13 @@ export async function deleteCmsItem(
           if (!existing) throw new CmsError(404, "NOT_FOUND", "Pengurus tidak ditemukan.");
           if (existing.version !== expectedVersion) throw new CmsError(409, "STALE_VERSION", "Versi data usang.");
           await tx.delete(officer).where(eq(officer.officerId, id));
+          break;
+        }
+        case "team-photos": {
+          const [existing] = await tx.select().from(teamPhoto).where(eq(teamPhoto.teamPhotoId, id)).for("update");
+          if (!existing) throw new CmsError(404, "NOT_FOUND", "Foto tim tidak ditemukan.");
+          if (existing.version !== expectedVersion) throw new CmsError(409, "STALE_VERSION", "Versi data usang.");
+          await tx.delete(teamPhoto).where(eq(teamPhoto.teamPhotoId, id));
           break;
         }
         case "programs": {

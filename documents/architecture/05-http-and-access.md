@@ -30,7 +30,7 @@ GET requires no account. Only published, eligible content and explicitly public 
 | Path and method | Request and success contract | Owner |
 | --- | --- | --- |
 | GET `/public/home` | `profile` or null, `impactSummary[]`, `featuredPrograms[]` (published, featured, year then contentId descending, permitted cover or null), `latestNews[]` with 0 to 3 items, `upcomingAgenda` object or null | TRD-01, TRD-02 |
-| GET `/public/organization` | Optional periodId. Return profile, divisions, availablePeriods, selectedPeriodId or null, and officers. Omit unapproved photo fields. | TRD-01 |
+| GET `/public/organization` | Optional periodId. Return profile, divisions, availablePeriods, selectedPeriodId or null, officers and teamPhotos. Omit unapproved photo fields and unapproved team photos. | TRD-01 |
 | GET `/public/assistant` | No input. Return the published facts used by the chatbot, without officers, drafts, sample text or form links. The question never reaches the server. | TRD-01 |
 | GET `/public/programs` | Combine divisionId, year, status, isFeatured with AND. Return summaries ordered by year then contentId descending. | TRD-02 |
 | GET `/public/programs/:slug` | Published program, progressNotes, impactMetrics and eligible albums. Metric values are decimal strings. | TRD-02 |
@@ -125,6 +125,7 @@ For direct edits, show the proposed changes before saving. Confirm every delete.
 | periods | periodId, TRD-01 | Create inactive. Use POST `/admin/periods/:id/activate` with version. Block deletion of active or populated periods. |
 | divisions | divisionId, TRD-01 | Review and save live. Delete only when unused. |
 | officers | officerId, TRD-01 | Review and save by period. Enforce portrait consent on every read. Confirm deletion. |
+| team-photos | teamPhotoId, TRD-01 | Review and save by period. One photo per division, or per position in BPH. Everyone pictured must consent. Confirm deletion. |
 | programs | contentId, TRD-02 | Draft, preview, publish, withdraw and delete. Confirm removal of metrics and notes. Albums survive unlinking. |
 | progress-notes | noteId, TRD-02 | Require programId. Inherit program visibility and preview. Review live writes and deletes. |
 | impact-metrics | metricId, TRD-02 | Same as notes. Prevent breaking a published featured program. |

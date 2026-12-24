@@ -29,7 +29,9 @@ None.
 
 [Public design proposal](../architecture/02-design-system-motion-3d.md) (2026-12-23, assumed).
 
-Scope colors, public header and scroll behavior to the public route group. Read published records through the existing server services. Maintain draft isolation, guarded preview, role enforcement and officer workflows. No new CMS fields or schema changes.
+Scope colors, public header and scroll behavior to the public route group. Read published records through the existing server services. Maintain draft isolation, guarded preview, role enforcement and officer workflows.
+
+The public theme adds no CMS fields. The `team-photos` type is the one later addition, described in [TRD-01](01-profile-and-organization.md).
 
 ```mermaid
 flowchart LR

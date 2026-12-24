@@ -33,7 +33,9 @@ Code review (2026-12-23). Home uses a server-rendered WebP village, progressive 
 
 Use the village render on About. Render the full profile in HTML so its visibility never depends on an entrance animation. Keep period links and #struktur-pengurus clear of the sticky navigation.
 
-`getPublicMilestones` returns the three newest published featured programs, oldest first, for the history frames. The page groups officers by `divisionId`. The portrait consent filter in `getPublicOrganizationData` is unchanged.
+`getPublicMilestones` returns the three newest published featured programs, oldest first, for the history frames.
+
+`Crew.tsx` groups officers and team photos by `divisionId`. `boardSeats` in `src/lib/crew.ts` turns BPH officers and photos into one seat per position. People with the same position share a seat.
 
 Use one live village scene behind the controls and a matching poster. Follow the [3D study](../architecture/dakauri-3d.html) for camera changes and the reflection. Use the matching angle posters for reflection and fallback. The runtime still uses the progressive client boundary.
 
@@ -82,8 +84,9 @@ Use the [HTTP contract and role matrix](../architecture/05-http-and-access.md) f
 | Table `period` (owner: CMS)                                         | `periodId` (PK), `startYear` (INT), `endYear` (INT), `isActive` (BOOL, partial unique index where `true`), `updatedAt`, `updatedByAdminId` (FK).   |
 | Table `division` (owner: CMS)                                       | `divisionId` (PK), `name`, `description`, `displayOrder` (INT), `updatedAt`, `updatedByAdminId` (FK).                                              |
 | Table `officer` (owner: CMS)                                        | `officerId` (PK), `periodId` (FK), `divisionId` (FK), `name`, `position`, `photoId` and `photoAlt` (optional), `photoConsent` (BOOL, default false), `updatedAt`, `updatedByAdminId` (FK). |
+| Table `team_photo` (owner: CMS) | `teamPhotoId` (PK), `periodId`, `divisionId` and `photoId` (FKs), `position` (empty for a whole division), `photoAlt`, `photoConsent` (default false), `isCutout`, `widthPct`, `offsetX`, `offsetY`, `version`. |
 | `GET /api/v1/public/home` | Read current profile, published featuredPrograms by year then contentId descending, sourced impactSummary, latestNews ordered by publishDate and contentId descending, and the first future or current published agenda by eventDateTime then contentId. |
-| `GET /api/v1/public/organization?periodId={id}` (owner: Public API) | Defaults to active period when `periodId` is omitted. Returns `profile`, `divisions[]`, `availablePeriods[]`, `selectedPeriodId`, `officers[]` with consent filter.    |
+| `GET /api/v1/public/organization?periodId={id}` (owner: Public API) | Defaults to active period when `periodId` is omitted. Returns `profile`, `divisions[]`, `availablePeriods[]`, `selectedPeriodId`, `officers[]` and `teamPhotos[]` with consent filter. |
 | `GET /api/v1/public/assistant` | No input. Returns `about`, `divisions[]`, `programs[]`, `agendas[]` (5), `news[]` (3), `albums[]` (6), `recruitment` and `contact`. Omits drafts, officers, sample text, form URL and WhatsApp number. |
 
 Errors:
@@ -107,7 +110,7 @@ Errors:
 
 Apply the [operations rules](../architecture/06-operations.md) for fresh reads, consent, session controls, storage and incident handling.
 
-Public endpoints are read-only and need no authentication. The API returns `photo` only with photoConsent, nonblank photoAlt and a permitted media asset. Omit photo fields otherwise. Do not expose storage identifiers.
+Public endpoints are read-only and need no authentication. The API returns an officer `photo` or a team photo only with photoConsent, nonblank photoAlt and a permitted media asset. Omit photo fields otherwise. Do not expose storage identifiers.
 
 Home, detail pages, metadata, social cards and sitemaps share publication and consent checks. Each canvas loads in a Client Component with ThreeErrorBoundary, automatic offscreen suspension and static fallback.
 

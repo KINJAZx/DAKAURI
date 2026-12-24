@@ -32,7 +32,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
             .to(".stage-copy", { yPercent: -8 }, 0);
         }
 
-        // Tentang kami: the value cards rise onto their stair and each division object settles onto its card.
+        // Tentang kami: the value cards rise onto their stair and each team rises from behind its ridge.
         // Phones use a swipe row, which must not move vertically
         const deck = el.querySelector(".value-deck");
         if (deck && matchMedia("(min-width: 600px)").matches) {
@@ -43,11 +43,11 @@ export function PageMotion({ children }: { children: ReactNode }) {
             scrollTrigger: { trigger: deck, start: "top bottom", end: "top 38%", scrub: 0.55 },
           });
         }
-        for (const art of el.querySelectorAll<HTMLElement>(".division-art")) {
-          gsap.from(art, {
-            y: 44,
+        for (const figure of el.querySelectorAll<HTMLElement>(".crew-figure")) {
+          gsap.from(figure, {
+            yPercent: 9,
             ease: "none",
-            scrollTrigger: { trigger: art.closest(".division-band"), start: "top 98%", end: "top 62%", scrub: 0.5 },
+            scrollTrigger: { trigger: figure.parentElement, start: "top 96%", end: "top 45%", scrub: 0.5 },
           });
         }
 

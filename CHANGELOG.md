@@ -4,6 +4,17 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Divisi dan pengurus with team photos on ARAE (2026-12-24)
+
+- Officers now stand in the DAKAURI landscape, cut out of their photo background. They replace the five 3D objects and glass bands in this section.
+- BPH is one wide stage with a sun for each position. KWU, Sosmas, PSDM and Kominfo each have a poster with a giant name behind the team.
+- Member portraits appear once they are uploaded. Phones show three first, then a button for the rest. Until then a closed list holds the names.
+- Officers add these photos in the CMS under "Foto Tim", with a live preview of size and position.
+- Added the `team_photo` table. Run `npm run db:migrate` before deploying this version.
+- A team photo stays private until its consent box is checked. Revoking the media asset hides it everywhere.
+- The sample PSDM division now reads "Pengembangan Sumber Daya Manusia", as on the DAKAURI Instagram account. Officers still need to confirm it.
+- The repository holds no officer photos or real names. The [plan](documents/plans/divisi-dan-pengurus.md) explains where the previews are.
+
 ### Chatbot Tanya Daka on ARAE (2026-12-24)
 
 - Every public page now has a chat button with the DAKAURI logo at the bottom right. It stays in place while the page scrolls. The CMS does not have it.

@@ -2,7 +2,7 @@
 
 Status: proposed · Last updated: 2026-12-22
 
-Source: SRS tables 3.9 to 3.10 and figures 3.5 to 3.13, TRD-01 to TRD-05. First Drizzle migration generated at `drizzle/0000_broad_lake.sql` and applied to local PostgreSQL 14.20 (`ran (2026-12-22)`).
+Source: SRS tables 3.9 to 3.10 and figures 3.5 to 3.13, TRD-01 to TRD-05. First Drizzle migration generated at `drizzle/0000_broad_lake.sql` and applied to local PostgreSQL 14.20 (`ran (2026-12-22)`). `drizzle/0001_team_photo.sql` adds team photos (`ran (2026-12-24)`).
 
 ## Storage conventions
 
@@ -28,6 +28,8 @@ erDiagram
     admin o|--o{ status_history : records
     period ||--o{ officer : groups
     division ||--o{ officer : assigns
+    period ||--o{ team_photo : groups
+    division ||--o{ team_photo : shows
     division ||--o{ program : runs
     division ||--o{ agenda : schedules
     program ||--o{ progress_note : tracks
@@ -36,6 +38,7 @@ erDiagram
     album ||--o{ photo : contains
     inbox_message ||--o{ status_history : records
     media_asset o|--o{ officer : portrait
+    media_asset ||--o{ team_photo : pictures
     media_asset o|--o{ program : cover
     media_asset o|--o{ news : illustrates
     media_asset ||--o{ photo : supplies
@@ -67,6 +70,7 @@ Zero children are allowed while drafting. Publication rules below enforce minimu
 | 17 | `status_history` | history_id PK, message_id FK CASCADE, optional admin_id FK RESTRICT. Require actor_kind Admin with admin_id or System without it. Index message_id, timestamp and history_id. |
 | 18 | `download_file` | Singleton. Unique asset_id FK to approved PDF, file_name and size_bytes in 1 to 10000000. Treat replacement as one atomic swap. |
 | 19 | `site_settings` | Singleton. Store WhatsApp number, template, official email, social_media_links JSONB array and address. Permit only validated HTTPS social destinations. |
+| 20 | `team_photo` | team_photo_id PK, period_id, division_id and photo_id FKs RESTRICT. Unique period, division and lowercase position; an empty position means the whole division. photo_alt required, photo_consent defaults false. Display values: is_cutout, width_pct from 30 to 140, offset_x and offset_y from -50 to 50. Revoking the media asset also clears photo_consent. |
 
 ## Supporting tables proposed for implementation
 

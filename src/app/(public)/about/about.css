@@ -284,114 +284,6 @@
   color: var(--muted);
   font-size: 15px;
 }
-.division-list {
-  display: grid;
-  gap: clamp(38px, 3.3vw, 66px);
-}
-.division-band {
-  --hue: #248c62;
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(18px, 2vw, 44px);
-  align-items: center;
-  padding: clamp(18px, 1.8vw, 38px);
-  border: 1px solid #ffffff80;
-  border-radius: 28px;
-  background:
-    radial-gradient(ellipse 22% 80% at 12% 0, #ffffff3a, transparent),
-    linear-gradient(100deg, var(--hue), #0a4a39 42%, #063d31 78%);
-  box-shadow:
-    inset 0 2px 8px #ffffff40,
-    0 18px 30px -22px #032d2299;
-  color: #fff;
-}
-.division-band:nth-child(5n + 2) {
-  --hue: #719c44;
-}
-.division-band:nth-child(5n + 3) {
-  --hue: #137d82;
-}
-.division-band:nth-child(5n + 4) {
-  --hue: #4a9440;
-}
-.division-band:nth-child(5n + 5) {
-  --hue: #0f7a5a;
-}
-.division-about {
-  display: grid;
-  grid-template-columns: 44% minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(12px, 1.4vw, 30px);
-}
-.division-art {
-  width: 124%;
-  max-width: none;
-  height: auto;
-  margin: -34% -12% -12%;
-  filter: drop-shadow(0 20px 16px #01191080);
-  pointer-events: none;
-}
-.division-band h3 {
-  font-size: clamp(38px, 3.5vw, 68px);
-  line-height: 0.92;
-}
-.division-band h3[data-long="true"] {
-  font-size: clamp(27px, 2.2vw, 44px);
-}
-.division-full {
-  margin-top: 8px;
-  font-size: clamp(19px, 1.5vw, 29px);
-  line-height: 1.1;
-}
-.division-job {
-  margin-top: clamp(10px, 0.9vw, 18px);
-  color: var(--mist);
-  font-size: clamp(16px, 1.18vw, 22px);
-  line-height: 1.45;
-}
-.division-empty {
-  font-size: clamp(16px, 1.18vw, 22px);
-}
-.officer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 1.6vw, 32px) clamp(10px, 1.1vw, 22px);
-}
-.officer-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 0.86;
-  border: 1px solid #ffffff70;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 50% 34%, #ffffff57, transparent 62%),
-    linear-gradient(170deg, var(--hue), #0a4a39);
-  fill: #e8faf1e0;
-  object-fit: cover;
-}
-.officer-grid h4 {
-  margin-top: 10px;
-  font-size: clamp(19px, 1.5vw, 29px);
-  line-height: 1.05;
-}
-.officer-grid p {
-  margin-top: 3px;
-  color: var(--mist);
-  font-size: clamp(16px, 1.1vw, 21px);
-  line-height: 1.3;
-}
-/* One or two officers: the name stands beside the portrait, so the card has no empty half */
-.officer-grid[data-few="true"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.officer-grid[data-few="true"] li {
-  display: grid;
-  grid-template-columns: 47% minmax(0, 1fr);
-  gap: clamp(12px, 1.2vw, 24px);
-  align-items: end;
-}
 
 @media (max-width: 1000px) {
   .about-past {
@@ -422,19 +314,6 @@
   }
   .value-face h3 {
     font-size: clamp(24px, 3.3vw, 34px);
-  }
-  .division-band {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .division-about {
-    grid-template-columns: 24% minmax(0, 1fr);
-    column-gap: 20px;
-  }
-  .division-art {
-    margin: -42% -12% 2%;
-  }
-  .division-band h3 {
-    font-size: 44px;
   }
 }
 @media (max-width: 800px) {
@@ -480,56 +359,5 @@
   }
   .value-face h3 {
     font-size: 30px;
-  }
-  /* The object fills the top right corner, so the hue and the light move there and the text stays on dark green */
-  .division-list {
-    gap: 46px;
-  }
-  .division-band {
-    padding: 20px;
-    background:
-      radial-gradient(circle 34vw at 80% 18vw, #ffffff30, transparent),
-      radial-gradient(ellipse 84vw 74vw at 100% 0, var(--hue), #0a4a39 74%, #063d31 130%);
-  }
-  .division-about {
-    display: block;
-  }
-  .division-art {
-    position: absolute;
-    top: -34px;
-    right: -6px;
-    width: 41vw;
-    margin: 0;
-  }
-  .division-band h3 {
-    max-width: 56%;
-    font-size: clamp(38px, 11.6vw, 50px);
-  }
-  .division-full {
-    max-width: 57%;
-    min-height: 2.2em;
-    font-size: 18px;
-  }
-  .division-job {
-    margin-top: 14px;
-  }
-  .officer-grid:nth-child(n) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
-  }
-  .officer-photo {
-    aspect-ratio: 1;
-  }
-  .officer-grid[data-few="true"] li {
-    display: block;
-  }
-}
-@media (max-width: 379px) {
-  .division-full {
-    max-width: 60%;
-    font-size: 17px;
-  }
-  .division-art {
-    width: 36vw;
   }
 }

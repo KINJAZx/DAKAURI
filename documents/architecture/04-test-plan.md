@@ -45,6 +45,25 @@ The same person wrote the vocabulary and the questions, so real visitors will sc
 
 Safari, Firefox, real phones with an open keyboard and screen readers remain pending.
 
+### Divisi dan pengurus with team photos, 2026-12-24
+
+Ran on a local production build in headless Chrome on macOS. The photos are temporary crops kept on one computer, not in the repository.
+
+| Check | Result |
+| --- | --- |
+| Type check, ESLint errors, Vitest | 0, 0 and 44 of 44 passed. TC-04 now covers team photos |
+| Consent | A photo without consent is absent from the API and its media address returns 404. Revoking the asset removes it at once |
+| CMS rules | A second photo for the same place and a stale version return 409. Transparency survives the upload |
+| Nine views from 320 to 2560 px, with the older period | No horizontal overflow, no console errors, 0 axe-core violations in this section |
+| States | Team photo, photo with its background, silhouettes and member portraits were viewed at 390 and 1440 px |
+| Member button on phones | Enter opens the full list and closes it again, and the button reports its state |
+| Reduced motion and no JavaScript | Teams stay still. The server HTML holds every photo and shows all members |
+| CMS form | The live preview follows the size and position sliders in a signed-in session |
+| Lighthouse mobile on `/about`, two runs | All categories 100 both times. LCP 1.7 s, CLS 0, 752 KB |
+| Home payload at 1440 px | 1.97 MB of the 2 MB limit, unchanged |
+
+Safari, Firefox, real phones and screen readers remain pending. The original photos and the consent of everyone in them are also pending.
+
 ### Navbar without a background, 2026-12-24
 
 Ran on a local production build in headless Chrome on macOS. This replaces the scroll behaviour recorded in earlier navbar checks.

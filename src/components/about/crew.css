@@ -1,0 +1,419 @@
+/* Divisi dan pengurus: the officers stand in the hero landscape. Flat colour only, no gradient, glass or shadow.
+   Also loaded by the CMS preview, so colours are literal and nothing depends on the public layout. */
+.crew {
+  display: grid;
+  gap: clamp(14px, 1.5vw, 28px);
+}
+.crew ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.crew-board, .crew-team) {
+  overflow: hidden;
+  border-radius: 28px;
+  color: #fff;
+}
+:is(.seat, .team-scene) {
+  position: relative;
+}
+:is(.seat, .team-scene) .terrace-edge {
+  position: absolute;
+  z-index: 2;
+  bottom: -1px;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+}
+/* --u is one percent of the seat or poster. Size and place come from the CMS in the same unit */
+.crew-figure {
+  position: absolute;
+  bottom: calc(var(--y) * var(--u));
+  left: calc(50% + (var(--x) - var(--w) / 2) * var(--u));
+  width: calc(var(--w) * var(--u));
+  max-width: none;
+  height: auto;
+}
+.crew-shape {
+  position: absolute;
+  bottom: calc(14 * var(--u));
+  left: calc(50% - 35 * var(--u));
+  width: calc(70 * var(--u));
+  fill: #087749;
+}
+.team-scene .crew-shape {
+  bottom: calc(9 * var(--u));
+  left: calc(50% - 36 * var(--u));
+  width: calc(72 * var(--u));
+}
+.crew-team:nth-child(n) .crew-shape {
+  fill: color-mix(in srgb, var(--field) 55%, #032d22);
+}
+
+/* BPH */
+.crew-board {
+  position: relative;
+  container-type: inline-size;
+  background: #064532;
+}
+.board-head {
+  position: absolute;
+  z-index: 3;
+  inset: clamp(20px, 2.1vw, 40px) clamp(20px, 2.2vw, 42px) auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+.crew-board h3 {
+  font-size: clamp(34px, 3.6vw, 68px);
+  line-height: 0.95;
+}
+.board-head p {
+  max-width: 34ch;
+  color: #d5f0df;
+  font-size: clamp(16px, 1.12vw, 21px);
+  line-height: 1.45;
+}
+.crew-board > ul {
+  --u: min(0.25cqw, 1cqw / var(--seats));
+  display: grid;
+  grid-template-columns: repeat(var(--seats), minmax(0, 1fr));
+}
+.crew-board li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.seat {
+  height: calc(171 * var(--u));
+}
+.seat::before {
+  position: absolute;
+  bottom: calc(22 * var(--u));
+  left: calc(50% - 47 * var(--u));
+  width: calc(94 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b9ef98;
+  content: "";
+}
+.seat .crew-full {
+  position: absolute;
+  bottom: calc(22 * var(--u));
+  left: calc(50% - 47 * var(--u));
+  width: calc(94 * var(--u));
+  height: calc(94 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* One ridge crosses the whole row: the first seat draws it for its neighbours */
+.seat .terrace-edge {
+  display: none;
+  width: calc(var(--row, var(--seats)) * 100%);
+  height: calc(38 * var(--u));
+}
+.crew-board li:first-child .terrace-edge {
+  display: block;
+}
+.seat-name {
+  position: relative;
+  z-index: 3;
+  padding: 0 clamp(10px, 1.6vw, 30px) clamp(24px, 2.2vw, 42px);
+  background: #032d22;
+  text-align: center;
+}
+.crew-board h4 {
+  font-size: clamp(23px, 2.1vw, 40px);
+  line-height: 1;
+}
+.seat-name p {
+  margin-top: 8px;
+  color: #d5f0df;
+  font-size: clamp(15px, 1.12vw, 21px);
+  line-height: 1.4;
+}
+.crew-empty {
+  padding: 6px clamp(20px, 2vw, 38px) clamp(24px, 2.2vw, 42px);
+  background: #032d22;
+  color: #d5f0df;
+  font-size: clamp(16px, 1.12vw, 21px);
+}
+.crew-board > .crew-empty {
+  padding-top: clamp(110px, 11vw, 200px);
+}
+
+/* Divisi. Light and dark fields cross, so four posters read as one set */
+.crew-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 28px);
+}
+.crew-team {
+  --field: #b9ef98;
+  --ink: #064532;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  /* The top strip keeps dark green out of the rounded corners */
+  background: linear-gradient(var(--field) 60px, #032d22 60px);
+}
+.crew-team:nth-child(4n + 2),
+.crew-team:nth-child(4n + 3) {
+  --field: #17885a;
+  --ink: #b9ef98;
+}
+.team-scene {
+  --u: 1cqw;
+  overflow: hidden;
+  aspect-ratio: 660 / 500;
+  background: var(--field);
+}
+.team-scene h3 {
+  position: absolute;
+  top: calc(3.2 * var(--u));
+  right: 0;
+  left: 0;
+  color: var(--ink);
+  font-size: calc(var(--name) * var(--u));
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-align: center;
+}
+.team-scene .terrace-edge {
+  width: 100%;
+  height: 21%;
+}
+/* The right poster mirrors its ridge, so both curves meet at the gap */
+.crew-team:nth-child(even) .terrace-edge {
+  transform: scaleX(-1);
+}
+.team-scene .crew-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A photo with its background fills the scene, so the name moves to the dark ground */
+.team-scene[data-full="true"] {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  background: #032d22;
+}
+.team-scene[data-full="true"] .crew-full {
+  position: static;
+  order: -2;
+  height: auto;
+  aspect-ratio: 660 / 440;
+}
+.team-scene[data-full="true"] .terrace-edge {
+  position: static;
+  order: -1;
+  height: calc(16 * var(--u));
+  margin-top: calc(-15 * var(--u));
+}
+.team-scene[data-full="true"] h3 {
+  position: static;
+  padding: 0 clamp(20px, 2vw, 38px) 8px;
+  color: #b9ef98;
+  font-size: calc(min(var(--name), 17) * var(--u));
+  text-align: left;
+}
+.team-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px 24px;
+  padding: 6px clamp(20px, 2vw, 38px) clamp(24px, 2.1vw, 40px);
+}
+.team-info .poster-type {
+  min-height: 2.1em;
+  font-size: clamp(22px, 1.75vw, 34px);
+  line-height: 1.05;
+}
+.team-info p:last-child {
+  color: #d5f0df;
+  font-size: clamp(16px, 1.12vw, 21px);
+  line-height: 1.45;
+}
+.team-info p:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Members */
+.crew-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 12px;
+  padding: 0 clamp(20px, 2vw, 38px) clamp(26px, 2.3vw, 44px) !important;
+}
+.crew-members li {
+  width: calc((100% - 48px) / 5);
+  text-align: center;
+}
+.crew-members :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b9ef98;
+  fill: #064532;
+  object-fit: cover;
+}
+:is(.crew-members, .crew-names) :is(b, span) {
+  display: block;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.crew-members b {
+  margin-top: 10px;
+}
+:is(.crew-members, .crew-names) b {
+  font-size: clamp(15px, 1.04vw, 19px);
+  font-weight: 600;
+}
+:is(.crew-members, .crew-names) span {
+  margin-top: 2px;
+  color: #d5f0df;
+  font-size: clamp(14px, 0.98vw, 18px);
+}
+.crew-more {
+  display: none;
+}
+.crew-names {
+  margin: 0 clamp(20px, 2vw, 38px) 8px;
+  border-top: 1px solid #ffffff38;
+}
+.crew-names summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: clamp(16px, 1.12vw, 21px);
+  font-weight: 600;
+  list-style: none;
+}
+.crew-names summary::-webkit-details-marker {
+  display: none;
+}
+.crew-names summary::after {
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0 0;
+  border: solid #b9ef98;
+  border-width: 0 2px 2px 0;
+  content: "";
+  rotate: 45deg;
+}
+.crew-names[open] summary::after {
+  margin-top: 6px;
+  rotate: 225deg;
+}
+.crew-names ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  padding: 4px 0 12px;
+}
+:is(.crew-names summary, .crew-more):focus-visible {
+  outline: 3px solid #b9ef98;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .board-head p {
+    display: none;
+  }
+  .team-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .team-info .poster-type {
+    min-height: 0;
+  }
+  /* Five or more positions need the phone layout sooner */
+  .crew-board > ul[data-many="true"] {
+    --u: 0.5cqw;
+    --row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  :is(.crew-board, .crew-team) {
+    border-radius: 22px;
+  }
+  .crew-teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crew-team:nth-child(4n + 3) {
+    --field: #b9ef98;
+    --ink: #064532;
+  }
+  .crew-team:nth-child(4n + 4) {
+    --field: #17885a;
+    --ink: #b9ef98;
+  }
+  .crew-board > ul:nth-child(n) {
+    --u: 0.5cqw;
+    --row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Both rows sit on the darkest green, so no colour edge runs between them */
+  .crew-board {
+    background: #032d22;
+  }
+  .board-head {
+    position: static;
+    padding: 22px 20px 6px;
+  }
+  .crew-board > .crew-empty {
+    padding-top: 12px;
+  }
+  .seat {
+    height: calc(128 * var(--u));
+  }
+  .seat .crew-figure {
+    bottom: calc((var(--y) - 3) * var(--u));
+  }
+  .seat-name {
+    padding: 0 10px 22px;
+  }
+  .crew-members li {
+    width: calc((100% - 24px) / 3);
+  }
+  .crew-members[data-open="false"] li:nth-child(n + 4) {
+    display: none;
+  }
+  .crew-more {
+    display: block;
+    min-height: 46px;
+    margin: 0 20px 24px;
+    border: 1px solid #ffffff7a;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+  }
+  .crew-members:has(+ .crew-more) {
+    padding-bottom: 20px !important;
+  }
+}
+/* Two seats per row: every odd seat draws the ridge for its pair, and a last single seat takes the full row */
+@media (max-width: 699px) {
+  .crew-board li:nth-child(odd) .terrace-edge {
+    display: block;
+  }
+  .crew-board li:nth-child(odd):last-child {
+    --row: 1;
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 700px) and (max-width: 1000px) {
+  .crew-board [data-many="true"] li:nth-child(odd) .terrace-edge {
+    display: block;
+  }
+  .crew-board [data-many="true"] li:nth-child(odd):last-child {
+    --row: 1;
+    grid-column: 1 / -1;
+  }
+}

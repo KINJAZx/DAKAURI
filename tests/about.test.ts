@@ -1,29 +1,39 @@
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DivisionBand } from "@/components/about/DivisionBand";
+import { Crew } from "@/components/about/Crew";
 import { ValueDeck } from "@/components/about/ValueDeck";
+import { boardSeats } from "@/lib/crew";
 import { splitDivisionName } from "@/lib/divisionName";
 import { getPublicMilestones } from "@/lib/services/publicData";
 
-type Props = ComponentProps<typeof DivisionBand>;
+type Props = ComponentProps<typeof Crew>;
 
-const officer = (officerId: number, photo = false) => ({
+const sosmas = { divisionId: 1, name: "Sosial Masyarakat (Sosmas)", description: "Tugas divisi", displayOrder: 2 };
+const bph = { divisionId: 9, name: "Badan Pengurus Harian (BPH)", description: "Tugas BPH", displayOrder: 1 };
+
+const officer = (officerId: number, extra: object = {}) => ({
   officerId,
   divisionId: 1,
-  divisionName: "Sosial Masyarakat (Sosmas)",
   name: `Pengurus ${officerId}`,
   position: "Anggota",
-  ...(photo ? { photo: { url: "/p.webp", alt: `Potret ${officerId}`, width: 860, height: 1000 } } : {}),
+  ...extra,
+});
+const portrait = { photo: { url: "/p.webp", alt: "Potret", width: 860, height: 1000 } };
+const team = (extra: object = {}) => ({
+  teamPhotoId: 1,
+  divisionId: 1,
+  position: "",
+  isCutout: true,
+  widthPct: 80,
+  offsetX: 0,
+  offsetY: -12,
+  photo: { assetId: 1, url: "/tim.webp", alt: "Tim", width: 1200, height: 900 },
+  ...extra,
 });
 
-const render = (name: string, officers: unknown[]) =>
-  renderToStaticMarkup(
-    createElement(DivisionBand, {
-      division: { divisionId: 1, name, description: "Tugas divisi", displayOrder: 1 },
-      officers: officers as Props["officers"],
-    })
-  );
+const render = (divisions: unknown[], officers: unknown[] = [], teamPhotos: unknown[] = []) =>
+  renderToStaticMarkup(createElement(Crew, { divisions, officers, teamPhotos } as Props));
 
 describe("Tentang kami (FR-02)", () => {
   it("reads the short division name from the brackets", () => {
@@ -31,24 +41,55 @@ describe("Tentang kami (FR-02)", () => {
     expect(splitDivisionName("Riset")).toEqual({ short: null, full: "Riset" });
   });
 
-  it("gives each division its own object and a new division the fallback", () => {
-    const objects = { BPH: "kabar", KWU: "usaha", Sosmas: "peduli", PSDM: "tunas", Kominfo: "kamera" };
-    for (const [short, object] of Object.entries(objects)) {
-      expect(render(`Nama (${short})`, [])).toContain(`/3d/${object}.webp`);
-    }
-    expect(render("Riset", [])).toContain("/3d/desa.webp");
+  it("puts officers with the same position on one seat, leaders first", () => {
+    const seats = boardSeats(
+      [
+        { position: "Bendahara", name: "A" },
+        { position: "Wakil Ketua Umum", name: "B" },
+        { position: "bendahara ", name: "C" },
+        { position: "Ketua Umum", name: "D" },
+      ],
+      [{ position: "Sekretaris" }, { position: "BENDAHARA" }, { position: "" }]
+    );
+    expect(seats.map((s) => s.title)).toEqual(["Ketua Umum", "Wakil Ketua Umum", "Sekretaris", "Bendahara"]);
+    expect(seats[3].officers).toHaveLength(2);
+    expect(seats[3].team).toEqual({ position: "BENDAHARA" });
+    expect(seats[2].officers).toHaveLength(0);
   });
 
-  it("shows a portrait only when the service sends one, else a silhouette", () => {
-    const html = render("Sosial Masyarakat (Sosmas)", [officer(1, true), officer(2), officer(3)]);
-    expect(html).toContain('alt="Potret 1"');
-    expect(html.match(/<svg/g)).toHaveLength(2);
+  it("shows BPH as a stage and every other division as a poster", () => {
+    const html = render(
+      [bph, sosmas],
+      [officer(1, { divisionId: 9, position: "Ketua Umum" })],
+      [team({ divisionId: 9, position: "Ketua Umum", photo: { ...team().photo, url: "/ketua.webp" } }), team()]
+    );
+    expect(html.match(/class="crew-board"/g)).toHaveLength(1);
+    expect(html.match(/class="crew-team"/g)).toHaveLength(1);
+    expect(html).toContain('src="/ketua.webp"');
+    expect(html).toContain('src="/tim.webp"');
+    expect(html).toContain("--w:80;--x:0;--y:-12");
+    expect(html).not.toContain("/3d/");
+  });
+
+  it("uses a silhouette without a photo and keeps the names in a list", () => {
+    const html = render([sosmas], [officer(1), officer(2)]);
+    expect(html).toContain('class="crew-shape"');
+    expect(html).toContain("<summary>Daftar pengurus</summary>");
     expect(html).toContain("Pengurus 2");
-    expect(html).toContain('data-few="false"');
+    expect(html).not.toContain("crew-members\"");
   });
 
-  it("says so when a division has no officers in the period", () => {
-    expect(render("Kewirausahaan (KWU)", [])).toContain("Belum ada pengurus pada periode ini.");
+  it("shows portraits once one member has a photo", () => {
+    const html = render([sosmas], [officer(1, portrait), officer(2), officer(3), officer(4)]);
+    expect(html).toContain('alt="Potret"');
+    expect(html).toContain("Lihat semua 4 anggota");
+    expect(html).not.toContain("<details");
+  });
+
+  it("says so when a division has no officers and no photo in the period", () => {
+    expect(render([sosmas])).toContain("Belum ada pengurus pada periode ini.");
+    expect(render([bph])).toContain("Belum ada pengurus pada periode ini.");
+    expect(render([sosmas], [], [team()])).not.toContain("Belum ada pengurus");
   });
 
   it("prints every core value as a heading", () => {

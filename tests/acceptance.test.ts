@@ -3,14 +3,17 @@ import crypto from "crypto";
 import { describe, it, expect, afterAll, beforeAll } from "vitest";
 import { NextRequest } from "next/server";
 import sharp from "sharp";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db, pgClient } from "@/db";
 import {
   admin,
   inboxMessage,
   mediaAsset,
   news,
+  officer,
+  period,
   rateLimitBucket,
+  teamPhoto,
 } from "@/db/schema";
 import { GET as getHome } from "@/app/api/v1/public/home/route";
 import { GET as getOrg } from "@/app/api/v1/public/organization/route";
@@ -129,10 +132,17 @@ describe("UKM DAKAURI Acceptance Tests (TC-01 to TC-10)", () => {
     expect(orgRes.status).toBe(200);
     const org = await orgRes.json();
     expect(org.availablePeriods.length).toBeGreaterThanOrEqual(2);
-    // Nadia Kusuma has photoConsent = false in seed -> photo property MUST be omitted
-    const nadia = org.officers.find((o: { name: string }) => o.name.includes("Nadia"));
-    expect(nadia).toBeDefined();
-    expect("photo" in nadia).toBe(false);
+    // photoConsent = false -> photo property MUST be omitted
+    const refused = await db
+      .select({ id: officer.officerId })
+      .from(officer)
+      .where(and(eq(officer.periodId, org.selectedPeriodId), eq(officer.photoConsent, false)));
+    expect(refused.length).toBeGreaterThan(0);
+    for (const { id } of refused) {
+      const shown = org.officers.find((o: { officerId: number }) => o.officerId === id);
+      expect(shown).toBeDefined();
+      expect("photo" in shown).toBe(false);
+    }
 
     // Invalid period returns 404 PERIOD_NOT_FOUND
     const badRes = await getOrg(
@@ -302,6 +312,64 @@ describe("UKM DAKAURI Acceptance Tests (TC-01 to TC-10)", () => {
     } finally {
       await db.delete(news).where(eq(news.contentId, story.contentId));
       await db.delete(mediaAsset).where(eq(mediaAsset.assetId, stored.assetId));
+    }
+  });
+
+  it("TC-04: Team photos keep transparency, need consent twice and disappear on revocation", async () => {
+    const [actor] = await db.select().from(admin).where(eq(admin.email, SEED_EMAILS[1]));
+    const [term] = await db.insert(period).values({ startYear: 2001, endYear: 2002, isActive: false }).returning();
+    const png = await sharp({ create: { width: 60, height: 40, channels: 4, background: { r: 9, g: 9, b: 9, alpha: 0 } } })
+      .png()
+      .toBuffer();
+    const stored = await processAndStoreImage({
+      buffer: png,
+      ownerAdminId: actor.adminId,
+      publicationConsent: true,
+      consentRef: "UJI",
+    });
+    const url = `http://localhost:3000/api/v1/public/organization?periodId=${term.periodId}`;
+    const photos = async () => (await (await getOrg(makeReq(url))).json()).teamPhotos;
+    const media = () =>
+      getPublicMedia(makeReq(`http://localhost:3000/api/v1/public/media/${stored.assetId}`), {
+        params: Promise.resolve({ id: String(stored.assetId) }),
+      });
+    try {
+      const body = { periodId: term.periodId, divisionId: 1, position: "Sekretaris", photoId: stored.assetId, photoAlt: "Uji" };
+      const row = (await createCmsItem("team-photos", body, actor.adminId)) as { teamPhotoId: number; version: number };
+
+      // Without consent neither the record nor the file is public
+      expect(await photos()).toEqual([]);
+      expect((await media()).status).toBe(404);
+      // One photo per place, whatever the letter case
+      await expect(
+        createCmsItem("team-photos", { ...body, position: "SEKRETARIS" }, actor.adminId)
+      ).rejects.toMatchObject({ status: 409 });
+      await expect(createCmsItem("team-photos", { ...body, widthPct: 500 }, actor.adminId)).rejects.toThrow();
+
+      const saved = (await updateCmsItem(
+        "team-photos",
+        row.teamPhotoId,
+        { ...body, photoConsent: true, offsetY: -12, version: row.version },
+        actor.adminId
+      )) as { version: number };
+      expect(await photos()).toMatchObject([{ position: "Sekretaris", offsetY: -12, photo: { alt: "Uji", width: 60 } }]);
+      const res = await media();
+      expect(res.status).toBe(200);
+      expect((await sharp(Buffer.from(await res.arrayBuffer())).metadata()).hasAlpha).toBe(true);
+      await expect(
+        updateCmsItem("team-photos", row.teamPhotoId, { ...body, version: row.version }, actor.adminId)
+      ).rejects.toMatchObject({ status: 409 });
+
+      await updateMediaConsent({ assetId: stored.assetId, publicationConsent: false, adminId: actor.adminId });
+      expect(await photos()).toEqual([]);
+      expect((await media()).status).toBe(404);
+      const [after] = await db.select().from(teamPhoto).where(eq(teamPhoto.teamPhotoId, row.teamPhotoId));
+      expect(after.photoConsent).toBe(false);
+      expect(after.version).toBe(saved.version + 1);
+    } finally {
+      await db.delete(teamPhoto).where(eq(teamPhoto.periodId, term.periodId));
+      await db.delete(mediaAsset).where(eq(mediaAsset.assetId, stored.assetId));
+      await db.delete(period).where(eq(period.periodId, term.periodId));
     }
   });
 

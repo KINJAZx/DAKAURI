@@ -2,6 +2,8 @@
 
 Status: disetujui pemilik web dan sudah dibuat di `ARYA`, 2026-12-24. Persetujuan visual BKAL UPJ masih menunggu.
 
+Bagian divisi dan pengurus sudah diganti oleh [rancangan dengan foto asli](divisi-dan-pengurus.md).
+
 Hasil uji ada di [Architecture 04](../architecture/04-test-plan.md). Bagian lain dokumen ini mencatat rancangan sebelum dibuat.
 
 ## 1. Pratinjau

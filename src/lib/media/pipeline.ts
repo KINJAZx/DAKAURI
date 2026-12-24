@@ -4,7 +4,7 @@ import path from "path";
 import sharp from "sharp";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { album, mediaAsset, news, officer, photo, program } from "@/db/schema";
+import { album, mediaAsset, news, officer, photo, program, teamPhoto } from "@/db/schema";
 import { getPrivateStorageDir } from "@/lib/env";
 import { recordCmsAudit } from "@/lib/auth/session";
 
@@ -373,6 +373,15 @@ export async function updateMediaConsent(params: {
         updatedByAdminId: params.adminId,
       })
       .where(eq(officer.photoId, params.assetId));
+    await tx
+      .update(teamPhoto)
+      .set({
+        photoConsent: false,
+        version: sql`${teamPhoto.version} + 1`,
+        updatedAt: now,
+        updatedByAdminId: params.adminId,
+      })
+      .where(eq(teamPhoto.photoId, params.assetId));
 
     // 2. Revoke gallery photo consents using this asset and check parent albums
     const affectedPhotos = await tx

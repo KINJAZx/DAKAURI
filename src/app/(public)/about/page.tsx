@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DivisionBand } from "@/components/about/DivisionBand";
+import { Crew } from "@/components/about/Crew";
 import { ValueDeck } from "@/components/about/ValueDeck";
 import { TerraceEdge } from "@/components/public/Motif";
 import { PublicPage } from "@/components/public/PublicPage";
@@ -38,7 +38,7 @@ export default async function AboutPage({
   if (res.notFoundPeriod) {
     notFound();
   }
-  const { profile, divisions, availablePeriods, selectedPeriodId, officers } = res.data;
+  const { profile, divisions, availablePeriods, selectedPeriodId, officers, teamPhotos } = res.data;
 
   return (
     <PublicPage
@@ -121,15 +121,7 @@ export default async function AboutPage({
         {divisions.length === 0 ? (
           <p className="crew-note">Belum ada data divisi yang tersedia.</p>
         ) : (
-          <ul className="division-list">
-            {divisions.map((d) => (
-              <DivisionBand
-                key={d.divisionId}
-                division={d}
-                officers={officers.filter((o) => o.divisionId === d.divisionId)}
-              />
-            ))}
-          </ul>
+          <Crew divisions={divisions} officers={officers} teamPhotos={teamPhotos} />
         )}
       </section>
     </PublicPage>

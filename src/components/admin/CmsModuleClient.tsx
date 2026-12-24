@@ -13,6 +13,7 @@ import {
   ArchiveRestore,
   Star,
 } from "lucide-react";
+import { TeamPhotoPreview } from "@/components/admin/TeamPhotoPreview";
 import type { CmsType } from "@/lib/services/cmsService";
 import {
   PROGRAM_STATUS_LABELS,
@@ -27,6 +28,7 @@ interface FieldDef {
     | "text"
     | "textarea"
     | "number"
+    | "range"
     | "date"
     | "datetime"
     | "checkbox"
@@ -37,6 +39,10 @@ interface FieldDef {
   options?: Array<{ value: string; label: string }>;
   placeholder?: string;
   helper?: string;
+  min?: number;
+  max?: number;
+  /** Value of a new row. Without it a new field starts empty or unchecked */
+  initial?: number | boolean;
 }
 
 interface RefData {
@@ -56,6 +62,7 @@ const TYPE_TITLES: Record<CmsType, string> = {
   periods: "Periode Kepengurusan",
   divisions: "Divisi Organisasi",
   officers: "Daftar Pengurus",
+  "team-photos": "Foto Tim",
   programs: "Program Kerja & Portofolio",
   "progress-notes": "Catatan Progres Program",
   "impact-metrics": "Metrik Dampak Terverifikasi",
@@ -81,6 +88,8 @@ function getPrimaryId(type: CmsType, row: Record<string, unknown>): number {
       return Number(row.divisionId);
     case "officers":
       return Number(row.officerId);
+    case "team-photos":
+      return Number(row.teamPhotoId);
     case "programs":
     case "news":
     case "agendas":
@@ -96,8 +105,14 @@ function getPrimaryId(type: CmsType, row: Record<string, unknown>): number {
   }
 }
 
-function getRowSummary(type: CmsType, row: Record<string, unknown>): string {
+function getRowSummary(type: CmsType, row: Record<string, unknown>, refs: RefData): string {
   switch (type) {
+    case "team-photos": {
+      const p = refs.periods.find((x) => x.periodId === row.periodId);
+      const d = refs.divisions.find((x) => x.divisionId === row.divisionId);
+      const place = [d?.name ?? `Divisi #${row.divisionId}`, row.position].filter(Boolean).join(", ");
+      return `${place} (${p ? `${p.startYear}/${p.endYear}` : `periode #${row.periodId}`})${row.photoConsent ? "" : ", belum berizin"}`;
+    }
     case "periods":
       return `${row.startYear}/${row.endYear}${row.isActive ? " (Aktif)" : ""}`;
     case "divisions":
@@ -173,6 +188,44 @@ function buildFieldDefs(type: CmsType, refs: RefData): FieldDef[] {
         { name: "photoId", label: "Potret (Opsional)", kind: "select", options: imgOpts },
         { name: "photoAlt", label: "Teks Alternatif Potret", kind: "text" },
         { name: "photoConsent", label: "Pengurus menyetujui penayangan foto publik (photoConsent)", kind: "checkbox" },
+      ];
+    case "team-photos":
+      return [
+        { name: "periodId", label: "Periode", kind: "select", required: true, options: periodOpts },
+        { name: "divisionId", label: "Divisi", kind: "select", required: true, options: divOpts },
+        {
+          name: "position",
+          label: "Jabatan (khusus BPH)",
+          kind: "text",
+          placeholder: "Sekretaris",
+          helper: "Tulis sama persis dengan jabatan di Daftar Pengurus. Kosongkan untuk foto bersama satu divisi.",
+        },
+        { name: "photoId", label: "Foto", kind: "select", required: true, options: imgOpts },
+        {
+          name: "photoAlt",
+          label: "Teks Alternatif Foto",
+          kind: "text",
+          required: true,
+          placeholder: "Tujuh pengurus KWU berdiri bersama",
+        },
+        {
+          name: "isCutout",
+          label: "Latar foto sudah dihapus (PNG atau WebP transparan)",
+          kind: "checkbox",
+          initial: true,
+        },
+        { name: "widthPct", label: "Lebar foto", kind: "range", min: 30, max: 140, initial: 90 },
+        { name: "offsetX", label: "Geser kiri atau kanan", kind: "range", min: -50, max: 50, initial: 0 },
+        {
+          name: "offsetY",
+          label: "Geser turun atau naik",
+          kind: "range",
+          min: -50,
+          max: 50,
+          initial: 0,
+          helper: "Turunkan sampai tepi bawah foto tertutup terasering.",
+        },
+        { name: "photoConsent", label: "Semua orang di foto menyetujui penayangan di web (photoConsent)", kind: "checkbox" },
       ];
     case "programs":
       return [
@@ -294,7 +347,7 @@ function buildFieldDefs(type: CmsType, refs: RefData): FieldDef[] {
 function rowToForm(type: CmsType, row: Record<string, unknown> | null, defs: FieldDef[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const f of defs) {
-    const raw = row?.[f.name];
+    const raw = row ? row[f.name] : f.initial;
     if (f.kind === "checkbox") {
       out[f.name] = Boolean(raw);
     } else if (f.kind === "lines") {
@@ -350,7 +403,7 @@ function formToPayload(
     const val = form[f.name];
     if (f.kind === "checkbox") {
       payload[f.name] = Boolean(val);
-    } else if (f.kind === "number") {
+    } else if (f.kind === "number" || f.kind === "range") {
       payload[f.name] = val === "" ? 0 : Number(val);
     } else if (f.kind === "lines") {
       payload[f.name] = String(val ?? "")
@@ -665,7 +718,7 @@ export function CmsModuleClient({
                         <td className="px-4 py-3 font-mono text-xs tabular-nums-strict text-ink-muted">
                           #{id}
                         </td>
-                        <td className="px-4 py-3 font-medium text-ink">{getRowSummary(type, row)}</td>
+                        <td className="px-4 py-3 font-medium text-ink">{getRowSummary(type, row, refs)}</td>
                         {isEditorial && (
                           <td className="px-4 py-3">
                             <span
@@ -737,7 +790,7 @@ export function CmsModuleClient({
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(row)}
-                              aria-label={`Hapus ${getRowSummary(type, row)}`}
+                              aria-label={`Hapus ${getRowSummary(type, row, refs)}`}
                               className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-800 hover:bg-red-100"
                             >
                               <Trash2 className="h-3 w-3" aria-hidden="true" />
@@ -802,6 +855,7 @@ export function CmsModuleClient({
                     <>
                       <label htmlFor={`cms-${f.name}`} className="block text-xs font-bold text-canopy">
                         {f.label} {f.required && <span className="text-red-700">*</span>}
+                        {f.kind === "range" && <output className="tabular-nums-strict"> {String(form[f.name])}%</output>}
                       </label>
 
                       {f.kind === "textarea" || f.kind === "lines" || f.kind === "socials" ? (
@@ -829,11 +883,23 @@ export function CmsModuleClient({
                         <input
                           id={`cms-${f.name}`}
                           type={f.kind === "datetime" ? "datetime-local" : f.kind}
+                          min={f.min}
+                          max={f.max}
+                          aria-describedby={f.helper ? `cms-${f.name}-help` : undefined}
                           placeholder={f.placeholder}
                           value={String(form[f.name] ?? "")}
                           onChange={(e) => setForm((p) => ({ ...p, [f.name]: e.target.value }))}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-canopy/20 bg-ground px-3 text-sm text-ink"
+                          className={
+                            f.kind === "range"
+                              ? "mt-1.5 min-h-[44px] w-full accent-emerald"
+                              : "mt-1.5 min-h-[44px] w-full rounded-xl border border-canopy/20 bg-ground px-3 text-sm text-ink"
+                          }
                         />
+                      )}
+                      {f.helper && (
+                        <p id={`cms-${f.name}-help`} className="mt-1 text-xs text-ink-muted">
+                          {f.helper}
+                        </p>
                       )}
                     </>
                   )}
@@ -843,6 +909,7 @@ export function CmsModuleClient({
                 </div>
               );
             })}
+            {type === "team-photos" && <TeamPhotoPreview form={form} divisions={refs.divisions} />}
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -868,7 +935,7 @@ export function CmsModuleClient({
           <div className="w-full max-w-md rounded-2xl bg-ground p-6 shadow-2xl">
             <h2 className="font-display text-xl font-bold text-canopy">Konfirmasi Penghapusan</h2>
             <p className="mt-2 text-sm text-ink-muted">
-              Anda yakin ingin menghapus <strong>{getRowSummary(type, deleteTarget)}</strong>? Tindakan ini tidak dapat dibatalkan dan akan tercatat di log audit.
+              Anda yakin ingin menghapus <strong>{getRowSummary(type, deleteTarget, refs)}</strong>? Tindakan ini tidak dapat dibatalkan dan akan tercatat di log audit.
             </p>
             <div className="mt-6 flex justify-end gap-2.5">
               <button

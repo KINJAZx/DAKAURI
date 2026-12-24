@@ -22,6 +22,7 @@ const CONTENT_LINKS = [
   { href: "/admin/content/periods", label: "Periode Kepengurusan" },
   { href: "/admin/content/divisions", label: "Divisi" },
   { href: "/admin/content/officers", label: "Pengurus" },
+  { href: "/admin/content/team-photos", label: "Foto Tim" },
   { href: "/admin/content/programs", label: "Program Kerja" },
   { href: "/admin/content/progress-notes", label: "Catatan Progres" },
   { href: "/admin/content/impact-metrics", label: "Metrik Dampak" },

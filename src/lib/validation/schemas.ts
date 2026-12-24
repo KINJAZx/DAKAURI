@@ -204,6 +204,22 @@ export const officerWriteSchema = z
   })
   .strict();
 
+export const teamPhotoWriteSchema = z
+  .object({
+    version: z.number().int().min(1).optional(),
+    periodId: z.number().int().positive(),
+    divisionId: z.number().int().positive(),
+    position: z.string().trim().max(120).default(""),
+    photoId: z.number({ message: "Pilih foto tim." }).int().positive(),
+    photoAlt: nonEmptyTrimmed("Teks alternatif foto tim", 300),
+    photoConsent: z.boolean().default(false),
+    isCutout: z.boolean().default(true),
+    widthPct: z.number().int().min(30, "Lebar foto 30 sampai 140.").max(140, "Lebar foto 30 sampai 140.").default(90),
+    offsetX: z.number().int().min(-50, "Geser -50 sampai 50.").max(50, "Geser -50 sampai 50.").default(0),
+    offsetY: z.number().int().min(-50, "Geser -50 sampai 50.").max(50, "Geser -50 sampai 50.").default(0),
+  })
+  .strict();
+
 export const programWriteSchema = z
   .object({
     version: z.number().int().min(1).optional(),
