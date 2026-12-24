@@ -3,12 +3,13 @@ import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { NavigationProgressBar } from "@/components/motion/NavigationProgressBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { poster } from "@/app/posterFont";
 import "./public.css";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <SmoothScrollProvider>
-      <div data-dakauri-public className="flex min-h-screen flex-col">
+      <div data-dakauri-public className={`${poster.variable} flex min-h-screen flex-col`}>
         <Suspense fallback={null}>
           <NavigationProgressBar />
         </Suspense>

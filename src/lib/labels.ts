@@ -60,6 +60,18 @@ export function formatDateTimeWib(dateInput: string | Date): string {
   }).format(d)} WIB`;
 }
 
+export function formatWib(dateInput: string | Date, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", ...options }).format(new Date(dateInput));
+}
+
+/** Counts calendar days in WIB, so an event tomorrow morning is "Besok" late in the evening too. */
+export function daysUntilLabel(dateInput: string | Date, now: Date = new Date()): string | null {
+  const wibDay = (d: Date) => Math.floor((d.getTime() + 7 * 3_600_000) / 86_400_000);
+  const days = wibDay(new Date(dateInput)) - wibDay(now);
+  if (!(days >= 0)) return null;
+  return days === 0 ? "Hari ini" : days === 1 ? "Besok" : `${days} hari lagi`;
+}
+
 export function formatNumberId(value: string | number): string {
   const n = typeof value === "string" ? Number(value) : value;
   if (Number.isNaN(n)) return String(value);

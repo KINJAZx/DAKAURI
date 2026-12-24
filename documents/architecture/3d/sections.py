@@ -428,6 +428,106 @@ def build_buku():
 
 
 # ---------------------------------------------------------------------------
+# 9. PEDULI (Sosmas on /about) — Donation box with a heart. Poster only
+# ---------------------------------------------------------------------------
+def heart(loc, size, mat, thick=0.30, rot=(math.pi / 2, 0.0, 0.0)):
+    bm = bmesh.new()
+    n, rings = (144, 26) if HIGH_DETAIL else (48, 9)
+    def pt(t):
+        x = 16 * math.sin(t) ** 3
+        y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        return x / 16 * size, (y + 2) / 16 * size
+    for side in (1, -1):
+        rows = []
+        for k in range(rings + 1):
+            q = math.sin(math.pi / 2 * k / rings)
+            z = side * thick * math.sqrt(max(0.0, 1 - q * q)) ** 0.9
+            edge = [pt(2 * math.pi * (i + 0.5) / n) for i in range(n)] if k else [(0.0, 0.0)]
+            rows.append([bm.verts.new((x * q, y * q, z)) for x, y in edge])
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((rows[0][0], rows[1][i], rows[1][j]))
+            for k in range(1, rings):
+                bm.faces.new((rows[k][i], rows[k + 1][i], rows[k + 1][j], rows[k][j]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("heart")
+    bm.to_mesh(me)
+    o = bpy.data.objects.new("heart", me)
+    scene.collection.objects.link(o)
+    bpy.context.view_layer.objects.active = o
+    o.location = loc
+    return finish(mat, 0.0, rot)
+
+
+def star(loc, size, mat):
+    bm = bmesh.new()
+    vs = []
+    for i in range(10):
+        r = size if i % 2 == 0 else size * 0.52
+        a = math.pi / 2 + i * math.pi / 5
+        vs.append(bm.verts.new((r * math.cos(a), 0.0, r * math.sin(a))))
+    f = bm.faces.new(vs)
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, 0.34 * size, 0), verts=[v for v in ex["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("star")
+    bm.to_mesh(me)
+    o = bpy.data.objects.new("star", me)
+    scene.collection.objects.link(o)
+    bpy.context.view_layer.objects.active = o
+    o.location = loc
+    return finish(mat, 0.12 * size)
+
+
+def build_peduli():
+    box((0, 0, -0.92), (2.75, 1.75, 1.42), jade, 0.24)
+    box((0, 0, -0.18), (3.00, 1.98, 0.34), mint, 0.14)
+    box((0, 0, -0.02), (1.90, 0.62, 0.10), pine, 0.04)
+    box((0, -0.89, -0.98), (1.42, 0.10, 0.78), white, 0.10)
+    heart((0, -0.95, -0.99), 0.27, clay, 0.12)
+    for x in (-1.08, 1.08):
+        box((x, -0.90, -0.98), (0.24, 0.08, 1.20), gold, 0.03)
+    heart((0.0, 0.0, 0.92), 0.98, clay, 0.46)
+    sphere((-1.42, -0.2, 0.92), 0.16, gold)
+    sphere((1.50, -0.1, 1.42), 0.12, mint)
+    sphere((1.34, 0.2, 0.62), 0.19, white)
+    disc((-1.18, -0.5, 1.72), 0.24, 0.10, brass)
+
+
+# ---------------------------------------------------------------------------
+# 10. TUNAS (PSDM on /about) — Potted plant topped with a star. Poster only
+# ---------------------------------------------------------------------------
+def leaf(loc, length, mat, yaw, lift):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48 if HIGH_DETAIL else 24, ring_count=28 if HIGH_DETAIL else 14, radius=1.0)
+    o = bpy.context.object
+    for v in o.data.vertices:
+        x = v.co.x
+        w = (1 - x) * 0.5
+        v.co.y *= 0.50 * (0.35 + 0.9 * math.sin(math.pi * min(1, max(0, w)) ** 0.8) )
+        v.co.z = v.co.z * 0.11 + 0.20 * (1 - x * x) - 0.10
+        v.co.x = x + 1.0
+        v.co *= length / 2
+    o.location = loc
+    return finish(mat, 0.0, (0.55, -lift, yaw))
+
+
+def build_tunas():
+    cone((0, 0, -1.10), 0.78, 1.12, 1.30, terracotta, 0.10, (0.0, 0.0, 0.0))
+    ring((0, 0, -0.44), 1.10, 0.17, gold, (0.0, 0.0, 0.0))
+    disc((0, 0, -0.46), 1.02, 0.16, timber, vertical=True)
+    disc((0, 0, 0.36), 0.095, 1.72, jade, vertical=True)
+    leaf((0, 0, -0.02), 1.55, mint, 0.0, 0.42)
+    leaf((0, 0, 0.10), 1.50, jade, math.pi, 0.46)
+    leaf((0, 0, 0.72), 1.12, jade, 0.25, 0.72)
+    leaf((0, 0, 0.80), 1.10, lime, math.pi - 0.2, 0.74)
+    star((0, -0.10, 1.62), 0.50, gold)
+    sphere((-1.30, -0.2, 1.42), 0.13, white)
+    sphere((1.42, -0.1, 1.52), 0.16, mint)
+    sphere((1.52, -0.3, -0.42), 0.12, gold)
+
+
+# ---------------------------------------------------------------------------
 # Studio lighting & orthographic camera matching Three.js Section3DCanvas
 # ---------------------------------------------------------------------------
 def aim(o):
@@ -465,7 +565,11 @@ MODELS = [
     ("air", build_air, 0.0, -0.18, 4.45, True),
     ("usaha", build_usaha, -0.04, 0.34, 4.75, True),
     ("buku", build_buku, 0.0, -0.34, 4.85, True),
+    ("peduli", build_peduli, 0.0, 0.34, 4.85, False),
+    ("tunas", build_tunas, 0.0, -0.30, 4.70, False),
 ]
+# These objects only appear as pictures on cards, so they need no .glb
+POSTER_ONLY = {"peduli", "tunas"}
 
 
 def clear_root(r):
@@ -508,6 +612,9 @@ for name, build, roll, yaw, scale, has_card_angles in MODELS:
             bpy.ops.render.render(write_still=True)
 
     clear_root(root)
+    if name in POSTER_ONLY:
+        print(f"[sections.py] Built {name}.webp")
+        continue
 
     # 2) Clean, lightweight smooth-shaded .glb export (baked hero pose)
     HIGH_DETAIL = False

@@ -1,6 +1,6 @@
 # Architecture 04. Acceptance tests and release decisions
 
-Status: proposed · Last updated: 2026-12-23
+Status: proposed · Last updated: 2026-12-24
 
 Source: SRS tables 3.8 to 3.10 and 3.21 to 3.22, section 3.9, and the FR-11 proposal. See [TRD verification](../trd/README.md) for the December 22 baseline. The local Home build is documented below. Release sign-off remains pending.
 
@@ -20,7 +20,160 @@ For each run record ID, scenario, revision, environment, date, tester, input, ex
 | TC-08 | FR-08, browser and handover | Check each CMS type against architecture/05. Preview a draft with and without a session. Publish, wait five minutes without traffic and verify the first response. Check withdrawal, old slug, stale edits, cancel and confirm delete, actor and timestamp. A new officer publishes news in under ten minutes using the guide. |
 | TC-09 | FR-09, integration | Verify New, details, filters and counts. Move to In Progress, resolve and reopen. Reject skipped transitions and stale writes. Add and redact a note. Force a failed history insert and verify rollback. Test anonymization in every state, including a 13-month record. Reopening returns 409. |
 | TC-10 | FR-10, concurrent integration | Invite, resend, activate, recover and log out. Reject old, consumed, wrong-purpose and expired links at 60 minutes. Lock on failure five with 423, unlock at 15 minutes. Expire idle sessions at two hours. Editor receives 403 on accounts. Verify simultaneous account changes below. |
-| TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
+| TC-11 | FR-11, automated and manual | Check poster before progressive mount, automatic live 3D startup in view for mouse visitors, startup on first touch for coarse pointers, keyboard pins, offscreen and hidden-tab suspension, WebGL failure and preference changes. With reduced motion or unsupported WebGL expect static content, no 3D download and no unhandled error. |
+
+### Navbar without a background, 2026-12-24
+
+Ran on a local production build in headless Chrome on macOS. This replaces the scroll behaviour recorded in earlier navbar checks.
+
+| Check | Result |
+| --- | --- |
+| Nine public pages at 390, 820 and 1366 px, at the top and after scrolling down and up | No background, border or blur. The navbar leaves with the page and never covers content |
+| Publikasi menu, phone menu, Escape | Open and close as before |
+| Keyboard focus on the logo from the middle of a page | The page returns to the top, so the focused link is visible |
+| Type check, ESLint errors, Vitest | 0, 0 and 34 of 34 passed |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+
+### Tentang kami, 2026-12-24
+
+Ran on a local production build with sample data, in headless Chrome on macOS.
+
+| Check | Result |
+| --- | --- |
+| Type check, ESLint errors, Vitest | 0, 0 and 34 of 34 passed, with 6 new tests in `tests/about.test.ts` |
+| Layout from 320 to 2560 px at 12 sizes, and the 2024/2025 period at 3 | No horizontal overflow, no text outside its card or under an object |
+| Long names, 12 officers in one division, a 200-character value | Cards grow and nothing is cut off at 390, 820 and 1366 px |
+| Portrait without consent | Its media address is absent from the HTML |
+| Keyboard, reduced motion, no JavaScript | Frames, periods and the phone swipe row work by keyboard. All content shows in both other modes |
+| Unknown and invalid period | HTTP 404 for both |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile on `/about`, three runs | Performance 91, 96 and 92, other categories 100. LCP 1.8, 1.8 and 2.9 s, CLS 0, 587 KB. The median meets the 2.5 s target, the third run does not |
+| Lighthouse mobile on Home, one run | All categories 100, LCP 1.7 s, CLS 0, 971 KB |
+| Home, Bergabung and Dokumentasi against the previous build | Same layout. Computed styles differ only by text widths under 0.1 px |
+
+Before the smaller object images, `/about` had an LCP of 3.4 s. Safari, Firefox, real devices and screen readers remain pending.
+
+### Footer, 2026-12-24
+
+| Check | Result |
+| --- | --- |
+| Home at 15 sizes from 320 to 2560 px | No text cut, split or under the village, no sideways scroll. Links are at least 44 px high |
+| 10 other public URLs at 1366, 820 and 390 px | Same result. The curve stays 40 px or more below the page content and the menu marks the right page |
+| No contacts, or five social links with long texts, at 4 sizes | No cut-off text. Checked by changing the rendered page, not CMS data |
+| Height including the curve, with social logos | 0.99 screens at 1366 x 768, before 0.77. 0.65 at 820 x 1180, before 0.74. 1.38 at 390 x 844, before 1.50 |
+| Social logos on Home at 11 sizes and Partnership at 3 | 48 x 48 px, named for assistive technology, and Instagram opens `https://www.instagram.com/dakauri.upj/`. axe-core and all 28 Vitest tests passed again |
+| Keyboard and no JavaScript | Focus was visible on all 13 links in reading order, before the WhatsApp button and officer link were removed. All links are in the server HTML |
+| Public menu after sharing its link list, 7 pages | Same behaviour as in the next table |
+| Typecheck, lint, build, Vitest | Passed, 27 of 27 tests, 4 new for the footer |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile | Home three runs, all categories 100, LCP 1.7 s, CLS 0, 993 KB. Berita one run, Performance 99, LCP 2.0 s, 773 KB |
+
+Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
+
+### News and agenda board, 2026-12-24
+
+This replaces the Kabar dari lapangan results in the next table.
+
+| Check | Result |
+| --- | --- |
+| Height of news and agenda together, without the top curve | 1.37 screens at 1366 x 768, before 1.69. 1.11 at 820 x 1180, before 1.29. 2.08 at 390 x 844, before 2.23 |
+| 14 sizes from 320 to 2560 px | No text outside its card or under the calendar, no sideways scroll |
+| No news, one or two stories, no pictures, long texts and no agenda, at 1366, 820 and 390 px | No cut-off text. Checked by changing the rendered page, not CMS data |
+| Menu on 7 public pages, 4 at 1366 px and 4 at 390 px | Clear at the top, hides on downward scroll, returns on a solid background. Text contrast 15.0:1 |
+| Keyboard, scroll motion, no JavaScript | Focus is visible in reading order, the calendar settles from 44 px, and the stories and agenda are in the server HTML |
+| Typecheck, lint, build, Vitest | Passed, 23 of 23 tests, 4 new for the agenda |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile on Home, three runs | Performance 99, 97 and 98, other categories 100. LCP 1.7 to 1.8 s, CLS 0, 993 KB |
+
+Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
+
+### Impact bands and news board, 2026-12-24
+
+| Check | Result |
+| --- | --- |
+| Section height at 1366 x 768 | Dampak program 1.01 screens with 9 figures, before 2.59 with 6. Kabar dari lapangan 1.00, before 1.26 |
+| Section height at 390 x 844 | Dampak program 1.94 screens, before 2.22. Kabar dari lapangan 1.43, before 1.24, because all stories now have a picture |
+| Text and overflow, both sections at 12 sizes from 320 to 2560 px | No text outside its card or under the 3D object, no sideways scroll |
+| Dampak program at 31 widths from 320 to 2560 px, sources closed and open | 3D object stays inside its card at the sides and bottom, and clear of the text |
+| Shared backdrop from the hero to the end of Dampak program at 6 sizes | At most 2 of 255 colour levels between nearby rows, so no seam. It stops where Kabar dari lapangan starts |
+| Text contrast behind the gallery title and Dampak program heading while scrolling, at 5 sizes | 5.69:1 or higher |
+| One or two items, no pictures, long names, a 7-digit figure, at 3 sizes | No cut-off text. Checked by changing the rendered page, not CMS data |
+| Text contrast, Dampak program at 5 sizes from 320 to 1366 px with sources open | 5.19:1 or higher |
+| Text contrast, Kabar dari lapangan at 1366, 820 and 390 px | 5.61:1 or higher |
+| Keyboard, scroll motion, reduced motion, no JavaScript | Sources open with Enter, objects settle, and all 9 figures are in the server HTML |
+| Typecheck, lint, build, Vitest | Passed, 19 of 19 tests, 4 new for `ImpactBand` |
+| axe-core on 10 URLs at 360 and 1440 px | 0 violations |
+| Lighthouse mobile on Home, three runs | Performance 97, 96 and 96, other categories 100. LCP 1.7 to 1.8 s, CLS 0, 991 KB |
+
+Not tested: Safari, Firefox, real devices and screen readers. BKAL UPJ visual approval is pending.
+
+### Typography, 2026-12-23
+
+| Check | Result |
+| --- | --- |
+| Font of every text on 12 public URLs at 1280 px | All headings in Bricolage Grotesque 800 at 75% width. All other text in Plus Jakarta Sans, except figures, slogans and the wordmark, which use the heading font |
+| Typecheck, lint, build, Vitest | Passed, 15 of 15 tests |
+| axe-core on 10 URLs, layout audit at 10 sizes | 0 violations, no overflow or cut-off text |
+| Program art at 12 sizes | Not cut. Closest art is 5 px below the heading at 1366 x 768 |
+| Gallery title contrast at 3 sizes | 6.40:1 or higher |
+| Lighthouse mobile performance, Home, five runs | 85, 87, 83, 97 and 96. The first three ran while the computer was heavily loaded |
+
+### Program art on phones, 2026-12-23
+
+Headless Chrome measured the three program cards with the pointer at five positions on 12 screen sizes, from 320 x 568 to 1366 x 768.
+
+Before the fix the roof was cut by up to 3 px at 320 x 568. After it, no art is cut and the closest art stays 23 px below the heading on phones.
+
+axe-core found 0 violations on 10 URLs, and Vitest passed 15 of 15. Real phones remain pending.
+
+### DAKAURI emblem, 2026-12-23
+
+Claude Code checked a local production build on port 3200 with headless Chrome.
+
+| Check | Result |
+| --- | --- |
+| Typecheck, lint, build, Vitest | Passed, 15 of 15 tests |
+| Transparency | Corner alpha 0 in the PNG, no ground shape in either SVG or the tab icon |
+| Placement | Viewed on Home, About, footer, 404 and CMS sign-in. The CMS sidebar was viewed as a markup copy, not in a signed-in session |
+| axe-core on 10 URLs at 360 and 1440 px, layout audit at 10 sizes | 0 violations, no overflow |
+| Lighthouse mobile performance, Home, four runs | 94, 97, 95 and 99. Transfer 910,524 bytes |
+
+Safari tab icon, iOS home screen icon and BKAL UPJ logo approval remain pending.
+
+### Responsive layouts and restored Home stages, 2026-12-23
+
+Claude Code ran these checks on macOS against a local production build on port 3200 with headless Chrome. Device sizes were emulated.
+
+| Check | Result |
+| --- | --- |
+| Typecheck, lint, build, Vitest | Passed, 0 lint errors, 15 of 15 tests |
+| 10 URLs at 10 sizes from 320 x 568 to 2560 x 1440 | No overflow, cut-off text or text below 12 px. The only target below 24 px is the 20 px consent box, whose label is also clickable |
+| Program unggulan at 12 sizes | Heading and visible cards fit one screen, no clipped card content |
+| Hero headline and buttons | On the first screen at 7 sizes, including 844 x 390 and 568 x 320 |
+| Contrast, Home headline at 11 sizes | 14.98:1 |
+| Contrast, gallery title at 6 sizes and 5 scroll positions | 7.97:1 or higher |
+| axe-core, WCAG 2.0 to 2.2 A and AA | 0 violations on 10 URLs at 360 and 1440 px with reduced motion |
+| Lighthouse mobile, Home, one run | 100 in all four categories. LCP 1.7 s, CLS 0, transfer 899,754 bytes |
+
+Safari, Firefox, Edge, real devices, screen readers and BKAL review remain pending.
+
+### Village print poster redesign, 2026-12-23
+
+Claude Code ran these checks on macOS against a local production build on port 3200, using the development database and headless Chrome. No REA evidence IDs were recorded.
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck`, `npm run lint`, `npm run build` | Passed, 0 lint errors |
+| Vitest | 15 of 15 passed |
+| axe-core, WCAG 2.0 to 2.2 A and AA | 0 violations on 10 URLs at 360 and 1440 px with reduced motion |
+| Horizontal overflow | None on 9 routes at 360, 768, 1024 and 1920 px |
+| Home headline contrast | 14.98:1 at seven sizes from 360 x 640 to 1920 x 1080 |
+| Lighthouse mobile, Home, one run | Performance 99, Accessibility 100, Best Practices 100, SEO 100. LCP 1.7 s, CLS 0, transfer 974,169 bytes |
+| Lighthouse accessibility and SEO, `/about`, `/programs`, `/partnership` | 100 and 100 |
+| Touch 3D | No `.glb` before the first touch, one after it, model ready |
+| Navbar and no script | Hides on scroll down and returns on scroll up. Heading and tile figures present without JavaScript |
+
+The first Lighthouse run scored 78 for performance because the 3D engine loaded automatically on phones. Loading on first touch fixed it. Safari, Firefox, Edge, real devices, screen readers, SUS and BKAL review remain pending.
 
 ### Adaptive transparent navbar and architectural button system, 2026-12-23
 

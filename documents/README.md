@@ -6,7 +6,7 @@ Automated Vitest checks (`TC-01` to `TC-10`), `tsc`, `next build`, and HTTP smok
 
 ## Public website implementation
 
-The 2026-12-23 brief uses [PeachWeb](https://peachweb.io/) as the reference for layout and interaction. The [green and white palette](architecture/dakauri-colors.html) defines the public colors and gradient treatments.
+The 2026-12-23 brief uses [PeachWeb](https://peachweb.io/) as the reference for layout and interaction. The [green and white palette](architecture/dakauri-colors.html) defines the public colors. Architecture 02 section 9 sets the flat poster direction.
 
 Start with the [3D scene and cards](architecture/dakauri-3d.html), then use the [page map, motion rules and coding order](architecture/02-design-system-motion-3d.md) and [test scenarios](architecture/04-test-plan.md).
 

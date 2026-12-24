@@ -2,7 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { whenReadyFor3D } from "./whenReadyFor3D";
 import { ThreeErrorBoundary } from "./ThreeErrorBoundary";
+import { objectImage } from "@/components/public/objectImage";
 import type { Section3DArt } from "./Section3DCanvas";
 
 const LiveModel = dynamic(() => import("./Section3DCanvas"), { ssr: false });
@@ -85,7 +87,7 @@ export function Section3DShell({
       return;
     }
     if (loaded || !visible) return;
-    const timer = window.setTimeout(() => {
+    return whenReadyFor3D(host.current, 300, () => {
       try {
         const test = document.createElement("canvas").getContext("webgl2");
         if (!test) return;
@@ -94,8 +96,7 @@ export function Section3DShell({
       } catch {
         setFailed(true);
       }
-    }, 300);
-    return () => clearTimeout(timer);
+    });
   }, [reduced, failed, loaded, visible]);
 
   const live = loaded && !reduced && !failed;
@@ -122,9 +123,6 @@ export function Section3DShell({
 
   return (
     <div className="stage-orbit" data-live={live && ready} data-detail={detail}>
-      <div className="stage-track" aria-hidden="true" />
-      <span className="stage-orb" aria-hidden="true" />
-
       <div
         ref={host}
         className="stage-model"
@@ -182,6 +180,8 @@ export function Section3DShell({
           height={1240}
           fetchPriority="high"
           draggable={false}
+          srcSet={art === "desa" ? objectImage(art).srcSet : undefined}
+          sizes="(max-width: 800px) 84vw, 45vw"
           src={`/3d/${art}.webp`}
         />
         {live && (
@@ -200,8 +200,6 @@ export function Section3DShell({
           </ThreeErrorBoundary>
         )}
       </div>
-
-      <span className="stage-orb near" aria-hidden="true" />
     </div>
   );
 }

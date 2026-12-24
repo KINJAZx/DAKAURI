@@ -1,0 +1,105 @@
+/* Dark stage, glass card and tilted frame shared by Home and Tentang kami. Load this before the page sheet */
+
+/* The backdrop stays in view while the sections scroll over it, so there is no colour seam between them.
+   Keep the sections inside transparent */
+.stage-flow {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--forest);
+}
+.stage-flow::before {
+  content: "";
+  position: sticky;
+  z-index: -1;
+  top: 0;
+  display: block;
+  height: 100lvh;
+  margin-bottom: -100lvh;
+  background: radial-gradient(
+    ellipse 78% 50% at 50% 50%,
+    #0b5c3fff 0%,
+    #0b5c3ff9 10%,
+    #0b5c3fe7 20%,
+    #0b5c3fca 30%,
+    #0b5c3fa7 40%,
+    #0b5c3f80 50%,
+    #0b5c3f58 60%,
+    #0b5c3f35 70%,
+    #0b5c3f18 80%,
+    #0b5c3f06 90%,
+    #0b5c3f00 100%
+  );
+}
+
+/* Glass card. The pointer sets --rx, --ry, --mx and --my through cardTilt.ts */
+:is(.program-face, .value-face) {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(10px, 1.4svh, 18px) clamp(16px, 1.9vw, 38px) clamp(14px, 2svh, 24px);
+  border-radius: 28px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out;
+}
+:is(.program-face, .value-face)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff60;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 2px 8px #ffffff30,
+    0 36px 50px -20px #00181080;
+  transform: translateZ(-6px);
+  background:
+    linear-gradient(transparent 34%, #032d22bd 64%),
+    radial-gradient(circle at var(--mx, 50%) var(--my, 18%), #ffffff42, transparent 46%),
+    linear-gradient(156deg, var(--hue), #063d31 78%);
+}
+
+/* Tilted frame with a glow and a pattern of rings, rays or dots */
+:is(.film-frame, .year-frame) {
+  position: relative;
+  width: var(--frame);
+  aspect-ratio: 0.77;
+  margin-inline: calc(var(--frame) * -0.2);
+  overflow: hidden;
+  border: 1px solid #ffffffa1;
+  border-radius: 8%;
+  background:
+    radial-gradient(ellipse at 58% 55%, var(--glow, #5cffab), transparent 66%),
+    linear-gradient(152deg, #032d22, #0e885e);
+  box-shadow:
+    inset 0 2px 6px #fff6,
+    0 18px 48px #001b1699;
+  transform: rotate(10deg) perspective(850px) rotateY(var(--tilt, -46deg)) rotateZ(9deg);
+}
+/* Clears the pattern behind the label */
+:is(.film-frame, .year-frame)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 24%;
+  background: linear-gradient(#043a2b 48%, transparent);
+}
+:is(.film-frame, .year-frame) i {
+  position: absolute;
+  inset: 12% -40% -20%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 6%, #fff8 8%, transparent 10%);
+  transform: rotate(-50deg) scaleX(0.64);
+}
+:is(.film-5, .year-rays) i {
+  background: repeating-conic-gradient(#faffddc9 0 2deg, transparent 3deg 7deg);
+  transform: rotate(36deg);
+}
+:is(.film-7, .year-dots) i {
+  inset: 0;
+  background: radial-gradient(#ffffffda 1px, transparent 3px) 0 0/10px 10px;
+  transform: rotate(-15deg);
+}

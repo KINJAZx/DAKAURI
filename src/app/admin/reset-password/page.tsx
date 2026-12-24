@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, CheckCircle2, KeyRound, Loader2 } from "lucide-react";
 
@@ -66,6 +67,7 @@ function ResetPasswordForm() {
         <span>Kembali ke Halaman Masuk</span>
       </Link>
 
+      <BrandLogo className="mt-5 h-16 w-auto" />
       <h1 className="mt-4 font-display text-2xl font-bold text-canopy">
         {purposeParam === "Invite" ? "Aktivasi Akun & Atur Kata Sandi" : "Atur Kata Sandi Baru"}
       </h1>

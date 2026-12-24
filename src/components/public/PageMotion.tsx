@@ -28,29 +28,27 @@ export function PageMotion({ children }: { children: ReactNode }) {
               },
             })
             .to(".stage-model", { yPercent: 22, scale: 1.09 }, 0)
-            .to(".stage-track", { rotation: -38, scale: 1.16 }, 0)
-            .to(".stage-orb", { yPercent: -125, stagger: 0.14 }, 0)
-            .to(".page-stage .mountains", { yPercent: 14 }, 0)
+            .to(".page-stage .terraces", { yPercent: 14 }, 0)
             .to(".stage-copy", { yPercent: -8 }, 0);
         }
 
-        const cards = el.querySelectorAll<HTMLElement>(".depth-card");
-        for (const card of cards) {
-          gsap.fromTo(
-            card,
-            { "--lift": "34px", "--lean": "-5.5deg" },
-            {
-              "--lift": "0px",
-              "--lean": "0deg",
-              ease: "none",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 98%",
-                end: "top 68%",
-                scrub: 0.48,
-              },
-            },
-          );
+        // Tentang kami: the value cards rise onto their stair and each division object settles onto its card.
+        // Phones use a swipe row, which must not move vertically
+        const deck = el.querySelector(".value-deck");
+        if (deck && matchMedia("(min-width: 600px)").matches) {
+          gsap.from(el.querySelectorAll(".value-card"), {
+            y: 78,
+            stagger: 0.12,
+            ease: "none",
+            scrollTrigger: { trigger: deck, start: "top bottom", end: "top 38%", scrub: 0.55 },
+          });
+        }
+        for (const art of el.querySelectorAll<HTMLElement>(".division-art")) {
+          gsap.from(art, {
+            y: 44,
+            ease: "none",
+            scrollTrigger: { trigger: art.closest(".division-band"), start: "top 98%", end: "top 62%", scrub: 0.5 },
+          });
         }
 
         const reset = () => {

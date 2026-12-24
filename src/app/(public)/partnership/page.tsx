@@ -1,7 +1,8 @@
 import { PublicPage } from "@/components/public/PublicPage";
 import type { Metadata } from "next";
-import { Download, ExternalLink, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Download, Mail, MapPin, MessageCircle } from "lucide-react";
 import { PartnershipForm } from "@/components/public/PartnershipForm";
+import { SocialLinks } from "@/components/public/SocialLinks";
 import { getPublicSettingsData, recordAnonymousVisit } from "@/lib/services/publicData";
 
 export const dynamic = "force-dynamic";
@@ -37,10 +38,10 @@ export default async function PartnershipPage() {
       }
     >
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 lg:col-span-5">
           {/* Company Profile PDF Download Card */}
           <section className="depth-card rounded-3xl bg-canopy p-6 text-ground">
-            <h2 className="font-display text-xl font-bold text-ground">Profil Organisasi (PDF)</h2>
+            <h2 className="title-card text-ground">Profil Organisasi (PDF)</h2>
             <p className="mt-2 text-sm leading-relaxed text-ground/80">
               Unduh ringkasan profil resmi, rekam jejak program, dan skema dukungan kemitraan UKM DAKAURI
               UPJ.
@@ -62,7 +63,7 @@ export default async function PartnershipPage() {
 
           {/* Direct Channels */}
           <section className="depth-card rounded-3xl border border-canopy/12 bg-surface/65 p-6">
-            <h2 className="font-display text-xl font-bold text-canopy">Kanal Resmi</h2>
+            <h2 className="title-card text-canopy">Kanal Resmi</h2>
 
             <div className="mt-4 space-y-4 text-sm">
               {settings.whatsappUrl && (
@@ -96,30 +97,16 @@ export default async function PartnershipPage() {
               {settings.socialMediaLinks.length > 0 && (
                 <div className="border-t border-canopy/10 pt-4">
                   <p className="text-xs font-semibold text-canopy">Media Sosial</p>
-                  <ul className="mt-2.5 flex flex-wrap gap-2">
-                    {settings.socialMediaLinks.map((s, idx) => (
-                      <li key={idx}>
-                        <a
-                          href={s.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-subtle"
-                        >
-                          <span>
-                            {s.platform}: {s.label}
-                          </span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-2.5">
+                    <SocialLinks links={settings.socialMediaLinks} />
+                  </div>
                 </div>
               )}
             </div>
           </section>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <PartnershipForm />
         </div>
       </div>

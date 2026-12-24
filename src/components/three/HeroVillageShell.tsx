@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { whenReadyFor3D } from "./whenReadyFor3D";
 import { ThreeErrorBoundary } from "./ThreeErrorBoundary";
 
 const Village = dynamic(() => import("./HeroVillageCanvas"), { ssr: false });
@@ -55,7 +56,7 @@ export function HeroVillageShell({ reduced }: { reduced: boolean }) {
       return;
     }
     if (loaded || !visible) return;
-    const timer = window.setTimeout(() => {
+    return whenReadyFor3D(island.current, 700, () => {
       try {
         const test = document.createElement("canvas").getContext("webgl2");
         if (!test) return;
@@ -64,8 +65,7 @@ export function HeroVillageShell({ reduced }: { reduced: boolean }) {
       } catch {
         setFailed(true);
       }
-    }, 700);
-    return () => clearTimeout(timer);
+    });
   }, [reduced, failed, loaded, visible]);
 
   const live = loaded && !reduced && !failed;
@@ -88,13 +88,8 @@ export function HeroVillageShell({ reduced }: { reduced: boolean }) {
     setPosterStep(0);
   };
 
-  // Keep lake mirror reflection synced with angle even during live 360° orbit
-  const mirrorStep = live
-    ? Math.max(-4, Math.min(4, Math.round((-yaw / Math.PI) * 12) % 5))
-    : posterStep;
   const posterAngle = live ? 0 : posterStep;
   const view = `/3d/desa${posterAngle || ""}.webp`;
-  const mirrorView = `/3d/desa${mirrorStep || ""}.webp`;
 
   const poster = {
     src: view,
@@ -104,12 +99,6 @@ export function HeroVillageShell({ reduced }: { reduced: boolean }) {
 
   return (
     <>
-      <div className="lake" data-nav-tone="dark" aria-hidden="true">
-        <div className="mirror">
-          <img src={mirrorView} alt="" />
-        </div>
-        <div className="ripple" />
-      </div>
       <div
         className="island"
         ref={island}

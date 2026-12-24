@@ -2,6 +2,8 @@
 
 Status: Public routes built on `ARYA` · Updated 2026-12-23 · Visual acceptance pending
 
+**Current direction, 2026-12-23: village print poster.** Section 9 describes the built public pages and takes precedence over earlier notes here on gradients, glass orbs, lake reflection, heading fonts, card tilt and startup on touch screens.
+
 Use this guide for future DAKAURI public UI work. The [SRS crosswalk](../README.md) governs content and behavior. The 2026-12-23 design request sets the visual direction. FR-11 remains a separate Should proposal. The December 22 build uses the earlier green, split layout.
 
 ## 1. Design brief
@@ -162,7 +164,8 @@ Space related labels by 8 px and actions by 12 px. Use flat architectural button
 
 ## 3. Public navigation and controls
 
-- Keep “Lewati ke konten utama” and all eight primary destinations. The fixed public header has no background bar and no navigation rectangle on desktop or inner routes. It pairs a linked wordmark, open typographic navigation and separate Bergabung and Kemitraan actions.
+- Keep “Lewati ke konten utama” and all eight primary destinations. The fixed public header is clear at the top of a page. After 80 px of scrolling it gets a flat white or forest background that follows `data-nav-tone`. It has no navigation rectangle.
+  It pairs a linked wordmark, open typographic navigation and separate Bergabung and Kemitraan actions.
 - The header detects `[data-nav-tone="light" | "dark"]` bands behind its vertical midpoint via passive scroll and resize probes. Over light bands the brand, links, actions and mobile trigger render in forest green; over dark bands they switch automatically to white.
 - Publikasi groups Dokumentasi, Berita and Agenda in a solid white dropdown panel. At 1050 px and below, an icon-only two-bar `=` disclosure trigger (no visible "Menu" text, 44 x 44 px target) opens the full navigation panel. Escape restores focus to the summary.
 - Replace glass-bubble capsules with crisp 10 px architectural buttons (`.btn-primary`, `.btn-light`, `.btn-outline`, `.btn-dark`, `.btn-subtle`). Keep focus visible, 44 px touch areas and solid reading surfaces.
@@ -176,10 +179,10 @@ Home reads the existing Home and album services together on the server. The orig
 | Village | Show `profile.slogan` up to 40 characters. Place longer copy at the closing invitation and retain the SRS heading. “Lihat program” targets `#program`. “Jadi mitra” opens `/partnership`. Wide layouts offer “Lihat dampak”. | Show UKM DAKAURI UPJ when the profile is missing. Manual angles can use poster frames. |
 | Program unggulan | Up to three glass orbs and staggered cards share published target IDs. Focus shows the program title. Use a direct link to `/programs/[slug]`. | Omit unbound markers. List any remaining features as links. Show an empty message and keep the full catalog available. |
 | Cerita dari desa binaan | Nine overlapping frames follow scroll across a dark green stage. Keep “Buka dokumentasi” and its heading in front. Up to nine approved album covers appear in service order. | Fill remaining positions with decorative artwork. The gallery stays static with reduced motion. |
-| Dampak program | Show up to six separate verified figures. Keep unit, year and name visible. “Sumber data” opens the source and link to the program. | Preserve the anchor and empty message. Never add unlike measures. |
+| Dampak program | Show up to three featured programs with up to three verified figures each. Keep unit, year and name visible. “Sumber data” opens the source of each figure, and the program name links to its page. | Link to the program for further figures. Use the permitted cover, or no picture, without a matching 3D object. Preserve the anchor and empty message. Never add unlike measures. |
 | Kabar dari lapangan | Show up to three newest published stories, date, category and permitted image. | Text links work without images. Preserve the empty state. |
 | Agenda terdekat | Show upcoming title, time in WIB, venue and division. “Lihat agenda” opens `/agendas`. | Keep access to the archive without a future event. |
-| Ikut ambil bagian | Show the longer slogan or vision, recruitment information and contact actions. Preserve the official footer contacts, social links and officer login. | Omit unavailable channels. |
+| Ikut ambil bagian | Show the longer slogan or vision, recruitment information and contact actions. Preserve the official footer contacts and social links. Officers open `/admin/login` directly, because the public footer has no link to it. | Omit unavailable channels. |
 
 ## 5. Page families
 
@@ -193,13 +196,15 @@ Cards rise 34 px and settle from a 5.5 degree tilt between the bottom and 68% of
 
 Selecting another public page starts at its heading. Preserve local anchors, filter state and history restoration. Switching the officer period loads the selected server page at the structure heading.
 
-The public 404 uses a static village, status heading and return link. The shared footer uses the same glass controls for WhatsApp and social channels. Retain existing destinations and analytics.
+The public 404 uses a static village, status heading and return link.
+
+The shared footer uses flat colours. It shows the email but no WhatsApp button, which stays on Partnership. Instagram and LinkedIn show only their logo, here and on Partnership, through `SocialLinks.tsx`. Retain existing destinations and analytics.
 
 Carry the same navigation, type, color pairs, spacing and action hierarchy to all public routes. Use a shallow horizon on section openers. Remove the immersive camera on detail, form and administration screens so tasks stay in view.
 
 | Route | Reading order and composition | Interaction and fallback |
 | --- | --- | --- |
-| `/about` | White profile surface, history, vision, mission, five values, divisions and Struktur Pengurus | Keep the period picker beside its heading. Stack on narrow screens. Show no portraits without consent. Explain an absent period. |
+| `/about` | Dark stage with history frames, vision and mission panes and five value cards, then a white surface with one glass band per division and its officers | Keep the period picker beside its heading. Stack on narrow screens. Show a silhouette without portrait consent. Explain an absent period or an empty division. |
 | `/programs` | Program, filters on white, featured work on forest green and the results list | Keep filters visible and announce no matches. Offer “Atur ulang filter”. Preserve URL selections when returning from detail. |
 | `/programs/[slug]` | Wide cover, title, location, year, status, problem, activities, sourced impact, progress and permitted albums | Keep a readable text column. Show Direncanakan, Berjalan or Selesai. Omit unavailable media. Return 404 for a private or missing program. |
 | `/documentation` and `/documentation/[id]` | Dark gallery, album covers, photo grid and keyboard lightbox | Show only permitted media with alt text. Suppress an album with no eligible photos. Support arrows, Escape and focus return. |
@@ -265,3 +270,76 @@ Respect server publication and consent checks in HTML, response data, media and 
 - Offline prototype, ran 2026-12-23 in Chrome. Tested widths 360, 390, 768, 960, 1024, 1440 and 1920 px, manual angles, pause, reduced motion, keyboard, simulated touch, modal focus return and the static path. No production test credit.
 - Heading check, ran 2026-12-23. With reduced motion and text hidden, sampled the full heading rectangle against white at seven viewport sizes, including 1920 × 740. Minimum 5.66:1. Recheck moving backgrounds separately.
 - See [local Home verification](04-test-plan.md). Full browser coverage, BKAL visual approval and human acceptance remain pending.
+
+## 9. Village print poster direction
+
+The stakeholder asked on 2026-12-23 for a distinctive graphic design without generic generated styling. The pages keep the Blender village, green and white palette, navbar without a frame, 10 px buttons and landscape to impact order. Visual approval by BKAL UPJ remains pending.
+
+| Element | Built rule |
+| --- | --- |
+| Colour | Flat fields only: leaf, mist, white, action, pine and ink. Colour changes between chapters. No gradients, glass, glow or card shadows on public pages, except the three dark Home stages and Tentang kami below. They use one backdrop, `.stage-flow` in `stage.css`: forest with a soft green glow that stays in view while they scroll over it. Keep the sections transparent, because separate backgrounds left dark breaks between them. |
+| Heading type | Bricolage Grotesque 800 at 75% width through `posterFont.ts`, for every `h1` to `h4`, big figures and the wordmark. |
+| Body type | Plus Jakarta Sans for descriptions, labels, navigation, buttons and forms. |
+| Landscape | `Landscape.tsx` draws solid rice terraces with paddy contour lines. A dark hill in `.hero-copy` grows with the headline and keeps white text on ink. |
+| Footer | `FooterView.tsx` ends every public page at the Home village. It stands in front of a `TerraceEdge` beside the slogan. Below are the secretariat, all eight destinations with the current page in leaf, and the contacts from CMS settings. Without contacts it links to `/partnership`. |
+| Social links | 48 px pine squares with a white logo. The platform and account name are the accessible name and tooltip. A platform without a logo in `SocialLinks.tsx` shows its name. |
+| Page endings | `--footer-edge` in `public.css` sets the height of the footer curve. `.page-content` and Home `.connect` add it to their bottom padding, so the curve covers empty space in the page colour. |
+| Program unggulan | Glass perspective cards on a dark stage, restored on stakeholder request. Pointer movement tilts the card. The heading and cards fit one screen. |
+| Cerita dari desa binaan | Overlapping glass frames travel diagonally behind a centred title, restored on stakeholder request. The frames fade out behind the title through a mask, so nothing dark covers the backdrop. |
+| Dampak program | `ImpactBand.tsx` draws one glass band per featured program on the dark stage: 3D object, name, then three figures aligned across bands. It replaces the roof tile count, which compared unlike units. |
+| Tentang kami | Repeats the Home materials on stakeholder request: tilted year frames, two equal glass panes, five glass value cards on a stair and glass division bands on white. Shared rules live in `stage.css`, page rules in `about.css`. |
+| Divisions | `DivisionBand.tsx` reads the short name from the brackets in the division name, as in "Kewirausahaan (KWU)". It picks the object by that short name and uses the village for any other division. |
+| 3D object images | `objectImage.ts` offers a 720 px file beside the full render. After a new render, resize it to 720 px wide as `<name>-720.webp`, WebP quality 82. |
+| Kabar dari lapangan | One white board with the news on the left and the agenda on the right. A dark lead story with an excerpt sits above two mist cards. With one or two stories the cards widen to fill the row. |
+| Agenda | On Home, `AgendaCard` is a leaf card with a large date, the days left in WIB, and icons for time, place and division. `/3d/agenda.webp` rises above its corner. `/agendas` keeps the tear-off `CalendarSheet`. The large date is hidden from assistive technology because the full date follows in text. |
+| Chapter edges on Home | `TerraceEdge` draws rice terrace curves from the dark stages into the white board, and from the board into Ikut ambil bagian. |
+| Navbar | No background on any public page, on stakeholder request. It stays at the top of the page and scrolls away with it, because a transparent menu over the content covers text. The footer repeats all eight links. |
+| Live 3D | Mouse visitors load it as before. Coarse pointer devices keep the poster until the first touch on the model (`whenReadyFor3D.ts`). |
+| Motion | Hero scroll, diagonal strip, and the impact objects, division objects and agenda calendar settling onto their card. Value cards rise onto their stair. The repeated card and section entrances were removed. Reduced motion stays static. |
+
+### Typography
+
+`public.css` sets both families in one place. Page styles set sizes only, never another family, weight or width. Use `.poster-type` for heading text that is not a heading element.
+
+| Level on inner pages | Class | Size |
+| --- | --- | --- |
+| Section | `title-section` | 38 to 76 px |
+| Card | `title-card` | 26 to 38 px |
+| Person or small entry | `title-item` | 21 to 28 px |
+
+The CMS keeps its own theme with the same two families.
+
+### Emblem
+
+| File | Use |
+| --- | --- |
+| `public/brand/dakauri-logo.svg` | Light surfaces |
+| `public/brand/dakauri-logo-dark.svg` | Dark surfaces, with lighter blues and greens |
+| `public/brand/dakauri-logo.png` | Documents and social media, not loaded by the site |
+| `src/app/icon.svg`, `favicon.ico` | Browser tab, transparent. The SVG follows the browser's light or dark theme |
+| `src/app/apple-icon.png` | iOS home screen, white ground |
+
+Place it through `BrandLogo.tsx` with the matching `surface`. Never put it in a box. The vector is a redraw of a small source image, so replace it if the organization supplies its original vector file. BKAL UPJ approval of the logo remains pending.
+
+### Responsive layouts
+
+Impact bands use one row from 1001 px, a picture beside stacked text from 600 px, and a compact card with the object in the corner below that.
+
+The object, name and figures scale with the width of the band, so they keep their proportions between those sizes. On phones the object shrinks while the sources are open.
+
+The news board uses 12 columns from 1001 px: the lead story takes 8, two stories take 4 each and the agenda card takes 4 across both rows. From 600 px the agenda moves below the news at full width. Below that everything stacks.
+
+The footer uses three columns from 1001 px. From 600 px the secretariat takes a full row above the menu and contacts. Below that the village follows the slogan and the menu keeps two columns.
+
+| Screen | Program unggulan | Hero |
+| --- | --- | --- |
+| Landscape, 600 px and wider, 560 px and taller | Three columns on a gentle stair, one screen high | Headline below the village |
+| Upright, 600 px and wider | Three stacked wide cards, picture beside text | Headline below the village |
+| Up to 599 px wide | Swipe row with the next card in sight, button below | Compact art on screens up to 700 px high |
+| Landscape, up to 559 px high | Swipe row of wide cards | Headline on its own hill beside the village |
+
+The swipe rows clip anything that leaves them. Keep the spare room set by `--room-top` and `--room-bottom` in `home.css`, so tilted cards and lifted art stay whole.
+
+Keep links and buttons at least 24 px high, form text at 16 px, and names wrapped instead of cut off.
+
+Outside the three dark Home stages, avoid arrow icons on ordinary links, numbered markers for unordered content and one card style for every section.

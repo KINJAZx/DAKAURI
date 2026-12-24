@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { resetCard, tiltCard } from "@/components/public/cardTilt";
 import { programArt } from "@/components/public/programArt";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -38,98 +39,50 @@ export function HomeMotion({
       const hero = root.querySelector(".home-hero");
       const rail = root.querySelector(".showcase");
 
-      // Atmospheric PeachWeb-style hero dive & multi-plane parallax
+      // The village sinks behind the terraces while the ink ground rises
       gsap
         .timeline({
           scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
         })
-        .to(".flying", { yPercent: 54, scale: 1.24, rotation: -1.6, ease: "none" }, 0)
-        .to(".home-hero .mountains", { yPercent: 14, ease: "none" }, 0)
-        .to(".home-hero .orb.a", { y: "-30vh", ease: "none" }, 0)
-        .to(".home-hero .orb.b", { y: "-18vh", ease: "none" }, 0)
-        .to(".home-hero .orb.c", { y: "-36vh", ease: "none" }, 0)
-        .to(".hero-copy", { y: -38, opacity: 0.25, ease: "power1.out" }, 0.08)
-        .to(".dive", { opacity: 1, ease: "power1.in" }, 0);
+        .to(".flying", { yPercent: 46, scale: 1.12, ease: "none" }, 0)
+        .to(".home-hero .sun", { yPercent: 38, ease: "none" }, 0)
+        .to(".home-hero .terraces", { yPercent: 8, ease: "none" }, 0);
 
-      // Staggered 3D program card rise
-      gsap.from(".program-slot", {
-        y: 78,
-        scale: 0.96,
-        stagger: 0.12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".program-deck",
-          start: "top bottom",
-          end: "top 38%",
-          scrub: 0.55,
-        },
-      });
+      // Program cards rise together. Phones use a swipe row, which must not move vertically
+      if (matchMedia("(min-width: 600px) and (min-height: 560px)").matches) {
+        gsap.from(".program-slot", {
+          y: 78,
+          scale: 0.96,
+          stagger: 0.12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".program-deck",
+            start: "top bottom",
+            end: "top 38%",
+            scrub: 0.55,
+          },
+        });
+      }
 
-      // Diagonal interactive filmstrip showcase
+      // Diagonal filmstrip travels while each frame turns
+      const strip = { trigger: rail, start: "top bottom", end: "bottom top", scrub: 0.65 };
       gsap.fromTo(
         ".filmstrip",
-        { "--travel": "36%" },
-        {
-          "--travel": "-21%",
-          ease: "none",
-          scrollTrigger: { trigger: rail, start: "top bottom", end: "bottom top", scrub: 0.65 },
-        },
+        { "--travel": "29%" },
+        { "--travel": "-29%", ease: "none", scrollTrigger: { ...strip } },
       );
       gsap.fromTo(
         ".film-frame",
         { "--tilt": "-30deg" },
-        {
-          "--tilt": "-66deg",
-          stagger: 0.032,
-          ease: "none",
-          scrollTrigger: { trigger: rail, start: "top bottom", end: "bottom top", scrub: 0.65 },
-        },
+        { "--tilt": "-66deg", stagger: 0.032, ease: "none", scrollTrigger: { ...strip } },
       );
 
-      // Smooth, reversible scroll elevation on lower editorial bands (never hidden at rest)
-      const impactCards = root.querySelectorAll<HTMLElement>(".impact-grid article");
-      if (impactCards.length) {
-        gsap.from(impactCards, {
-          y: 34,
-          opacity: 0.72,
-          stagger: 0.08,
+      // Impact objects and the agenda calendar settle onto their card. Text and figures stay still
+      for (const art of root.querySelectorAll<HTMLElement>(".band-art, .agenda-art")) {
+        gsap.from(art, {
+          y: 44,
           ease: "none",
-          scrollTrigger: {
-            trigger: ".impact-grid",
-            start: "top 96%",
-            end: "top 58%",
-            scrub: 0.5,
-          },
-        });
-      }
-
-      const storyRows = root.querySelectorAll<HTMLElement>(".story-section .home-row");
-      for (const row of storyRows) {
-        gsap.from(row, {
-          y: 28,
-          opacity: 0.78,
-          ease: "none",
-          scrollTrigger: {
-            trigger: row,
-            start: "top 96%",
-            end: "top 72%",
-            scrub: 0.45,
-          },
-        });
-      }
-
-      const closing = root.querySelector<HTMLElement>(".connect");
-      if (closing) {
-        gsap.from(closing.children, {
-          y: 26,
-          stagger: 0.08,
-          ease: "none",
-          scrollTrigger: {
-            trigger: closing,
-            start: "top 95%",
-            end: "top 62%",
-            scrub: 0.5,
-          },
+          scrollTrigger: { trigger: art.parentElement, start: "top 98%", end: "top 62%", scrub: 0.5 },
         });
       }
     },
@@ -138,11 +91,9 @@ export function HomeMotion({
 
   return (
     <div className="daka-home" ref={scope} data-still={reduced}>
-      <section className="home-hero" data-nav-tone="light" aria-label="Beranda">
+      <section className="home-hero" aria-label="Beranda">
         {landscape}
         <HeroVillageShell reduced={reduced} />
-        <div className="veil" />
-        <div className="dive" />
         {intro}
       </section>
       {children}
@@ -165,19 +116,11 @@ export function ProgramCard({
   const [angle, setAngle] = useState(0);
   const [label, ...name] = title.split(": ");
   function tilt(event: PointerEvent<HTMLAnchorElement>) {
-    const link = event.currentTarget;
-    if (event.pointerType !== "mouse" || link.closest('[data-still="true"]')) return;
-    const box = link.getBoundingClientRect();
-    const x = (2 * (event.clientX - box.left)) / box.width - 1;
-    const y = (2 * (event.clientY - box.top)) / box.height - 1;
-    link.style.setProperty("--rx", -y * 8.5 + "deg");
-    link.style.setProperty("--ry", x * 12.5 + "deg");
-    link.style.setProperty("--mx", (x + 1) * 50 + "%");
-    link.style.setProperty("--my", (y + 1) * 50 + "%");
-    if (model) setAngle(Math.round(x * 2));
+    const x = tiltCard(event);
+    if (model && x !== null) setAngle(Math.round(x * 2));
   }
   function reset(link: HTMLAnchorElement) {
-    for (const key of ["--rx", "--ry", "--mx", "--my"]) link.style.removeProperty(key);
+    resetCard(link);
     setAngle(0);
   }
   return (
@@ -199,7 +142,7 @@ export function ProgramCard({
           <h3>{name.length ? name.join(": ") : title}</h3>
         </div>
         <span>
-          Lihat program <ArrowUpRight />
+          Lihat program <ArrowUpRight aria-hidden="true" />
         </span>
       </article>
     </Link>

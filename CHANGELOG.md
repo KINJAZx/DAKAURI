@@ -4,6 +4,88 @@ All notable changes to the UKM DAKAURI Website documentation and application are
 
 ## [Unreleased]
 
+### Navbar without a background on ARYA (2026-12-24)
+
+- The public navbar no longer gets a white or dark green background. It stays at the top of every page and no longer returns in the middle on upward scroll, where it would cover page text.
+
+### Tentang kami rebuilt with the Home cards on ARYA (2026-12-24)
+
+- Tentang kami now uses the glass cards, tilted frames and dark stage from Home. Text sizes follow one scale instead of jumping from very large to small.
+- History shows up to three featured programs by year. Each frame opens its program.
+- Officers appear inside their own division, with a portrait or a silhouette when consent is missing.
+- The sample divisions are now BPH, KWU, Sosmas, PSDM and Kominfo. The old education division became PSDM, and its program moved to Sosmas.
+- Existing databases keep their old division names. Rename them in the CMS and put the short name in brackets.
+- Added two 3D objects, a donation box for Sosmas and a potted plant for PSDM, and smaller object images for phones.
+- Sample officer portraits are now neutral silhouettes.
+- The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/tentang-kami.md) keeps the previews.
+
+### Footer contacts on ARYA (2026-12-24)
+
+- Instagram and LinkedIn show only their logo in the footer and on Partnership. Screen readers still hear the platform and account name.
+- The "(Contoh)" label is gone from both links, and Instagram opens the official account. The LinkedIn address still needs confirmation.
+- The WhatsApp button is gone from the footer. Partnership still offers WhatsApp, as FR-07 requires.
+- The "Panel Pengurus" link is gone from the footer. Officers open `/admin/login` directly.
+- The official email is now `ukm.dakauri@upj.ac.id`.
+- Existing databases keep their old values. Update them under site settings in the CMS.
+
+### Footer returns to the village on ARYA (2026-12-24)
+
+- Every public page now ends at the 3D village from the Home opening, beside the slogan. Rice terrace curves replace the roof tile pattern.
+- The footer menu lists all eight destinations and marks the current page. Beranda and Kemitraan were missing.
+- Footer links are at least 44 px high, up from 32 px.
+- Without any contact channel in the settings, the footer links to the partnership form.
+- The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/footer.md) keeps the previews and the other option.
+
+### News and agenda share one board on ARYA (2026-12-24)
+
+- Kabar dari lapangan and Agenda terdekat are now one white board. A large date shows the next activity beside the news, with "Hari ini", "Besok" or the number of days left in WIB.
+- The megaphone panel is gone. It took 28% of the width for a title and a button, and the agenda section left its right half empty.
+- Rice terrace curves replace the straight colour cuts before and after the board.
+- The public menu gets a white or dark green background after scrolling, on every public page. Its links used to overlap page text on upward scroll. It stays clear at the top.
+- The stakeholder chose this version on 2026-12-24. The [plan](documents/plans/kabar-dan-agenda.md) keeps the previews and the other option.
+
+### Dampak program and Kabar dari lapangan redesigned on ARYA (2026-12-24)
+
+- Dampak program shows one glass band per featured program with its 3D object and three figures. All nine figures fit about one laptop screen, and PHP2D 2020 appears again. The roof tile count is gone because it compared unlike units.
+- Kabar dari lapangan pairs a title panel and megaphone with one lead story and two more. Every story now shows its picture, category and date.
+- Program unggulan, the gallery and Dampak program now share one green backdrop that stays in view while they scroll. Each had its own background, which left a line and dark breaks between them.
+- The 3D objects, names and figures in the impact bands now scale with the card on phones and tablets. The objects were a small fixed size and left the right side empty.
+- The stakeholder chose the dark glass version on 2026-12-24. The [plan](documents/plans/dampak-dan-kabar.md) keeps the previews and rejected options.
+
+### One heading font and one body font on ARYA (2026-12-23)
+
+- Every public heading, big figure and the wordmark now uses narrow Bricolage Grotesque. Every description, label, menu and button uses Plus Jakarta Sans. Program unggulan, Cerita dari desa binaan, card titles and the 404 page used other styles before.
+- Added three fixed heading sizes for inner pages, so card titles stay smaller than section titles.
+
+### Program art cut off on phones, fixed on ARYA (2026-12-23)
+
+- The swipe row on Home clipped the top of the 3D art when a card was tilted or lifted. The row now has spare room above and below, and the lift is gentler on phones.
+
+### DAKAURI emblem across the site on ARYA (2026-12-23)
+
+- Redrew the stakeholder's 204 x 192 px emblem as a sharp vector without a background, traced from the original edges and colours.
+- Added it to the navbar, footer, 404 page, CMS sidebar and CMS sign-in pages through `BrandLogo.tsx`, replacing the temporary mark.
+- Added a version with lighter blues and greens for dark surfaces, where the original navy would disappear.
+- Replaced the browser tab icon with the transparent emblem in SVG and ICO. The iOS home screen icon keeps a white ground because iOS fills transparent icons with black.
+- Added a 1487 x 2048 px transparent PNG in `public/brand` for documents and social media.
+
+### Restored Home stages and responsive layouts on ARYA (2026-12-23)
+
+- Restored the glass program cards and the diagonal gallery on Home after stakeholder feedback, replacing the flat poster versions. Both now fit one screen.
+- Added layouts for four screen shapes: wide landscape, upright tablet, phone, and phone on its side. Phones get a swipe row, tablets get stacked wide cards.
+- Kept the hero headline and buttons on the first screen for small phones and phones held sideways.
+- Fixed horizontal overflow on `/about` at 320 px and cut-off officer names. Enlarged footer links and the consent checkbox, and gave the tablet footer two columns.
+- Results are in [Architecture 04](documents/architecture/04-test-plan.md).
+
+### Village print poster redesign on ARYA (2026-12-23)
+
+- Rebuilt the public look as flat printed posters: narrow Bricolage Grotesque headlines, solid rice terraces, and roof tile, woven bamboo, paddy and kawung patterns. Removed glass orbs, glass cards, gradients, card shadows and arrow icons on ordinary links.
+- Impact figures on Home now draw one roof tile per recorded unit. Programs are three edge to edge posters, news has one lead story, and agendas use a tear-off calendar date.
+- The frameless navbar moves away while scrolling down so it no longer covers page text.
+- Phones load the 3D engine only after the visitor touches the model. Home mobile Lighthouse performance rose from 78 to 99 in single local runs.
+- Fixed horizontal overflow on `/partnership` at 360 px and in the footer at 768 px. Kept the Home headline on a dark ground at every tested size.
+- Added `.claude/launch.json` for a local preview on port 3100. Results are in [Architecture 04](documents/architecture/04-test-plan.md).
+
 ### Release safety fixes (2026-12-23)
 
 - Added SMTP delivery through `nodemailer`. Unknown providers, and console mode in production, now fail instead of reporting a message as sent. Console mode prints the invite or reset link locally.

@@ -1,3 +1,5 @@
+<img src="public/brand/dakauri-logo.svg" alt="Logo UKM DAKAURI" width="110">
+
 # UKM DAKAURI UPJ
 
 Public website and officer-managed no-code CMS for UKM DAKAURI Universitas Pembangunan Jaya (Next.js 16, React 19, Tailwind CSS v4, PostgreSQL + Drizzle ORM, Motion + GSAP + Lenis, and progressive React Three Fiber 3D).
@@ -11,7 +13,7 @@ Public website and officer-managed no-code CMS for UKM DAKAURI Universitas Pemba
 
 Use the [design and motion guide](documents/architecture/02-design-system-motion-3d.md) and [interactive 3D prototype](documents/architecture/dakauri-3d.html) for context. The current Home uses a live village, three program cards and a diagonal gallery.
 
-Other public routes share the landscape, reversible motion, Blender illustrations and glass actions. The CMS keeps its own theme.
+Other public routes share the landscape, poster headlines, reversible motion and Blender illustrations. The CMS keeps its own theme.
 
 The [interactive color guide](documents/architecture/dakauri-colors.html) previews the green and white theme and provides CSS for the public layout. Keep both HTML files beside the `3d/` directory for offline use.
 

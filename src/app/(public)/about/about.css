@@ -1,0 +1,535 @@
+/* Tentang kami continues the Home stage: tilted frames, glass cards and object bands on one type scale */
+
+/* Opening: the white sun sets behind the terraces, and the last terrace is the dark stage */
+.public-page[data-stage="true"] {
+  .page-stage {
+    background: var(--leaf);
+  }
+  .page-stage::after {
+    background: var(--forest);
+  }
+  .page-stage .sun {
+    display: block;
+    position: absolute;
+    right: calc(var(--edge) + (100% - 2 * var(--edge)) * 0.22);
+    bottom: clamp(20px, 5vw, 110px);
+    width: min(39vw, 640px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    translate: 50% 0;
+  }
+  .stage-inner {
+    width: calc(100% - 2 * var(--edge));
+  }
+  .stage-copy > p {
+    text-wrap: balance;
+  }
+  .page-content {
+    width: 100%;
+    padding: 0;
+  }
+}
+.about-stage {
+  --gap: clamp(16px, 1.9vw, 40px);
+  color: #fff;
+}
+:is(.about-stage, .about-crew) h2 {
+  font-size: clamp(42px, 5.6vw, 106px);
+}
+
+/* Sejarah */
+.about-past {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 110px);
+  align-items: center;
+  padding: clamp(40px, 5vw, 96px) var(--edge) clamp(48px, 6vw, 120px);
+}
+.about-past[data-plain="true"] {
+  grid-template-columns: minmax(0, 70ch);
+}
+.about-past p {
+  margin-top: clamp(18px, 2vw, 40px);
+  color: var(--mist);
+  font-size: clamp(17px, 1.32vw, 25px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.year-row {
+  display: flex;
+  justify-content: center;
+  padding-block: 10px 20px;
+  perspective: 1400px;
+}
+.year-row li {
+  transform-style: preserve-3d;
+}
+.year-frame {
+  --frame: clamp(150px, 17.2vw, 360px);
+  display: block;
+  margin-inline: calc(var(--frame) * -0.07);
+  color: #fff;
+  transform: rotateY(-24deg) rotateZ(4deg) translateY(var(--rise, 0));
+  transition: transform 0.24s ease-out;
+}
+.year-rings {
+  --glow: #2adbe8;
+  --rise: 9%;
+}
+.year-rays {
+  --glow: #ffbb4a;
+}
+.year-dots {
+  --glow: #c0f851;
+  --rise: -9%;
+}
+.year-dots i {
+  background-size: 12px 12px;
+  transform: rotate(-15deg) scale(1.3);
+}
+/* Clears the pattern behind the year */
+.year-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 46%;
+  background: linear-gradient(transparent, #032d22 82%);
+}
+.year-frame .poster-type {
+  position: absolute;
+  z-index: 2;
+}
+.year-frame span.poster-type {
+  left: 8%;
+  top: 5.5%;
+  font-size: calc(var(--frame) * 0.095);
+}
+.year-frame b {
+  left: 7%;
+  bottom: 4%;
+  font-size: calc(var(--frame) * 0.43);
+  line-height: 0.8;
+}
+.year-frame:is(:hover, :focus-visible) {
+  transform: rotateY(-14deg) rotateZ(2deg) translateY(calc(var(--rise, 0%) - 4%));
+}
+
+/* Visi and misi: two equal panes with one type voice */
+.about-aim {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: clamp(10px, 1.4vw, 28px) var(--edge) clamp(56px, 6.4vw, 124px);
+}
+.glass-pane {
+  --hue: #248c62;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 54px);
+  border: 1px solid #ffffff55;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 60% 46% at 22% 0, #ffffff2e, transparent),
+    linear-gradient(156deg, var(--hue), #0a4a39 46%, #063d31 82%);
+  box-shadow:
+    inset 0 2px 8px #ffffff30,
+    0 36px 50px -20px #00181080;
+}
+.glass-pane + .glass-pane {
+  --hue: #137d82;
+}
+.about-stage .glass-pane h2 {
+  font-size: clamp(34px, 3.5vw, 68px);
+}
+.glass-pane > p {
+  margin-top: auto;
+  padding-top: clamp(28px, 4vw, 80px);
+  font-size: clamp(31px, 3.5vw, 68px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.glass-pane ul {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  margin-top: clamp(12px, 1.5vw, 30px);
+}
+.glass-pane li {
+  padding-block: clamp(13px, 1.25vw, 25px);
+  border-top: 1px solid #fff5;
+  font-size: clamp(20px, 1.76vw, 34px);
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+.glass-pane li:last-child {
+  padding-bottom: 0;
+}
+
+/* Lima nilai inti: every card stands one step lower than the card before it */
+.about-values {
+  padding: 0 var(--edge) clamp(56px, 6vw, 120px);
+}
+.about-values h2 {
+  margin-bottom: clamp(26px, 3vw, 60px);
+}
+.value-deck {
+  --step: clamp(10px, 1.5vw, 30px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.35vw, 28px);
+}
+.value-card {
+  --hue: #248c62;
+  --zoom: 1.24;
+  --stair: 0;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(320px, 27vw, 560px);
+  margin-block: calc(var(--stair) * var(--step)) calc((4 - var(--stair)) * var(--step));
+  perspective: 1050px;
+}
+.value-card:nth-child(2) {
+  --hue: #719c44;
+  --stair: 1;
+}
+.value-card:nth-child(3) {
+  --hue: #137d82;
+  --stair: 2;
+}
+.value-card:nth-child(4) {
+  --hue: #4a9440;
+  --stair: 3;
+}
+.value-card:nth-child(5) {
+  --hue: #0f7a5a;
+  --stair: 4;
+}
+.value-face {
+  padding: clamp(10px, 1.4svh, 18px) clamp(14px, 1.35vw, 28px) clamp(18px, 1.7vw, 34px);
+}
+.value-face img {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 150px;
+  object-fit: contain;
+  transform: translateZ(42px) scale(var(--zoom));
+  filter: drop-shadow(0 24px 18px #032d2270);
+  pointer-events: none;
+}
+/* The renders leave different margins around each object */
+.value-card[data-object="relawan"] {
+  --zoom: 1.5;
+}
+.value-card[data-object="agenda"] {
+  --zoom: 1.34;
+}
+.value-card[data-object="air"] {
+  --zoom: 1.12;
+}
+.value-card[data-object="mitra"] {
+  --zoom: 1.2;
+}
+.value-face h3 {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 2em;
+  font-size: clamp(22px, 2.02vw, 42px);
+  line-height: 0.96;
+  transform: translateZ(18px);
+}
+.value-deck:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: -4px;
+}
+
+/* Divisi dan pengurus. Overlaps the edge above it, because fractional heights can leave a hairline there */
+.about-crew {
+  position: relative;
+  margin-top: -2px;
+  padding: clamp(28px, 3.6vw, 72px) var(--edge) calc(clamp(40px, 4.4vw, 80px) + var(--footer-edge));
+  background: #fff;
+}
+.crew-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-bottom: clamp(40px, 3.8vw, 76px);
+}
+.crew-head nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.crew-head nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 18px;
+  font-weight: 600;
+}
+.crew-head nav span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--leaf);
+  color: var(--forest);
+  font-size: 14px;
+}
+.crew-note {
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.division-list {
+  display: grid;
+  gap: clamp(38px, 3.3vw, 66px);
+}
+.division-band {
+  --hue: #248c62;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(18px, 2vw, 44px);
+  align-items: center;
+  padding: clamp(18px, 1.8vw, 38px);
+  border: 1px solid #ffffff80;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 22% 80% at 12% 0, #ffffff3a, transparent),
+    linear-gradient(100deg, var(--hue), #0a4a39 42%, #063d31 78%);
+  box-shadow:
+    inset 0 2px 8px #ffffff40,
+    0 18px 30px -22px #032d2299;
+  color: #fff;
+}
+.division-band:nth-child(5n + 2) {
+  --hue: #719c44;
+}
+.division-band:nth-child(5n + 3) {
+  --hue: #137d82;
+}
+.division-band:nth-child(5n + 4) {
+  --hue: #4a9440;
+}
+.division-band:nth-child(5n + 5) {
+  --hue: #0f7a5a;
+}
+.division-about {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(12px, 1.4vw, 30px);
+}
+.division-art {
+  width: 124%;
+  max-width: none;
+  height: auto;
+  margin: -34% -12% -12%;
+  filter: drop-shadow(0 20px 16px #01191080);
+  pointer-events: none;
+}
+.division-band h3 {
+  font-size: clamp(38px, 3.5vw, 68px);
+  line-height: 0.92;
+}
+.division-band h3[data-long="true"] {
+  font-size: clamp(27px, 2.2vw, 44px);
+}
+.division-full {
+  margin-top: 8px;
+  font-size: clamp(19px, 1.5vw, 29px);
+  line-height: 1.1;
+}
+.division-job {
+  margin-top: clamp(10px, 0.9vw, 18px);
+  color: var(--mist);
+  font-size: clamp(16px, 1.18vw, 22px);
+  line-height: 1.45;
+}
+.division-empty {
+  font-size: clamp(16px, 1.18vw, 22px);
+}
+.officer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 32px) clamp(10px, 1.1vw, 22px);
+}
+.officer-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.86;
+  border: 1px solid #ffffff70;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 34%, #ffffff57, transparent 62%),
+    linear-gradient(170deg, var(--hue), #0a4a39);
+  fill: #e8faf1e0;
+  object-fit: cover;
+}
+.officer-grid h4 {
+  margin-top: 10px;
+  font-size: clamp(19px, 1.5vw, 29px);
+  line-height: 1.05;
+}
+.officer-grid p {
+  margin-top: 3px;
+  color: var(--mist);
+  font-size: clamp(16px, 1.1vw, 21px);
+  line-height: 1.3;
+}
+/* One or two officers: the name stands beside the portrait, so the card has no empty half */
+.officer-grid[data-few="true"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.officer-grid[data-few="true"] li {
+  display: grid;
+  grid-template-columns: 47% minmax(0, 1fr);
+  gap: clamp(12px, 1.2vw, 24px);
+  align-items: end;
+}
+
+@media (max-width: 1000px) {
+  .about-past {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .year-frame {
+    --frame: clamp(120px, 29vw, 290px);
+  }
+  .about-aim {
+    gap: 20px;
+  }
+  .glass-pane > p {
+    font-size: clamp(31px, 4.4vw, 44px);
+  }
+  /* Three cards, then two wide ones */
+  .value-deck {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .value-card:nth-child(n) {
+    --zoom: 1.12;
+    grid-column: span 2;
+    min-height: min(46vw, 400px);
+    margin-block: 0;
+  }
+  .value-card:nth-child(n + 4) {
+    --zoom: 1;
+    grid-column: span 3;
+  }
+  .value-face h3 {
+    font-size: clamp(24px, 3.3vw, 34px);
+  }
+  .division-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .division-about {
+    grid-template-columns: 24% minmax(0, 1fr);
+    column-gap: 20px;
+  }
+  .division-art {
+    margin: -42% -12% 2%;
+  }
+  .division-band h3 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 800px) {
+  .public-page[data-stage="true"] .page-stage .sun {
+    right: 50%;
+    bottom: clamp(50px, 14vw, 90px);
+    width: min(78vw, 350px);
+  }
+}
+@media (max-width: 699px) {
+  .about-aim {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .glass-pane > p {
+    margin-top: 0;
+    padding-top: 22px;
+    font-size: clamp(29px, 8.4vw, 44px);
+  }
+  .glass-pane li {
+    font-size: clamp(20px, 5.4vw, 26px);
+  }
+}
+@media (max-width: 599px) {
+  .year-frame {
+    --frame: 30.5vw;
+  }
+  /* A swipe row with the next card in sight */
+  .value-deck {
+    display: flex;
+    gap: 14px;
+    overflow: auto hidden;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 0 var(--edge) 30px;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .value-card:nth-child(n) {
+    flex: none;
+    width: 68vw;
+    min-height: 92vw;
+    scroll-snap-align: start;
+  }
+  .value-face h3 {
+    font-size: 30px;
+  }
+  /* The object fills the top right corner, so the hue and the light move there and the text stays on dark green */
+  .division-list {
+    gap: 46px;
+  }
+  .division-band {
+    padding: 20px;
+    background:
+      radial-gradient(circle 34vw at 80% 18vw, #ffffff30, transparent),
+      radial-gradient(ellipse 84vw 74vw at 100% 0, var(--hue), #0a4a39 74%, #063d31 130%);
+  }
+  .division-about {
+    display: block;
+  }
+  .division-art {
+    position: absolute;
+    top: -34px;
+    right: -6px;
+    width: 41vw;
+    margin: 0;
+  }
+  .division-band h3 {
+    max-width: 56%;
+    font-size: clamp(38px, 11.6vw, 50px);
+  }
+  .division-full {
+    max-width: 57%;
+    min-height: 2.2em;
+    font-size: 18px;
+  }
+  .division-job {
+    margin-top: 14px;
+  }
+  .officer-grid:nth-child(n) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .officer-photo {
+    aspect-ratio: 1;
+  }
+  .officer-grid[data-few="true"] li {
+    display: block;
+  }
+}
+@media (max-width: 379px) {
+  .division-full {
+    max-width: 60%;
+    font-size: 17px;
+  }
+  .division-art {
+    width: 36vw;
+  }
+}

@@ -5,10 +5,59 @@
   --mist: #e8faf1;
   --leaf: #b9ef98;
   --line: #638775;
+  --muted: #456457;
   --edge: clamp(18px, 3.25vw, 72px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Two typefaces for the whole public site.
+   Headings, big figures and the wordmark: Bricolage Grotesque 800 at its narrowest width.
+   Everything else: Plus Jakarta Sans. Set sizes elsewhere, never another family or weight */
+[data-dakauri-public] {
+  font-family: var(--font-jakarta), sans-serif;
+}
+[data-dakauri-public] :is(h1, h2, h3, h4),
+[data-dakauri-public] .poster-type {
+  font-family: var(--font-poster), var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+:where([data-dakauri-public]) :where(h1, h2, .poster-type) {
+  line-height: 0.92;
+}
+:where([data-dakauri-public]) :where(h3, h4) {
+  line-height: 1.02;
+}
+
+/* Rice terrace edge between two chapters */
+.terrace-edge {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 9vw, 180px);
+}
+/* Tear-off calendar, sized by its own font-size */
+.calendar-sheet {
+  flex: none;
+  width: 10em;
+  padding: 0.7em 0 0.9em;
+  border-top: 1.1em solid var(--action);
+  background: var(--leaf);
+  color: var(--forest);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.calendar-sheet span {
+  display: block;
+}
+.calendar-sheet b {
+  display: block;
+  font-size: 7.4em;
+  line-height: 0.9;
 }
 
 /* Top emerald optical route transition progress */
@@ -19,8 +68,7 @@
   z-index: 90;
   pointer-events: none;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #087749, #4be39b 58%, #b9ef98);
-  box-shadow: 0 0 14px #4be39b99;
+  background: var(--action);
 }
 .daka-route-progress[data-state="loading"] {
   animation: daka-progress-glide 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -51,7 +99,7 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, #c9f7e4, #032d2280 85%);
+  background: #e8faf1;
 }
 
 [data-dakauri-public] :is(a, button, summary):focus-visible {
@@ -85,7 +133,8 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   text-decoration: none;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
   box-shadow: none;
   transition:
     background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -178,10 +227,11 @@
 }
 
 /* ==========================================================================
-   Frameless, Background-less, Surface-Adaptive Public Navbar
+   Frameless public navbar without a background. It stays at the top of the page,
+   because a transparent menu that follows the scroll covers page text
    ========================================================================== */
 .site-head {
-  position: fixed;
+  position: absolute;
   inset: 0 0 auto;
   z-index: 45;
   display: grid;
@@ -189,18 +239,12 @@
   align-items: center;
   gap: 16px;
   padding: 20px var(--edge);
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
   color: var(--forest);
   pointer-events: none;
-  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .site-head > * {
   pointer-events: auto;
 }
-
 /* Brand wordmark (left) */
 .daka-brand {
   justify-self: start;
@@ -209,10 +253,8 @@
   gap: 9px;
   min-height: 44px;
   color: currentColor;
-  font:
-    750 clamp(22px, 1.85vw, 30px) / 1 var(--font-bricolage),
-    sans-serif;
-  letter-spacing: -0.045em;
+  font-size: clamp(26px, 2.1vw, 34px);
+  line-height: 1;
   text-decoration: none;
   transition:
     color 0.24s ease,
@@ -221,15 +263,10 @@
 .daka-brand:hover {
   opacity: 0.86;
 }
-.daka-brand svg {
-  width: 1.32em;
-  height: 1.32em;
-  color: var(--action);
-  transition: color 0.24s ease;
-}
-.daka-brand .brand-accent {
-  fill: #72bc48;
-  transition: fill 0.24s ease;
+.daka-brand img {
+  flex: none;
+  width: auto;
+  height: clamp(40px, 1.9em, 54px);
 }
 
 /* Frameless center typographic nav (ZERO rectangle, ZERO box, ZERO shadow) */
@@ -303,6 +340,7 @@
   gap: 10px;
 }
 .daka-actions .btn {
+  white-space: nowrap;
   min-height: 40px;
   padding: 0.5rem 1.05rem;
   font-size: 0.875rem;
@@ -324,45 +362,6 @@
 .btn-nav-primary:hover {
   background: var(--pine);
   border-color: var(--pine);
-}
-
-/* Adaptive Dark-Surface Tone: automatically flips everything to crisp WHITE */
-.site-head[data-tone="dark"] {
-  color: #ffffff;
-}
-.site-head[data-tone="dark"] .daka-brand,
-.site-head[data-tone="dark"] .daka-nav > a,
-.site-head[data-tone="dark"] .daka-nav > details > summary {
-  text-shadow: 0 1px 12px #021a1366;
-}
-.site-head[data-tone="dark"] .daka-brand svg {
-  color: #ffffff;
-  filter: drop-shadow(0 1px 8px #021a1366);
-}
-.site-head[data-tone="dark"] .daka-brand .brand-accent {
-  fill: var(--leaf);
-}
-.site-head[data-tone="dark"] .btn-nav-secondary {
-  color: #ffffff;
-  border-color: #ffffff78;
-  background: #ffffff0a;
-}
-.site-head[data-tone="dark"] .btn-nav-secondary:hover {
-  background: #ffffff1f;
-  border-color: #ffffff;
-}
-.site-head[data-tone="dark"] .btn-nav-primary {
-  background: #ffffff;
-  color: var(--forest);
-  border-color: #ffffff;
-}
-.site-head[data-tone="dark"] .btn-nav-primary:hover {
-  background: var(--mist);
-  border-color: var(--mist);
-}
-.site-head[data-tone="dark"] :is(a, button, summary):focus-visible {
-  outline-color: var(--leaf);
-  box-shadow: 0 0 0 5px #032d22e6;
 }
 
 /* Floating crisp editorial dropdown panel (Publikasi & Phone menu) */
@@ -458,9 +457,6 @@
   transform-origin: center;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.site-head[data-tone="dark"] .daka-burger .bar {
-  box-shadow: 0 1px 8px #021a1375;
-}
 .daka-small[open] .daka-burger .bar:first-child {
   transform: translateY(4.5px) rotate(45deg);
 }
@@ -485,21 +481,202 @@
   }
 }
 
-/* Footer integration */
-[data-dakauri-public] footer {
-  margin-top: 0;
-  background: var(--forest);
-  border-top: 1px solid #ffffff26;
-  --color-timber: #b9ef98;
-  overflow-wrap: anywhere;
+/* Social links show the platform logo only */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-[data-dakauri-public] footer .btn {
-  min-height: 40px;
-  font-size: 0.84rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: 8px;
+.social-links a {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: var(--pine);
+  color: #fff;
+  font-weight: 600;
+}
+.social-links a:hover {
+  background: var(--action);
+}
+.social-links svg {
+  width: 26px;
+  height: 26px;
+}
+.foot-contact .social-links {
+  margin-top: 10px;
 }
 
+/* Footer. The terrace edge covers the padding that ends each page, so it works on any page colour */
+[data-dakauri-public] {
+  --footer-edge: clamp(44px, 7vw, 140px);
+}
+.site-foot {
+  --space: clamp(16px, 1.9vw, 40px);
+  position: relative;
+  margin-top: calc(-1 * var(--footer-edge));
+  color: #fff;
+  overflow-wrap: break-word;
+}
+.site-foot .terrace-edge {
+  height: var(--footer-edge);
+}
+.foot-body {
+  position: relative;
+  margin-top: -2px;
+  padding-inline: var(--edge);
+  background: var(--forest);
+}
+.foot-top,
+.foot-info {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space);
+}
+.foot-top {
+  align-items: end;
+}
+.foot-top > div {
+  grid-column: 1 / 8;
+  padding-top: clamp(14px, 1.6vw, 32px);
+}
+.foot-logo {
+  width: auto;
+  height: clamp(60px, 5.6vw, 110px);
+  margin-bottom: clamp(14px, 1.4vw, 28px);
+}
+.foot-slogan {
+  font-size: clamp(56px, 8.4vw, 170px);
+  line-height: 0.86;
+}
+/* The village stands in front of the terraces, with its roof over the upper bands */
+.foot-village {
+  grid-column: 8 / 13;
+  justify-self: end;
+  width: 100%;
+  height: auto;
+  margin-top: calc(-0.8 * var(--footer-edge));
+}
+.foot-info {
+  padding-block: clamp(20px, 2vw, 44px) clamp(16px, 1.6vw, 32px);
+}
+.foot-info h2 {
+  margin-bottom: 10px;
+  font-size: clamp(24px, 1.95vw, 40px);
+  line-height: 1.02;
+}
+.foot-org {
+  grid-column: 1 / 5;
+  max-width: 40ch;
+  color: var(--mist);
+  font-size: clamp(16px, 1.15vw, 20px);
+  line-height: 1.55;
+}
+.foot-org h2,
+.foot-org p {
+  color: #fff;
+}
+.foot-org address {
+  font-style: normal;
+}
+.foot-nav {
+  grid-column: 5 / 9;
+}
+.foot-nav ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: var(--space);
+}
+.foot-nav a,
+.foot-mail {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 1.2vw, 21px);
+}
+.foot-nav a[aria-current] {
+  color: var(--leaf);
+  font-weight: 600;
+}
+.site-foot a:not(.btn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-dakauri-public] .site-foot a:focus-visible {
+  outline-color: var(--leaf);
+  box-shadow: 0 0 0 5px #032d22d9;
+}
+.foot-contact {
+  grid-column: 9 / 13;
+}
+.foot-mail {
+  gap: 12px;
+}
+.foot-mail span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.foot-mail svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.foot-form {
+  width: 100%;
+  margin-block: 6px;
+  background: var(--leaf);
+  color: var(--forest);
+}
+.foot-form:hover:not(:disabled) {
+  background: #fff;
+}
+.foot-end {
+  padding-block: 20px 24px;
+  border-top: 1px solid #ffffff29;
+  color: var(--mist);
+  font-size: 15px;
+}
+@media (max-width: 1000px) {
+  .foot-org {
+    grid-column: 1 / -1;
+    max-width: 62ch;
+  }
+  .foot-top > div {
+    grid-column: 1 / 7;
+  }
+  .foot-village {
+    grid-column: 7 / 13;
+  }
+  .foot-info {
+    row-gap: 28px;
+  }
+  .foot-nav {
+    grid-column: 1 / 6;
+  }
+  .foot-contact {
+    grid-column: 6 / 13;
+  }
+}
+@media (max-width: 599px) {
+  .foot-top {
+    display: block;
+  }
+  .foot-slogan {
+    font-size: 19vw;
+  }
+  .foot-village {
+    width: 80%;
+    margin: 14px 0 0 auto;
+  }
+  .foot-nav,
+  .foot-contact {
+    grid-column: 1 / -1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .daka-route-progress,
   .daka-route-veil {
@@ -507,7 +684,6 @@
   }
   .btn,
   .btn svg,
-  .site-head,
   .daka-nav > a::after,
   .daka-nav > details > summary::after,
   .daka-burger .bar {

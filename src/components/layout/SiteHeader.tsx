@@ -3,23 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-
-const primary = [
-  ["/", "Beranda"],
-  ["/about", "Tentang kami"],
-  ["/programs", "Program"],
-];
-const publication = [
-  ["/documentation", "Dokumentasi"],
-  ["/news", "Berita"],
-  ["/agendas", "Agenda"],
-];
+import { ChevronDown } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
+import { isCurrentPath, primary, publication } from "@/components/layout/siteLinks";
 
 export function SiteHeader() {
   const path = usePathname();
   const header = useRef<HTMLElement>(null);
-  const [tone, setTone] = useState<"light" | "dark">("light");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeMenus = useCallback(() => {
@@ -32,74 +22,22 @@ export function SiteHeader() {
   useEffect(() => {
     closeMenus();
 
-    let rafId = 0;
-
-    const measureTone = () => {
-      rafId = 0;
-      const headEl = header.current;
-      const root = document.querySelector("[data-dakauri-public]");
-      if (!headEl || !root) return;
-
-      const headRect = headEl.getBoundingClientRect();
-      const probeY = headRect.top + headRect.height * 0.52;
-      const zones = root.querySelectorAll<HTMLElement>("[data-nav-tone]");
-
-      let detected: "light" | "dark" = "light";
-      for (const zone of zones) {
-        const rect = zone.getBoundingClientRect();
-        if (rect.height <= 0) continue;
-        if (rect.top <= probeY && rect.bottom > probeY) {
-          const val = zone.dataset.navTone;
-          if (val === "dark" || val === "light") {
-            detected = val;
-          }
-          // On Home hero, switch smoothly to white once the dark emerald dive enters behind the navbar
-          if (zone.classList.contains("home-hero") && rect.height > 0) {
-            const scrolledRatio = -rect.top / rect.height;
-            if (scrolledRatio >= 0.42) {
-              detected = "dark";
-            }
-          }
-        }
-      }
-
-      setTone((prev) => (prev === detected ? prev : detected));
-    };
-
-    const scheduleMeasure = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(measureTone);
-    };
-
     const handleOutside = (event: Event) => {
       if (!header.current?.contains(event.target as Node)) closeMenus();
     };
 
-    // Measure immediately and again after route transition / layout settles
-    measureTone();
-    const t1 = window.setTimeout(measureTone, 140);
-    const t2 = window.setTimeout(measureTone, 520);
-
-    window.addEventListener("scroll", scheduleMeasure, { passive: true });
-    window.addEventListener("resize", scheduleMeasure, { passive: true });
     document.addEventListener("pointerdown", handleOutside);
     document.addEventListener("focusin", handleOutside);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.removeEventListener("scroll", scheduleMeasure);
-      window.removeEventListener("resize", scheduleMeasure);
       document.removeEventListener("pointerdown", handleOutside);
       document.removeEventListener("focusin", handleOutside);
     };
   }, [path, closeMenus]);
 
   function navLink([href, label]: string[]) {
-    const isCurrent = href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
     return (
-      <Link key={href} href={href} onClick={closeMenus} aria-current={isCurrent ? "page" : undefined}>
+      <Link key={href} href={href} onClick={closeMenus} aria-current={isCurrentPath(href, path) ? "page" : undefined}>
         {label}
       </Link>
     );
@@ -109,7 +47,6 @@ export function SiteHeader() {
     <header
       ref={header}
       className="site-head"
-      data-tone={tone}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           header.current?.querySelector<HTMLElement>("details[open] summary")?.focus();
@@ -117,11 +54,8 @@ export function SiteHeader() {
         }
       }}
     >
-      <Link className="daka-brand" href="/" aria-label="UKM DAKAURI, Beranda" onClick={closeMenus}>
-        <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
-          <path d="M2 19Q18 18 22 4v22Q5 36 2 19M2 25Q15 34 46 18Q43 42 24 44Q7 41 2 25" />
-          <path className="brand-accent" d="M26 24V5Q32 14 46 14Z" />
-        </svg>
+      <Link className="daka-brand poster-type" href="/" aria-label="UKM DAKAURI, Beranda" onClick={closeMenus}>
+        <BrandLogo />
         DAKAURI
       </Link>
 
@@ -140,7 +74,7 @@ export function SiteHeader() {
           Bergabung
         </Link>
         <Link className="btn btn-nav-primary" href="/partnership">
-          Kemitraan <ArrowUpRight size={16} aria-hidden="true" />
+          Kemitraan
         </Link>
       </div>
 
@@ -165,7 +99,7 @@ export function SiteHeader() {
               Bergabung
             </Link>
             <Link className="btn btn-primary" href="/partnership" onClick={closeMenus}>
-              Kemitraan <ArrowUpRight size={16} aria-hidden="true" />
+              Kemitraan
             </Link>
           </div>
         </nav>

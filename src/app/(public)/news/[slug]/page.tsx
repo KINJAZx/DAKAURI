@@ -57,7 +57,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
               <span className="inline-block rounded-lg bg-surface px-3 py-1 text-xs font-semibold text-emerald">
                 {story.category}
               </span>
-              <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-canopy sm:text-4xl">
+              <h1 className="mt-4 text-3xl text-canopy sm:text-4xl">
                 {story.title}
               </h1>
               <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-ink-muted">

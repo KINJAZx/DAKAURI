@@ -32,11 +32,13 @@ Code review (2026-12-23). Home uses a server-rendered WebP village, progressive 
 
 Use the village render on About. Render the full profile in HTML so its visibility never depends on an entrance animation. Keep period links and #struktur-pengurus clear of the sticky navigation.
 
+`getPublicMilestones` returns the three newest published featured programs, oldest first, for the history frames. The page groups officers by `divisionId`. The portrait consent filter in `getPublicOrganizationData` is unchanged.
+
 Use one live village scene behind the controls and a matching poster. Follow the [3D study](../architecture/dakauri-3d.html) for camera changes and the reflection. Use the matching angle posters for reflection and fallback. The runtime still uses the progressive client boundary.
 
 The hero uses the profile slogan up to 40 characters. Longer slogans move to the closing action so the SRS heading fits. See `src/components/home/HomeMotion.tsx` for scroll cleanup and `public/3d` for the Blender exports.
 
-Scope the [color variables](../architecture/dakauri-colors.html) to the public wrapper. Share the six gradient recipes in Architecture 02 with the illustration and live scene where applicable. Check contrast at the brightest point behind each label and keep the admin theme unchanged.
+Scope the [color variables](../architecture/dakauri-colors.html) to the public wrapper. Use the flat colour fields in Architecture 02 section 9. Check contrast at the brightest point behind each label and keep the admin theme unchanged.
 
 Keep the slogan and village poster visible in server HTML. The public layout owns the header and footer. Bind the live village to the same program IDs as the fallback links. Keep one renderer and release it on route exit.
 
@@ -93,7 +95,9 @@ Apply the [operations rules](../architecture/06-operations.md) for fresh reads, 
 
 Public endpoints are read-only and need no authentication. The API returns `photo` only with photoConsent, nonblank photoAlt and a permitted media asset. Omit photo fields otherwise. Do not expose storage identifiers.
 
-Home, detail pages, metadata, social cards and sitemaps share publication and consent checks. Each canvas loads in a Client Component with ThreeErrorBoundary, automatic offscreen suspension and static fallback. Keep the static path available when the 3D brief is deferred.
+Home, detail pages, metadata, social cards and sitemaps share publication and consent checks. Each canvas loads in a Client Component with ThreeErrorBoundary, automatic offscreen suspension and static fallback.
+
+Coarse pointer devices load it on first touch. Keep the static path available when the 3D brief is deferred.
 
 ## 8. Verification
 

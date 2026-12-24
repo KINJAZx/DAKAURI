@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { ArrowLeft, Loader2, Mail } from "lucide-react";
 
 export default function ForgotPasswordPage() {
@@ -48,6 +49,7 @@ export default function ForgotPasswordPage() {
           <span>Kembali ke Halaman Masuk</span>
         </Link>
 
+        <BrandLogo className="mt-5 h-16 w-auto" />
         <h1 className="mt-4 font-display text-2xl font-bold text-canopy">Lupa Kata Sandi</h1>
         <p className="mt-2 text-sm text-ink-muted">
           Masukkan email akun pengurus aktif Anda untuk menerima tautan pemulihan satu kali pakai (berlaku 60 menit).

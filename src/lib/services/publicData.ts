@@ -304,6 +304,27 @@ export async function getPublicHomeData(now = new Date()) {
   };
 }
 
+/** The newest featured programs, oldest first, for the history frames on Tentang kami. */
+export async function getPublicMilestones(limit = 3) {
+  const rows = await db
+    .select({ contentId: program.contentId, title: program.title, slug: program.slug, year: program.year })
+    .from(program)
+    .where(and(eq(program.publishStatus, "Published"), eq(program.isFeatured, true)))
+    .orderBy(desc(program.year), desc(program.contentId))
+    .limit(limit);
+  return rows.reverse().map((r) => {
+    const cut = r.title.indexOf(": ");
+    const label = cut > 0 ? r.title.slice(0, cut).replace(String(r.year), "").trim() : "";
+    return {
+      contentId: r.contentId,
+      slug: r.slug,
+      year: r.year,
+      label: label || "DAKAURI",
+      name: cut > 0 ? r.title.slice(cut + 2) : r.title,
+    };
+  });
+}
+
 export async function getPublicOrganizationData(requestedPeriodId?: number | null) {
   const [profileRow] = await db.select().from(profile).where(eq(profile.id, 1)).limit(1);
   const divisionsRows = await db
